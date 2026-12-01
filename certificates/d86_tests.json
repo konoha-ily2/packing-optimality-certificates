@@ -103,32 +103,32 @@
   {
    "name": "Xb running the local PM with β = 1 (θ = 0) does not pass",
    "ok": true,
-   "detail": "== local PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\d86_local_PM_beta1_1: 通った False, evaluated 72528, at limit 0, 64.0 s; minimum of ψ_M − κ_M(θ) by floating-point descent -6.31e-12"
+   "detail": "== local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\d86_local_PM_beta1_1: 通った False, evaluated 47008, at limit 0, 65.4 s; minimum of ψ_M − κ_M(θ) by floating-point descent -6.31e-12"
   },
   {
    "name": "Xb running the local PM with β = 1/2 (θ = 1) does not pass",
    "ok": true,
-   "detail": "== local PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\d86_local_PM_beta1_2: 通った False, evaluated 77663, at limit 0, 63.5 s; minimum of ψ_M − κ_M(θ) by floating-point descent -0.0416"
+   "detail": "== local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\d86_local_PM_beta1_2: 通った False, evaluated 51243, at limit 0, 64.4 s; minimum of ψ_M − κ_M(θ) by floating-point descent -0.0416"
   },
   {
    "name": "W local J: 写し（壊さない） → passes",
    "ok": true,
-   "detail": "[0] elease\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\w_d86_local_J_wide_0: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 2 s (3 s)"
+   "detail": "[0] k local J C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\w_d86_local_J_wide_0: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 3 s (4 s)"
   },
   {
    "name": "W local J: candidate of type F changed to one that does not exist → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: there are failed leaves (3 s)"
+   "detail": "[1] RuntimeError: there are failed leaves (5 s)"
   },
   {
    "name": "W local J: type F written as type S (O for PM) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: there are failed leaves (3 s)"
+   "detail": "[1] RuntimeError: there are failed leaves (4 s)"
   },
   {
    "name": "W local J: delete 1 leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (3 s)"
+   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (4 s)"
   },
   {
    "name": "W local J: test-only breakage option put in the header → rejected",
@@ -148,27 +148,27 @@
   {
    "name": "W local J: type F written as outside the chamber (O) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: there are failed leaves (3 s)"
+   "detail": "[1] RuntimeError: there are failed leaves (4 s)"
   },
   {
    "name": "W local PM: 写し（壊さない） → passes",
    "ok": true,
-   "detail": "[0] PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\w_d86_local_PM_wide_0: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 2 s (3 s)"
+   "detail": "[0] re-check local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\w_d86_local_PM_wide_0: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 3 s (4 s)"
   },
   {
    "name": "W local PM: candidate of type F changed to one that does not exist → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: there are failed leaves (3 s)"
+   "detail": "[1] RuntimeError: there are failed leaves (4 s)"
   },
   {
    "name": "W local PM: type F written as type S (O for PM) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: there are failed leaves (3 s)"
+   "detail": "[1] RuntimeError: there are failed leaves (4 s)"
   },
   {
    "name": "W local PM: delete 1 leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (3 s)"
+   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (5 s)"
   },
   {
    "name": "W local PM: test-only breakage option put in the header → rejected",
@@ -183,87 +183,87 @@
   {
    "name": "W far M: 写し（壊さない） → passes",
    "ok": true,
-   "detail": "[0] local: re-check local PM d86_local_PM_wide: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 2 s (34 s)"
+   "detail": "[0] local: re-check local PM d86_local_PM_wide: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 3 s (49 s)"
   },
   {
    "name": "W far M: a + face of the sign pattern changed to − (the M multiplier removed) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (31 s)"
+   "detail": "[1] RuntimeError: failed 1 (45 s)"
   },
   {
    "name": "W far M: candidate μ changed to 0 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (31 s)"
+   "detail": "[1] RuntimeError: failed 1 (45 s)"
   },
   {
    "name": "W far M: rotation number of type L changed to one not in PM → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (31 s)"
+   "detail": "[1] RuntimeError: failed 1 (48 s)"
   },
   {
    "name": "W far M: delete 1 R leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (1 s)"
+   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (2 s)"
   },
   {
    "name": "W far M: delete 1 n box → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (31 s)"
+   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (44 s)"
   },
   {
    "name": "W far M: β in the header changed to 1/2 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: premises of the record (1 s)"
+   "detail": "[1] RuntimeError: premises of the record (2 s)"
   },
   {
    "name": "W far M: local in the header changed to the narrow PM (R_PM = 1/16) → rejected",
    "ok": true,
-   "detail": "[1] FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\release\\\\proof_v100\\\\work\\\\regen\\\\tetintet_n03\\\\run\\\\d86_local_PM.leaves.jsonl.gz' (1 s)"
+   "detail": "[1] : [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\public\\\\packing-optimality-certificates\\\\work\\\\replay\\\\tetintet_n03\\\\run\\\\d86_local_PM.leaves.jsonl.gz' (2 s)"
   },
   {
    "name": "W far A: 写し（壊さない） → passes",
    "ok": true,
-   "detail": "[0] local: re-check local J d86_local_J_wide: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 2 s (43 s)"
+   "detail": "[0] local: re-check local J d86_local_J_wide: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 2 s (61 s)"
   },
   {
    "name": "W far A: candidate face j changed 3 → 0 (side P) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (57 s)"
   },
   {
    "name": "W far A: candidate μ changed to 1/1024 (smaller than D_j) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (59 s)"
   },
   {
    "name": "W far A: type M written as type F (μ > 0 kept) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (61 s)"
   },
   {
    "name": "W far A: rotation number of type D changed to one under which tr does not increase → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (58 s)"
   },
   {
    "name": "W far A: rotation number of type L changed to one not in J → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (56 s)"
   },
   {
    "name": "W far A: vertices of type S changed to ones with Š ≤ 0 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (41 s)"
+   "detail": "[1] RuntimeError: failed 1 (58 s)"
   },
   {
    "name": "W far A: delete 1 R leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (2 s)"
+   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (3 s)"
   },
   {
    "name": "W far A: delete 1 n box → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (41 s)"
+   "detail": "[1] RuntimeError: hole in the covering (a box without leaves) (59 s)"
   },
   {
    "name": "W far A: an n box inside the chamber written as out → rejected",
@@ -273,12 +273,12 @@
   {
    "name": "W far A: k in the header changed to 3/4 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: premises of the record (2 s)"
+   "detail": "[1] RuntimeError: premises of the record (3 s)"
   },
   {
    "name": "W far A: local in the header changed to the narrow J (r_J = r_n = 1/16) → rejected",
    "ok": true,
-   "detail": "[1] FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\release\\\\proof_v100\\\\work\\\\regen\\\\tetintet_n03\\\\run\\\\d86_local_J.leaves.jsonl.gz' (2 s)"
+   "detail": "[1] r: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\public\\\\packing-optimality-certificates\\\\work\\\\replay\\\\tetintet_n03\\\\run\\\\d86_local_J.leaves.jsonl.gz' (3 s)"
   }
  ],
  "X_M": {
@@ -292,12 +292,12 @@
   }
  },
  "sec": {
-  "X": 33,
-  "Xk": 24,
-  "Xu": 2,
-  "P": 3,
-  "Xb": 206,
-  "W": 578
+  "X": 51,
+  "Xk": 38,
+  "Xu": 3,
+  "P": 5,
+  "Xb": 252,
+  "W": 826
  },
  "Xk": {
   "1/4": {
@@ -2221,8 +2221,8 @@
   "1": {
    "theta": "0",
    "returncode": 2,
-   "last": "== local PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\d86_local_PM_beta1_1: 通った False, evaluated 72528, at limit 0, 64.0 s",
-   "sec": 104,
+   "last": "== local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\d86_local_PM_beta1_1: 通った False, evaluated 47008, at limit 0, 65.4 s",
+   "sec": 124,
    "float_min": -6.305400646056114e-12,
    "at": [
     0.5520564478598791,
@@ -2235,8 +2235,8 @@
   "1/2": {
    "theta": "1",
    "returncode": 2,
-   "last": "== local PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\d86_local_PM_beta1_2: 通った False, evaluated 77663, at limit 0, 63.5 s",
-   "sec": 103,
+   "last": "== local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\d86_local_PM_beta1_2: 通った False, evaluated 51243, at limit 0, 64.4 s",
+   "sec": 128,
    "float_min": -0.04162156319740773,
    "at": [
     0.8618862139831425,
@@ -2250,23 +2250,23 @@
  "W": {
   "local J: 写し（壊さない）": {
    "returncode": 0,
-   "msg": "re-check local J E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\w_d86_local_J_wide_0: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 2 s",
-   "sec": 3
+   "msg": "re-check local J C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\w_d86_local_J_wide_0: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 3 s",
+   "sec": 4
   },
   "local J: candidate of type F changed to one that does not exist": {
    "returncode": 1,
    "msg": "RuntimeError: there are failed leaves",
-   "sec": 3
+   "sec": 5
   },
   "local J: type F written as type S (O for PM)": {
    "returncode": 1,
    "msg": "RuntimeError: there are failed leaves",
-   "sec": 3
+   "sec": 4
   },
   "local J: delete 1 leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the covering (a box without leaves)",
-   "sec": 3
+   "sec": 4
   },
   "local J: test-only breakage option put in the header": {
    "returncode": 1,
@@ -2286,27 +2286,27 @@
   "local J: type F written as outside the chamber (O)": {
    "returncode": 1,
    "msg": "RuntimeError: there are failed leaves",
-   "sec": 3
+   "sec": 4
   },
   "local PM: 写し（壊さない）": {
    "returncode": 0,
-   "msg": "re-check local PM E:\\packing-lab\\release\\proof_v100\\work\\regen\\tetintet_n03\\tests_scratch\\w_d86_local_PM_wide_0: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 2 s",
-   "sec": 3
+   "msg": "re-check local PM C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d86_tests\\w_d86_local_PM_wide_0: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 3 s",
+   "sec": 4
   },
   "local PM: candidate of type F changed to one that does not exist": {
    "returncode": 1,
    "msg": "RuntimeError: there are failed leaves",
-   "sec": 3
+   "sec": 4
   },
   "local PM: type F written as type S (O for PM)": {
    "returncode": 1,
    "msg": "RuntimeError: there are failed leaves",
-   "sec": 3
+   "sec": 4
   },
   "local PM: delete 1 leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the covering (a box without leaves)",
-   "sec": 3
+   "sec": 5
   },
   "local PM: test-only breakage option put in the header": {
    "returncode": 1,
@@ -2320,88 +2320,88 @@
   },
   "far M: 写し（壊さない）": {
    "returncode": 0,
-   "msg": "local: re-check local PM d86_local_PM_wide: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 2 s",
-   "sec": 34
+   "msg": "local: re-check local PM d86_local_PM_wide: leaves 850 (types {'F': 850}), failed 0, covering tree OK, 3 s",
+   "sec": 49
   },
   "far M: a + face of the sign pattern changed to − (the M multiplier removed)": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 31
+   "sec": 45
   },
   "far M: candidate μ changed to 0": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 31
+   "sec": 45
   },
   "far M: rotation number of type L changed to one not in PM": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 31
+   "sec": 48
   },
   "far M: delete 1 R leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the cover (a box without a leaf)",
-   "sec": 1
+   "sec": 2
   },
   "far M: delete 1 n box": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the cover (a box without a leaf)",
-   "sec": 31
+   "sec": 44
   },
   "far M: β in the header changed to 1/2": {
    "returncode": 1,
    "msg": "RuntimeError: premises of the record",
-   "sec": 1
+   "sec": 2
   },
   "far M: local in the header changed to the narrow PM (R_PM = 1/16)": {
    "returncode": 1,
-   "msg": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\release\\\\proof_v100\\\\work\\\\regen\\\\tetintet_n03\\\\run\\\\d86_local_PM.leaves.jsonl.gz'",
-   "sec": 1
+   "msg": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\public\\\\packing-optimality-certificates\\\\work\\\\replay\\\\tetintet_n03\\\\run\\\\d86_local_PM.leaves.jsonl.gz'",
+   "sec": 2
   },
   "far A: 写し（壊さない）": {
    "returncode": 0,
    "msg": "local: re-check local J d86_local_J_wide: leaves 1091 (types {'F': 661, 'O': 23, 'S': 407}), failed 0, covering tree OK, 2 s",
-   "sec": 43
+   "sec": 61
   },
   "far A: candidate face j changed 3 → 0 (side P)": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 57
   },
   "far A: candidate μ changed to 1/1024 (smaller than D_j)": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 59
   },
   "far A: type M written as type F (μ > 0 kept)": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 61
   },
   "far A: rotation number of type D changed to one under which tr does not increase": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 58
   },
   "far A: rotation number of type L changed to one not in J": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 56
   },
   "far A: vertices of type S changed to ones with Š ≤ 0": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 41
+   "sec": 58
   },
   "far A: delete 1 R leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the covering (a box without leaves)",
-   "sec": 2
+   "sec": 3
   },
   "far A: delete 1 n box": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the covering (a box without leaves)",
-   "sec": 41
+   "sec": 59
   },
   "far A: an n box inside the chamber written as out": {
    "returncode": 1,
@@ -2411,12 +2411,12 @@
   "far A: k in the header changed to 3/4": {
    "returncode": 1,
    "msg": "RuntimeError: premises of the record",
-   "sec": 2
+   "sec": 3
   },
   "far A: local in the header changed to the narrow J (r_J = r_n = 1/16)": {
    "returncode": 1,
-   "msg": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\release\\\\proof_v100\\\\work\\\\regen\\\\tetintet_n03\\\\run\\\\d86_local_J.leaves.jsonl.gz'",
-   "sec": 2
+   "msg": "FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\packing-lab\\\\public\\\\packing-optimality-certificates\\\\work\\\\replay\\\\tetintet_n03\\\\run\\\\d86_local_J.leaves.jsonl.gz'",
+   "sec": 3
   }
  },
  "fail": [],
@@ -2428,5 +2428,5 @@
   "Xk",
   "Xu"
  ],
- "total_sec": 847
+ "total_sec": 1175
 }

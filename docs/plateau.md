@@ -48,7 +48,7 @@ The $n=4$ substitution alone gives the upper bound for $n=2,3,4$ (removing piece
 
 Let $r$ be the inradius of the unit-edge piece ($r^2=1/6$ for the octahedron, $r^2=(7+3\sqrt5)/24$ for the icosahedron) and $L$ the edge of the container.
 
-1. The inscribed ball of radius $r$ lies in the piece (the piece is the intersection of the half-spaces of its faces, and all faces are at distance $r$ from the centre). The pieces do not overlap, so neither do the balls: **centres are at distance $\ge2r$**.
+1. The inscribed ball of radius $r$ lies in the piece, its interior in the interior of the piece (the piece is the intersection of the half-spaces of its faces, and all faces are at distance $r$ from the centre). The interiors of the pieces are disjoint, so the interiors of the balls are disjoint: **centres are at distance $\ge2r$**.
 2. Each ball lies in the container, so its centre is at distance $\ge r$ from each face: the centres lie in the tetrahedron $T'$ of edge $L'=L-2\sqrt6\,r$ (for a regular tetrahedron, edge $=2\sqrt6\times$ inradius). If $L'<0$ no ball fits; if $L'=0$ all centres coincide, contradicting 1 for two or more pieces.
 3. Split $T'$ into four closed cells by nearest vertex. The four cells cover $T'$. Each cell is a bounded convex polyhedron with 8 vertices (a vertex of $T'$, three edge midpoints, three face centroids, the centroid), so its diameter is the largest distance between two of its vertices, which is **$(\sqrt6/4)\,L'$** (vertex to centroid).
 4. Five centres in four closed cells: two share a cell, so $2r\le(\sqrt6/4)L'$. The inequality is non-strict, so points on cell boundaries need no special treatment.

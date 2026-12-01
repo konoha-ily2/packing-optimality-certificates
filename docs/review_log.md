@@ -445,6 +445,7 @@ No v0.4.0 was released. This section covers the work between v0.3.0 and v1.0.0. 
 | 11-24 | `N2All.lean` (`n2_all`, the conjunction of the nineteen claims); the generated dodintet modules rebuilt from scratch in a fresh clone (34,133 s, standard axioms only) | Claude |
 | 11-24 | **Review 34 (Fable)**: the accompanying paper against `Spec.lean` (19 of 19 statements agree); among its findings, the paper called a v0.4.0 published, which it was not (fixed in the paper) | Claude Fable |
 | 11-24 – 11-25 | v1.0.0 bundle: the v0.3.0 bundle plus the additions; replays and tests of the additions in the bundle layout (all passed); English copies of the equality chains (re-run on both the original and the translated code); Lean sources of the import closure of `N2All` with SHA-256 tables; build of the formal proofs (`lean/build_log.txt`) | Claude |
+| 12-01 | **Reading CG6 (ChatGPT, not a human review)**: reductions and Python checkers of the cases with $n\ge3$ at v1.1.1 (0 fatal); changes in [verification.md §10](verification.md#10-additions-in-the-revised-version-of-the-paper-after-v101) | ChatGPT; checked against the code by Claude |
 
 ### Findings while assembling v1.0.0
 

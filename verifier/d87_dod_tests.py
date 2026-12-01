@@ -979,4 +979,6 @@ if __name__ == "__main__":
         p = os.path.join(a.scratch, "d87_dod_tests_partial_" + "".join(only) + ".json")
         json.dump(OUT, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         log(f"(only a part was run, so written to {p})")
+    if not OUT.get("checks"):
+        sys.exit("no test was run")
     sys.exit(0 if not FAIL else 1)

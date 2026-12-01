@@ -90,7 +90,10 @@ def test_W(name, npts=1500, seed=0):
             continue
         kap = kapN(kN, a, b)
         for side, sg in (("A", -1), ("B", 1)):
-            v = min_over_R(F.nfloat(side, a, b), rng, 30) + sg * kap
+            v = min_over_R(F.nfloat(side, a, b), rng, 30)
+            if not np.isfinite(v):
+                continue                             # no rotation was sampled: the point is not counted
+            v += sg * kap
             worst[side] = min(worst[side], v); cnt += 1
             neg += v < -1e-9
     RES["W"] = dict(points=cnt, negative=neg, min_A=worst["A"], min_B=worst["B"], passed=(neg == 0 and cnt > 0), seconds=round(time.time() - t0))

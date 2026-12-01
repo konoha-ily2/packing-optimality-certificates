@@ -153,6 +153,7 @@ RAW = {}
 
 def check(n):
     s_full, raw_pieces = load_config(n)
+    need(len(raw_pieces) == n, "number of pieces")
     pieces = []
     for idx, P in enumerate(raw_pieces):
         # (1) congruence: the squared distances of the 66 corresponding pairs equal those of the standard icosahedron

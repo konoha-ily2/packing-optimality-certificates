@@ -98,9 +98,21 @@ def check_solid(V, F, nv, nf, k):
     need(all(len(f[2]) == k for f in F), "number of vertices of a face")
     ne = sum(len(f[2]) for f in F) // 2
     need(nv - ne + nf == 2, "Euler formula")
-    # edge length 1: the minimum distance between adjacent vertices on a face is 1
-    d2 = min(dot(vsub(V[i], V[j]), vsub(V[i], V[j])) for f in F for i, j in itertools.combinations(f[2], 2))
-    need(d2 == 1, "edge length is not 1")
+    # regular faces of edge length 1. Triangle: all 3 vertex pairs are at squared distance 1. Pentagon: 5 pairs at 1 (two at each
+    # vertex, the sides) and the other 5 at φ² (the diagonals). Every edge lies on exactly two faces.
+    need(k in (3, 5), "only triangular and pentagonal faces are supported")
+    edges = {}
+    for f in F:
+        deg = dict.fromkeys(f[2], 0)
+        for i, j in itertools.combinations(f[2], 2):
+            d2 = dot(vsub(V[i], V[j]), vsub(V[i], V[j]))
+            if d2 == 1:
+                deg[i] += 1; deg[j] += 1
+                edges[(i, j)] = edges.get((i, j), 0) + 1
+            else:
+                need(k == 5 and d2 == PHI * PHI, "edge length is not 1 or a diagonal is not φ")
+        need(all(d == 2 for d in deg.values()), "edge length is not 1")
+    need(len(edges) == ne and all(c == 2 for c in edges.values()), "an edge does not lie on exactly two faces")
     # regular polyhedron: the distance to the centres of all faces (inradius) is the same, i.e. b_f²/|a_f|² is the same for all
     r2 = {(f[1] * f[1] / dot(f[0], f[0])) for f in F}
     need(len(r2) == 1, "the inradii differ")

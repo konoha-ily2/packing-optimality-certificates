@@ -906,4 +906,6 @@ if __name__ == "__main__":
     path = os.path.join(HERE, "d87_oct_tests.json" if full else "d87_oct_tests_partial.json")
     json.dump(OUT, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     log(f"done ({time.time() - t0:.0f} s), failures {FAIL} → {os.path.basename(path)}")
+    if not OUT.get("checks"):
+        sys.exit("no test was run")
     sys.exit(1 if FAIL else 0)

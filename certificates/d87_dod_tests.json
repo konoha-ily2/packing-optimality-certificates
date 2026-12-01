@@ -128,17 +128,17 @@
   {
    "name": "W P: copy (unbroken) -> passes",
    "ok": true,
-   "detail": "exit 0, 101 s: re-check local P E:\\packing-lab\\release\\proof_v100\\work\\regen\\dodinico_n13\\tests_scratch\\w_P_0: leaves 2515, failed 0, covering tree OK (10 faces), 100 s"
+   "detail": "exit 0, 105 s: re-check local P C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d87_dod_tests\\w_P_0: leaves 2515, failed 0, covering tree OK (10 faces), 104 s"
   },
   {
    "name": "W P: change the number of the candidate -> rejected",
    "ok": true,
-   "detail": "exit 1, 98 s: d16e_common.CheckFailed: some leaves failed"
+   "detail": "exit 1, 107 s: d16e_common.CheckFailed: some leaves failed"
   },
   {
    "name": "W P: delete 1 leaf (a hole in the cover) -> rejected",
    "ok": true,
-   "detail": "exit 1, 99 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
+   "detail": "exit 1, 105 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
   },
   {
    "name": "W P: raise s₀ in the header by 1/1000 -> rejected",
@@ -148,42 +148,42 @@
   {
    "name": "W II: copy (unbroken) -> passes",
    "ok": true,
-   "detail": "exit 0, 24 s: re-check E:\\packing-lab\\release\\proof_v100\\work\\regen\\dodinico_n13\\tests_scratch\\w_II_0: maps 1, n triangles 70, R leaves accepted 11662, discarded 5200, L 41, "
+   "detail": "exit 0, 27 s: re-check C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d87_dod_tests\\w_II_0: maps 1, n triangles 70, R leaves accepted 11662, discarded 5200, L 41, failed 0, cover trees "
   },
   {
    "name": "W II: change the index of the basis of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 27 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W II: change the top vertex i of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 27 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W II: change the vertex j of a face of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 26 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W II: change type A to type D (k = 0) -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 27 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W II: delete 1 leaf of R (a hole in the cover) -> rejected",
    "ok": true,
-   "detail": "exit 1, 23 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
+   "detail": "exit 1, 26 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
   },
   {
    "name": "W II: delete 1 triangle of n (a hole in the cover) -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: hole in the cover of n"
+   "detail": "exit 1, 27 s: d16e_common.CheckFailed: hole in the cover of n"
   },
   {
    "name": "W II: duplicate a triangle of n -> rejected",
    "ok": true,
-   "detail": "exit 1, 9 s: d16e_common.CheckFailed: the same triangle appears twice"
+   "detail": "exit 1, 11 s: d16e_common.CheckFailed: the same triangle appears twice"
   },
   {
    "name": "W II: test marker in the header -> rejected",
@@ -193,42 +193,42 @@
   {
    "name": "W II: change the number of the rotation of the piece of type L -> rejected",
    "ok": true,
-   "detail": "exit 1, 24 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 27 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W II: set the local width SN in the header to 1/2 -> rejected",
    "ok": true,
-   "detail": "exit 1, 7 s: d16e_common.CheckFailed: premise SN of the record differs from the current one"
+   "detail": "exit 1, 9 s: d16e_common.CheckFailed: premise SN of the record differs from the current one"
   },
   {
    "name": "W T: copy (unbroken) -> passes",
    "ok": true,
-   "detail": "exit 0, 42 s: re-check E:\\packing-lab\\release\\proof_v100\\work\\regen\\dodinico_n13\\tests_scratch\\w_T_0: maps 124, n triangles 331, R leaves accepted 45552, discarded 26163, L 0"
+   "detail": "exit 0, 44 s: re-check C:\\Users\\Jumpooh\\AppData\\Local\\Temp\\d87_dod_tests\\w_T_0: maps 124, n triangles 331, R leaves accepted 45552, discarded 26163, L 0, failed 0, cover tree"
   },
   {
    "name": "W T: change the index of the basis of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 42 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 43 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W T: change the top vertex i of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 41 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 44 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W T: change the vertex j of a face of type A -> rejected",
    "ok": true,
-   "detail": "exit 1, 41 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 43 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W T: change type A to type D (k = 0) -> rejected",
    "ok": true,
-   "detail": "exit 1, 41 s: d16e_common.CheckFailed: failed 1"
+   "detail": "exit 1, 44 s: d16e_common.CheckFailed: failed 1"
   },
   {
    "name": "W T: delete 1 leaf of R (a hole in the cover) -> rejected",
    "ok": true,
-   "detail": "exit 1, 33 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
+   "detail": "exit 1, 35 s: d16e_common.CheckFailed: hole in the cover (a box without a leaf)"
   },
   {
    "name": "W T: delete 1 triangle of n (a hole in the cover) -> rejected",
@@ -238,7 +238,7 @@
   {
    "name": "W T: duplicate a triangle of n -> rejected",
    "ok": true,
-   "detail": "exit 1, 9 s: d16e_common.CheckFailed: the same triangle appears twice"
+   "detail": "exit 1, 10 s: d16e_common.CheckFailed: the same triangle appears twice"
   },
   {
    "name": "W T: test marker in the header -> rejected",
@@ -248,12 +248,12 @@
   {
    "name": "W T: SHA-256 of the table in the header -> rejected",
    "ok": true,
-   "detail": "exit 1, 8 s: d16e_common.CheckFailed: premise table_sha256 of the record differs from the current one"
+   "detail": "exit 1, 9 s: d16e_common.CheckFailed: premise table_sha256 of the record differs from the current one"
   },
   {
    "name": "W T: shift the point w of map 108 in the header -> rejected",
    "ok": true,
-   "detail": "exit 1, 8 s: d16e_common.CheckFailed: premise charts of the record differs from the current one"
+   "detail": "exit 1, 9 s: d16e_common.CheckFailed: premise charts of the record differs from the current one"
   },
   {
    "name": "B1 move one point of the table out of the window: at that point G − n·w ≥ 0, G − n·w′ < 0 (exact)",
@@ -342,7 +342,7 @@
   "vertices": 962,
   "reps": 62,
   "orbit": 20,
-  "seconds": 36.3
+  "seconds": 38.1
  },
  "X": {
   "points": 32,
@@ -353,7 +353,7 @@
   "sens_s0": 31,
   "sens_s0_n": 31,
   "sens_w": 32,
-  "seconds": 52.6
+  "seconds": 63.3
  },
  "P": {
   "points": 228,
@@ -368,7 +368,7 @@
    "A": 227
   },
   "zero": 1,
-  "seconds": 142.3
+  "seconds": 180.3
  },
  "W": {
   "cases": [
@@ -529,7 +529,7 @@
     "ok": true
    }
   ],
-  "seconds": 854.3
+  "seconds": 922.4
  },
  "B": {
   "B1": {
@@ -675,7 +675,7 @@
     ]
    ]
   },
-  "seconds": 379.1
+  "seconds": 401.8
  },
  "only": [
   "B",
@@ -685,14 +685,14 @@
   "X"
  ],
  "fail": [],
- "when": "2026-12-01 08:37",
- "total_sec": 1464.8,
+ "when": "2026-12-01 21:17",
+ "total_sec": 1606.1,
  "code_sha256": {
-  "d87_common.py": "05a1d7fe5783e1df0d69f101a0bc200cfa5600a16652a1332b850ed99c50caad",
+  "d87_common.py": "ef5b0518f93ce4ca5d93f7c719d6f842f59a3ae4a65501612efbe8b3e70d563b",
   "d87_dod_step0.py": "09fc769440595b2b691bc5c43af5dce615e3c106c82c057f6818d635754ab4c2",
   "d87_dod_local.py": "7aa957acc3bf294f4714ac9a5cb01a8edf31d1ded82dad70ff8a0222ffc7be90",
   "d87_dod_far.py": "58dbdc995134a2b863cb4e606cdb4532ccfdd3607620b432661653604459fc67",
-  "d87_dod_tests.py": "423fcf52a98799af41bb98d1686f00a439c2ef74ff3ec48616661c650e4f675b",
+  "d87_dod_tests.py": "e3fc20f09ac6ffc5de9b616c327e24c5a4bf7ed22f234950ac48528a0b8743f4",
   "d31_common.py": "32f56634843415ee39efe313a9c5c098bce16134ae3b5c6ef066a591456bc539",
   "d16e_common.py": "7f4f87dcd650339775d26df9203ba69f1988b69a679ff572fdebec796a310884",
   "d37_tet_n05_common.py": "b251ce4053494bd714e8096ebec2b218cf94b5a94950b52f231b0fb55664683b"

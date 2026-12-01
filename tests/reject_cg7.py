@@ -10,6 +10,8 @@ A target counts as rejected only if the exit code is not 0 and the output contai
   only_d40    d40_tests.py --only zzz
   only_d37    d37_tet_n05_tests.py --only zzz
   only_d37f   d37_tet_n05_far_tests.py --only zzz
+  only_d86, only_d87oct, only_d87dod
+              d86_tests.py, d87_oct_tests.py, d87_dod_tests.py --only zzz (added after a further code reading, CG6)
   count0      d16d_tests.py icoinoct 0 (no test points)
   gate_d40x   the exit-code check of d40x_tests.py on the stored d40x_tests.json with one R3X mismatch put in
   gate_d45x   the same for d45x_dodintet_tests.py with tX2 "ok" set to false
@@ -76,6 +78,21 @@ def t_only_d37f():
                    "--only", "zzz"], env={"D37_R0": "1/16"}), "no test was run"
 
 
+def t_only_d86():
+    d = prep("only_d86", ["d86_"])
+    return run(d, ["d86_tests.py", "--only", "zzz"]), "no test was run"
+
+
+def t_only_d87oct():
+    d = prep("only_d87oct", ["d87_oct_"])
+    return run(d, ["d87_oct_tests.py", "--only", "zzz"]), "no test was run"
+
+
+def t_only_d87dod():
+    d = prep("only_d87dod", ["d87_dod_"])
+    return run(d, ["d87_dod_tests.py", "--only", "zzz"]), "no test was run"
+
+
 def t_count0():
     d = prep("count0", ["d16d_icoinoct_"])
     return run(d, ["d16d_tests.py", "icoinoct", "0"]), "no test points"
@@ -135,7 +152,8 @@ def t_verdict():
     return run(d / "independent", ["test_verdict.py"], flags=["-O"]), "run without -O"
 
 
-TARGETS = dict(only_d31=t_only_d31, only_d40=t_only_d40, only_d37=t_only_d37, only_d37f=t_only_d37f, count0=t_count0,
+TARGETS = dict(only_d31=t_only_d31, only_d40=t_only_d40, only_d37=t_only_d37, only_d37f=t_only_d37f,
+               only_d86=t_only_d86, only_d87oct=t_only_d87oct, only_d87dod=t_only_d87dod, count0=t_count0,
                gate_d40x=t_gate_d40x, gate_d45x=t_gate_d45x, handover=t_handover, verdict=t_verdict)
 
 
