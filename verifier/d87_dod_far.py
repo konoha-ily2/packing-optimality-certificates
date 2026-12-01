@@ -35,6 +35,12 @@ only imported (not modified).
 Usage: python -X utf8 d87_dod_far.py check / run --prob II [--procs 12] [--name d87_dod_far_II] [--sample K] / replay [--name ...] [--with-local]
         run --prob T [--cids 0,1,...] [--name d87_dod_far_T] / replay --name d87_dod_far_T / check --prob T
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools, hashlib
 from fractions import Fraction as Fr
 import numpy as np

@@ -7,6 +7,9 @@
 #
 # Exactness conventions: polynomials have integer coefficients (python-flint fmpz_mpoly), box coordinates are integer multiples of 1/DEN, acceptance uses integers only.
 # Floating point is used only for candidate LP multipliers, the choice of signs inside absolute values, and the split direction (none affects the correctness of an acceptance).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as Fr
 import itertools
 import flint

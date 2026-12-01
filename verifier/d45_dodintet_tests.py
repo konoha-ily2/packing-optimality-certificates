@@ -9,6 +9,12 @@
 #   L1   the (n, R) of the L leaves of the far record lie inside the region of the local lemma (range of u, |w| ≤ r₀, |p_i| ≤ r₀) (sampling the leaves of the record)
 #   R3   comparison of the far formula (form_co) with the direct formula of the candidate F (random (n, R))
 #   chain  run the local replay, the far replay and the assert of the upper bound in a row, giving one line of pass or fail
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, random, subprocess
 from fractions import Fraction as Fr
 import numpy as np
@@ -220,16 +226,26 @@ def test_t4(name):
     say("t4", ntry > 0 and nbad > 0, f"of {ntry} boxes of type III (k_L < 0), those that fail when k_L is set to 0: {nbad}")
 
 
+LOCAL_RECORDS = (("d45_dodintet_local_TA", ("T_A",)), ("d45_dodintet_local_TB", ("T_B",)))   # one tube per local record
+
+
 def test_chain(name):
     t0 = time.time()
     ok = True; msgs = []
-    for cmd in ([sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_local.py"), "replay", "--name", "d45_dodintet_local_TA"],
-                [sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_local.py"), "replay", "--name", "d45_dodintet_local_TB"],
-                [sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_far.py"), "replay", "--name", name, "--procs", "8"],
-                [sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_upper.py")]):
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    given = [t for _, ts in LOCAL_RECORDS for t in ts]
+    cover = len(given) == len(set(given)) and set(given) == set(C.TUBES)   # the local records together hold every tube of the code, once (CG4)
+    ok = ok and cover
+    msgs.append(("tubes", sorted(given), "equal to C.TUBES" if cover else f"NOT equal to C.TUBES {sorted(C.TUBES)}"))
+    loc = [[sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_local.py"), "replay", "--name", rec] + [a for t in ts for a in ("--tube", t)]
+           for rec, ts in LOCAL_RECORDS]
+    for cmd in loc + [[sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_far.py"), "replay", "--name", name, "--procs", "8"],
+                      [sys.executable, "-X", "utf8", os.path.join(HERE, "d45_dodintet_upper.py")]]:
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         ok = ok and r.returncode == 0
-        msgs.append((os.path.basename(cmd[3]), r.returncode, (r.stdout.strip().splitlines() or [""])[-1][:100]))
+        m = (os.path.basename(cmd[3]), r.returncode, (r.stdout.strip().splitlines() or [""])[-1][:100])
+        if r.returncode != 0:
+            m += ((r.stderr.strip().splitlines() or [""])[-1][:300],)   # the reason of a failure is on stderr
+        msgs.append(m)
     say("chain", ok, f"{msgs} ({time.time()-t0:.0f} s)")
 
 
@@ -240,5 +256,6 @@ if __name__ == "__main__":
     for t in a.only.split(","):
         {"W": lambda: test_W(a.name), "t5": test_t5, "t6": lambda: test_t6(a.name), "L1": lambda: test_L1(a.name),
          "R3": test_R3, "W2": test_W2, "t4": lambda: test_t4(a.name), "chain": lambda: test_chain(a.name)}[t]()
-    print("== tests", "all OK" if all(o for _, o in OUT) else "some NG", flush=True)
-    sys.exit(0 if all(o for _, o in OUT) else 1)
+    ok_all = bool(OUT) and all(o for _, o in OUT)     # bool(OUT): an empty run is not a pass (v1.1.0, CG7g)
+    print("== tests", "all OK" if ok_all else "some NG (or no test)", flush=True)
+    sys.exit(0 if ok_all else 1)

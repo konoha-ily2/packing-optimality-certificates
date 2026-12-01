@@ -10,6 +10,12 @@
 #     (the top and bottom vertices are determined near that u; all vertices are re-checked below). Take u_up with gap(u_up) = 0.
 # (4) At u = u_up, check exactly the containment of all 40 vertices × 4 walls and the separation by the plane n̂·x = c (c = top of piece 0).
 # Usage: python -X utf8 d45_dodintet_upper.py [--write] (by default it only reads the json and checks that q̂ and u_up agree with the json; --write rewrites the json)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, itertools
 from fractions import Fraction as Fr
 import mpmath as mp

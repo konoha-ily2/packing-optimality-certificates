@@ -22,6 +22,12 @@ When replay is run alone, a SHA-256 mismatch of the code is only a "note", so th
 Stage D7 (11/15): the fixes for the 2 reviews (Opus and Fable, 0 fatal) were put in (points 1, 2, 3, 4, 5, 9, 10).
 Usage: python -X utf8 d87_dod_replay_all.py [--write-manifest] [--procs 3]
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, hashlib, subprocess, time, argparse, tempfile, shutil
 from fractions import Fraction as Fr
 
@@ -169,6 +175,7 @@ def step_tests(cur):
     need(os.path.exists(p), "d87_dod_tests.json is missing (run d87_dod_tests.py in full)")
     t = json.load(open(p, encoding="utf-8"))
     need(t["fail"] == [] and t["only"] == ["B", "C", "P", "W", "X"], "a test failed, or not all tests were run")
+    need(t.get("checks"), "the test result has no checks (an empty list is not a pass; v1.1.0, CG7g)")
     need(all(c["ok"] for c in t["checks"]), "a test check is NG")
     need("code_sha256" in t and all(c in t["code_sha256"] for c in CODES if c not in NOHASH), "the test result has no SHA-256 of the code, or some is missing")
     for k, v in t["code_sha256"].items():

@@ -14,6 +14,12 @@
 # Usage: python d31_plateau_n34.py [--inject] [--out DIR] [--from-records DIR [--write-certs]]   → DIR/d31_plateau_n34.json (default DIR = work/)
 #   --from-records DIR: the original path (round the floating-point records in DIR/octintet/, not shipped) instead of the certificate files;
 #   --write-certs then writes the rounded configurations to certificates/.
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import json, math, itertools, os, sys
 from fractions import Fraction as Fr
 

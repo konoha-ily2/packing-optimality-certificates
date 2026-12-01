@@ -5,6 +5,9 @@
 #   N(w) = ‖Rᵀw‖∞, n = (1−h, 1−h−k′, 1). F − (√2/4)y = (√2/2)·g.
 # The rotation has the same orientation as in d28_oct_step0: R = M(q)/|q|² (q = (w, a, b, c), M is the numerator of Rq in exact_part).
 # Candidate indices are 0-based internally (1-based in records and printouts).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools
 from fractions import Fraction as Fr
 import numpy as np

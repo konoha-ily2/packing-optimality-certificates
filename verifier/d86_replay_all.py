@@ -13,6 +13,12 @@ Order (if any one fails, stop with exit code 1):
 Acceptance uses only integers and rationals (no floating point). Takes about 3 minutes (1 process).
 Usage: python -X utf8 d86_replay_all.py [--write-manifest]
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, hashlib, subprocess, time, argparse
 from fractions import Fraction as Fr
 

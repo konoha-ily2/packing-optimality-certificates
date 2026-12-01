@@ -5,6 +5,9 @@
 # container s₀C = {a_f·x ≤ s₀ b_f}. Piece K (edge 1), placement X = RK + t. H_f(R) := max_{u∈vertices of K} a_f·Ru.
 # Cell Q = cone of the points nearest to a vertex v of the container = {g_k·t ≥ 0} (g_k := v − v_k, v_k the 5 neighbours of v).
 # **The face normals are built from the vertices by machine** (D48 section 9: a preliminary look mixed up the orientations of piece and container; never write normals by hand).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as Fr
 import itertools
 import math

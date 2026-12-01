@@ -6,6 +6,12 @@
 #   python -X utf8 d87_dod_step0.py c [--level L] [--procs P] ... (c) hi and lo on a grid of n → table of points → margin on another grid (floating point)
 # The results go to d87_dod_step0.json (each part is added by overwriting its key) and the table to d87_dod_table.json.
 # (b) and (c) are floating point and are not evidence (hi is only an upper estimate by a multi-start descent).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import argparse
 import itertools
 import json

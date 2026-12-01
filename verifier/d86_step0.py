@@ -4,6 +4,12 @@
 Usage: python -X utf8 d86_step0.py   -> d86_step0.json and standard output
 The check names and details written into d86_step0.json are kept in the original Japanese (they are part of the record).
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools, json, math, os, random, sys, time
 from fractions import Fraction as Fr
 import numpy as np

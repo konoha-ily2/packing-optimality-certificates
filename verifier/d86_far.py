@@ -27,6 +27,12 @@ Based on d37_tet_n05_far.py (the tree of R, types F, M, S, D, L). d31_common (RB
     The ranges and widths of J are read from the header of the record d86_local_J* (--local), and replay also checks that this record is re-checked by the current code.
 Usage: python -X utf8 d86_far.py run [--local d86_local_J_wide] [--procs 12] [--name d86_far_A] [--sample K] / replay [--name …] / check
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

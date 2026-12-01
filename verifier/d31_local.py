@@ -12,6 +12,12 @@
 # box with python-flint's compose, and bounded monomial by monomial (constant + min(0, c) for even powers, −|c| otherwise), as in d28_local.
 # Usage: python d31_local.py run J|C [--procs 8] [--name NAME] [--flip-e] [--c-shift FRACTION]
 #        python d31_local.py replay J|C [--name NAME]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

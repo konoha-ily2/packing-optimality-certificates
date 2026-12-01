@@ -12,6 +12,9 @@
 #
 # Usage: python -X utf8 d30_s3_claim.py [local record=d30_s3_octinico_local.json] [far name=d30_s3_octinico_far]
 #        → d30_s3_octinico_claim.json
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, os, hashlib
 from fractions import Fraction as Fr
 import d30_s3_local as SL

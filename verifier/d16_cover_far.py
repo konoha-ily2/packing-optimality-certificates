@@ -10,6 +10,12 @@
 # Usage:
 #   python d16_cover_far.py run <name> [--troot 0,1/2] [--wmin-exp 40]    check while splitting boxes; accepted boxes and multipliers go to <name>.boxes.jsonl.gz
 #   python d16_cover_far.py replay <name>.boxes.jsonl.gz                   re-check acceptance from the recorded boxes and multipliers only (no LP) and recount the coverage
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse
 from fractions import Fraction as Fr
 import numpy as np

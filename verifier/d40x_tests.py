@@ -7,6 +7,12 @@
 #   tX2  the claim with the far s_hi replaced by a lower bound of s₀ (s_lo < s₀) is false, shown by "the candidate expression is negative at the centre point of T_S" (why the far region needs s₀ or more).
 #   chain runs the local replay (d40x_local), the far replay (d40x_far) and the assert of the upper bound (d40x_upper) in sequence, and gives one line of pass/fail.
 # Usage: python -X utf8 d40x_tests.py [--only R3X,E0X,tX1,tX2,chain]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, time, random, argparse, gzip, subprocess
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,3 +169,27 @@ if __name__ == "__main__":
     for t in a.only.split(","):
         res[t] = dict(R3X=t_R3X, E0X=t_E0X, tX1=t_X1, tX2=t_X2, chain=t_chain)[t]()
         json.dump(res, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+    if "chain" in res and "chain" in a.only.split(",") and not res["chain"]["passed"]:
+        sys.exit(1)   # a failed chain must fail the exit code, which tests/replay_all.py reads (CG4)
+    # v1.1.0 (CG7g): the other tests decide the exit code too, from the results of this run only (res also holds the
+    # older results read from the json above, which are not looked at here)
+    ran = a.only.split(",")
+    fails = []
+    for t in ran:
+        v = res[t]
+        if t == "R3X":
+            fails += [f"R3X {c}: {w}" for c, w in v.items() if not (w["points"] > 0 and w["mismatch"] == 0)] + ([] if v else ["R3X: no centre"])
+        elif t == "E0X":
+            fails += [f"E0X {c}: {w}" for c, w in v.items() if not (w["points"] > 0 and w["exact_zero"] == w["points"])] + ([] if v else ["E0X: no centre"])
+        elif t == "tX1":
+            ws = v.values() if "tested" not in v else [v]
+            fails += [f"tX1: {w}" for w in ws if not (w["tested"] > 0 and w["fail_with_s0_plus_eps"] > 0)] + ([] if ws else ["tX1: empty"])
+        elif t == "tX2":
+            if not v.get("ok", "s0" in v):     # d40x asserts the signs itself; d45x records ok
+                fails.append(f"tX2: {v}")
+        elif t == "chain" and not v["passed"]:
+            fails.append("chain")
+    if fails:
+        print(f"== {len(fails)} test(s) FAILED: {fails}", flush=True)
+        sys.exit(1)
+    print(f"== all tests of this run passed: {ran}", flush=True)

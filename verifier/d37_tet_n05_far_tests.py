@@ -9,6 +9,12 @@
 #   Xb : (continuation of A2) that the values of the assembly of box_lb (integerisation, scale, map) equal a positive constant multiple of |q|²·candidate, and that it is a lower bound (rationals).
 #   P  : (B3 of Q105) at the 3 corners of T, the fixed point of σ, and points on a + b = 1, W and Bd with the κ_N of the record, in rationals (including R made by rounding the floating-point minimum of ψ).
 # Usage: python -X utf8 d37_tet_n05_far_tests.py [--name d37_tet_n05_far] [--only W,Bd,L1,t6,X,Xb,P]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, argparse
 from fractions import Fraction as Fr
 import numpy as np
@@ -87,7 +93,7 @@ def test_W(name, npts=1500, seed=0):
             v = min_over_R(F.nfloat(side, a, b), rng, 30) + sg * kap
             worst[side] = min(worst[side], v); cnt += 1
             neg += v < -1e-9
-    RES["W"] = dict(points=cnt, negative=neg, min_A=worst["A"], min_B=worst["B"], passed=(neg == 0), seconds=round(time.time() - t0))
+    RES["W"] = dict(points=cnt, negative=neg, min_A=worst["A"], min_B=worst["B"], passed=(neg == 0 and cnt > 0), seconds=round(time.time() - t0))
     print("W", RES["W"], flush=True)
 
 
@@ -453,3 +459,11 @@ if __name__ == "__main__":
     old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
     old.update(RES)
     json.dump(old, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+    # exit code (v1.1.0, CG7g): decided from the tests of this run (RES) only, not from the older results merged into the json
+    fails = [k for k, v in RES.items() if str(v.get("passed")) != "True"]     # Python or numpy bool
+    if not RES:
+        fails.append(f"no test was run (--only {a.only!r})")
+    if fails:
+        print(f"== {len(fails)} test(s) FAILED: {fails}", flush=True)
+        sys.exit(1)
+    print(f"== all {len(RES)} tests passed", flush=True)

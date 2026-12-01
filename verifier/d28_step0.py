@@ -1,6 +1,12 @@
 # D28 stage 0 (icointet_n02, cubintet_n02, selected by --prob): exact substitution of the optimum, first-order sharpness (LP), ℓ (linear part of κ), map of ψ.
 # 2026-11-12, written by Claude. Arguments, code and tests were written by Claude with no third-party review; this is not a formal proof.
 # Usage: python d28_step0.py [--grid 20] [--procs 4]   → d28_icointet_step0.json
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

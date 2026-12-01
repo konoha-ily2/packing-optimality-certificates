@@ -7,6 +7,12 @@
 #   (1) n_f.x <= S_up at all vertices of A and B (all faces), (2) u.x <= 0 at all vertices of A and u.x >= 0 at all vertices of B (separated by the plane u.x = 0),
 #   (3) A and B are congruent (B = -A is a translation and rotation of a point-symmetric piece: -(R-hat K + t-hat) = R-hat K - t-hat, -K = K).
 # Hence 2 pieces fit in the container of edge s_up = S_up/C0 (they overlap only on the boundary). s_up is a number of the field, so s_up_rat rounded up to a rational is also output.
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json
 from fractions import Fraction as Fr
 import numpy as np

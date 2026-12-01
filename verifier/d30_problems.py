@@ -7,6 +7,9 @@
 #   R* (relative to the standard orientation of the piece) is the polished optimum of d30_diag (mpmath, 60 digits, residual 2e−61) recognised in Q(√5) by PSLQ:
 #     R* = [[−1, 0, 0], [0, −2/3, √5/3], [0, √5/3, 2/3]] (a rotation about the x axis composed with a reflection, det = +1).
 #   s* = (49√5 − 53)/38 = 1.48861397098657… (also PSLQ). The exact φ(I) = S* is checked in stage 0 (d16e_step0.analyse).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools
 from fractions import Fraction as Fr
 import d16e_common as C

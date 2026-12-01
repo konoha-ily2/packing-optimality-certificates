@@ -5,6 +5,12 @@
 #   tb  : if β is put outside the window (−1, −9/4), T_S or T_C does not close.
 #   ts  : if s₀ is put at 2 + 1/1000, T_S does not close (the order 0 is negative).
 # Usage: python -X utf8 d37_tet_n05_tests.py [--only W,R3,tb,ts]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, time, argparse, random
 from fractions import Fraction as Fr
 import numpy as np
@@ -154,3 +160,24 @@ if __name__ == "__main__":
     res["sec"] = time.time() - t0
     json.dump(res, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[end] {res['sec']:.0f} s")
+    # exit code (v1.1.0, CG7g): before, the results were only written; a failed test or an empty --only gave exit code 0
+    fails = []
+    if not any(k in res for k in ("W", "R3", "tb", "ts")):
+        fails.append(f"no test was run (--only {a.only!r})")
+    for c, v in res.get("W", {}).items():
+        if not (v["points"] > 0 and v["negative"] == 0):
+            fails.append(f"W {c}: {v}")
+    for c, v in res.get("R3", {}).items():
+        if not (v["checks"] > 0 and v["violations"] == 0):
+            fails.append(f"R3 {c}: {v}")
+    if "W" in res and not res["W"] or "R3" in res and not res["R3"]:
+        fails.append("W or R3: no centre")
+    for c, v in res.get("tb", {}).items():
+        if v["closed"]:
+            fails.append(f"tb {c}: closes with beta outside the window")
+    if "ts" in res and res["ts"]["closed"]:
+        fails.append("ts: T_S closes with s0 = 2 + 1/1000")
+    if fails:
+        print(f"== {len(fails)} test(s) FAILED: {fails}", flush=True)
+        sys.exit(1)
+    print("== all tests passed", flush=True)

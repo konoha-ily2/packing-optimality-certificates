@@ -13,6 +13,12 @@
 # Usage:
 #   python d28_far.py run [--procs 4] [--name d28_icointet_far] [--nmin 10] [--sample K]
 #   python d28_far.py replay [--name d28_icointet_far]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse
 from fractions import Fraction as Fr
 import numpy as np

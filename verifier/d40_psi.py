@@ -3,6 +3,9 @@
 # rotq from d36_cellpair_preview.py, and the unit-edge regular tetrahedron of solids.json (vertex coordinates and face normals,
 # the same decimal literals, so the same doubles). The rest of d37_tet_preview.py (exploration, other records) is not needed.
 # Written by Claude; no third-party review; not a formal proof. The far record stores k_N, so the replay never calls this file.
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import math
 import numpy as np
 from scipy.optimize import minimize

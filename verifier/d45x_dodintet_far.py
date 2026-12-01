@@ -25,6 +25,12 @@
 #   For a pair having a box of the point of a tree that meets the parallelogram, the offset of that tree is cut to ≤ 0 (F − κ vanishes at R at the centre of the tube, so > 0 would be false).
 # Usage: python -X utf8 d45_dodintet_far.py run [--procs 8] [--name d45_dodintet_far] [--forced-exp 6]
 #         ... sample [--k 16] [--region all|valley|tube] [--tcap 300]   /  replay [--name ...]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools, random
 os.environ.setdefault("D28_PROB", "icointet")
 from fractions import Fraction as Fr

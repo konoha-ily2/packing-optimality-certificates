@@ -17,6 +17,12 @@ Order (if any one fails, stop with exit code 1):
 Each step runs in a child process. Acceptance uses only integers and rationals (no floating point). Takes 3-4 minutes (2 processes).
 Usage: python -X utf8 d87_oct_replay_all.py [--write-manifest] [--procs 2]
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, hashlib, subprocess, time, argparse, tempfile, itertools
 from fractions import Fraction as Fr
 
@@ -164,6 +170,7 @@ def step_tests(cur):
     need(os.path.exists(p), "d87_oct_tests.json is missing (run d87_oct_tests.py in full)")
     t = json.load(open(p, encoding="utf-8"))
     need(t["fail"] == [] and t["only"] == ["B", "P", "W", "X"], "a test failed, or not all tests were run")
+    need(t.get("checks"), "the test result has no checks (an empty list is not a pass; v1.1.0, CG7g)")
     need(all(c["ok"] for c in t["checks"]), "a test check is NG")
     need("code_sha256" in t and t["code_sha256"], "the test result has no SHA-256 of the code (FD_d48_oct_review item 3)")
     for k, v in t["code_sha256"].items():

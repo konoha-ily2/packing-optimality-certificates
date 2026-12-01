@@ -3,6 +3,9 @@
 # not a formal proof. d30_tests.py is not changed.
 # Usage: python -X utf8 d30x_testsX.py <problem> <local record> <far name> <scratch directory> [test,...]  -> d30x_<problem>_testsX[_<tag>].json
 #   dodinoct: x, y (face 3 with 9<->15, face 7 with 4<->8), parent, corrupt. dodincub: parent, corrupt (no weighted boxes, so x and y do not apply).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time
 import d30x_problems  # noqa: F401  (installs on import)
 import d30_tests as T

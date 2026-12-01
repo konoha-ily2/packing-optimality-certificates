@@ -14,6 +14,12 @@
 #        The claim holds when all 3 pass. The record json files are not rewritten.
 # Run it in the directory that holds the records (d40_local.*, d40_far.*, d40_upper.json); d40_tests.json and the temporary file of t6 are written there.
 # Usage: python -X utf8 d40_tests.py [--only W,t1,...,R3,chain] (default W..L1; R3 and chain only with --only)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np
@@ -350,10 +356,26 @@ if __name__ == "__main__":
     if "R3" in todo: test_R3()
     if "chain" in todo: test_chain()
     RES["seconds"] = round(time.time() - t0, 1)
+    # exit code (v1.1.0, CG7g): decided from the tests of this run (RES) only; before, a failed test (other than R3 and chain,
+    # which stop with exit codes 3 and 4) or an --only that matched nothing gave exit code 0
+    ran = [k for k in RES if k != "seconds"]
+    fails = [] if ran else [f"no test was run (--only {a.only!r})"]
+    for k in ran:
+        if k == "W":
+            fails += [f"W {c}: {v}" for c, v in RES["W"].items() if not (v["points"] > 0 and v["negative"] == 0)]
+            if not RES["W"]:
+                fails.append("W: no centre")
+        elif str(RES[k].get("passed")) != "True":     # Python or numpy bool
+            fails.append(k)
+    if fails:
+        print(f"== {len(fails)} test(s) FAILED: {fails}", flush=True)
+    else:
+        print(f"== all tests of this run passed: {ran}", flush=True)
     if not (set(todo) & {"W", "t1", "t2", "t3", "t4", "t5", "t6", "L1"}):
-        print("the older tests were not run, so d40_tests.json (the record) is not rewritten", RES); sys.exit(0)
+        print("the older tests were not run, so d40_tests.json (the record) is not rewritten", RES); sys.exit(1 if fails else 0)
     fn = os.path.join(".", "d40_tests.json")
     old = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else {}
     old.update(RES)
     json.dump(old, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print("wrote", fn)
+    sys.exit(1 if fails else 0)

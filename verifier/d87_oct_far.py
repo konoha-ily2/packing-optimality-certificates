@@ -43,6 +43,12 @@ The structure is copied from d86_far.py (tree over n x tree over R, types A / D 
     The z conditions use the same formulas as (II) with ν = R′ᵀv (v = n for (III), v = −n for (IV)).
 Usage: python -X utf8 d87_oct_far.py check [--prob III] | run --prob II|III|IV [--procs 12] [--sample 16] [--name …] | replay --prob … [--name …]
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools, subprocess
 from fractions import Fraction as Fr
 import numpy as np

@@ -2,6 +2,8 @@
 
 The tests and injected-error certificates described in [docs/verification.md §5](../docs/verification.md#5-tests). They were written by the same author as the checkers (Claude).
 
+Python 3.10 or later. Both runners set `PYTHONINTMAXSTRDIGITS=0` for the checkers they start, because some records hold integers of about 6,000 digits and Python 3.10.7 and later limit `int`/`str` conversion to 4,300 digits by default ([docs/verification.md §4](../docs/verification.md#4-trusted-base)). Each checker in `verifier/` also lifts the limit itself when it starts, so it can be run directly.
+
 ## 1. Replay of the stored certificates (minutes)
 
 ```bash
@@ -76,3 +78,20 @@ python -X utf8 lean/tools/export_d28.py --prob icointet --part far --inject kval
 The n = 3..5 substitutions have their own injected errors on the Python side; `tests/replay_all.py plateau` runs them (each script stops with an error if any injected variant is accepted).
 
 Some Lean variants are expected to build (`EXPECT_PASS` in `lean/build.py`): they move a region constant in the direction that makes that module easier, and the other module of the same case rejects them (see lean/README.md).
+
+## 4. Injected errors for the fixes of v1.1.0 (about 1 minute)
+
+```
+python -X utf8 tests/reject_cg4.py            # all eight
+python -X utf8 tests/reject_cg4.py tube nullL # some of them
+```
+
+Eight broken inputs or runs for the fixes after the code review (docs/verification.md §10): failing child checkers in the two chains `d40x_tests.py` and `d45x_dodintet_tests.py`, tube `T_B` removed from the dodintet local record, the dodintet enclosure chain with the record of `T_B` replaced by a copy of the record of `T_A`, an `L` leaf with an empty name in the `d40x_far` record, a wrong `pair` in an F6 local record, and `python -O` / `PYTHONOPTIMIZE=1`. Each runs in `work/reject_cg4/<target>/`; a target counts as rejected only if the exit code is not 0 and the output gives the expected reason. The first four passed before the fixes.
+
+## 5. Exit codes of the test scripts and of `independent/` (v1.1.0, under a minute)
+
+```
+python -X utf8 tests/reject_cg7.py            # all nine
+```
+
+Until v1.1.0 several test scripts only wrote their results into `*_tests.json`: a failed test, an `--only` that matched no test, or a count of 0 still ended with exit code 0, and `tests/run_python_tests.py` passes that exit code on. Now each test script exits with 1 if a test of this run fails or nothing was tested (`d16_cover_tests.py`, `d16d_tests.py`, `d16e_tests.py`, `d28_tests.py`, `d30_tests_full.py`, `d30_s3_tests.py`, `d31_tests.py`, `d37_tet_n05_tests.py`, `d37_tet_n05_far_tests.py`, `d40_tests.py`, `d40x_tests.py`, `d44_s3_tests.py`, `d45_dodintet_tests.py`, `d45x_dodintet_tests.py`); the scripts that merge their results into an older json decide from the tests of this run only. The scripts of `independent/` end with a `RESULT:` line and exit with 1 on a failure (`independent/README.md`). `reject_cg7.py` runs nine broken inputs or runs in `work/reject_cg7/<target>/` (`--only zzz` for four test scripts, a count of 0, a failed test put into the stored results of `d40x_tests.json` and `d45x_dodintet_tests.json`, a changed far count for `independent/p1kc_tet_handover.py`, `python -O` for `independent/`); each must exit with a code other than 0 and give the expected reason. `d86_tests.py`, `d87_oct_tests.py` and `d87_dod_tests.py` already exited with 1 on a failure and are unchanged (the stored test results record the SHA-256 of these scripts); `d30x_testsX.py` and `d44_tests.py` (not run by `run_python_tests.py`) still write their results without such an exit code.

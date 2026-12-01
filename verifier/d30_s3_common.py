@@ -14,6 +14,9 @@
 #   p = τ·n + y1·e1 + y2·e2, n = (1,1,1), e1 = (1,−1,0), e2 = (1/2, 1/2, −1) (perpendicular to n, rational).
 # The family is y = 0 (p = τ n is exactly the rotation about the axis n). Tube = {τ ∈ [τA, τB], |y1|, |y2| ≤ ρ0} (a prism in p space).
 # Locally y = ρθ, θ runs over the boundary (4 sides) of the square, τ = τc + τw·a1 (a1 ∈ [−1,1]), a2 ∈ [−1,1] is the variable along the side, ρ ∈ [0, ρ0].
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools
 from fractions import Fraction as Fr
 import d30_problems

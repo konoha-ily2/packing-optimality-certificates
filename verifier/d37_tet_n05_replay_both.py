@@ -6,6 +6,9 @@
 #   (1) The local replay (d37_tet_n05_local.replay: the premise region_check of the candidates, the exact test of each leaf, the cover).
 #   (2) The far replay (d37_tet_n05_far.replay: the guard on consts, the cover of n and R, the decisions of accept, S, D, L, faces and μ, k_N).
 # Usage: python -X utf8 d37_tet_n05_replay_both.py --r0 1/16 [--local d37_tet_n05_local_r16] [--far d37_tet_n05_far_r16]
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, hashlib, argparse
 
 ap = argparse.ArgumentParser()

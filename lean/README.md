@@ -34,13 +34,23 @@ A Lean 4 project (`leanprover/lean4:v4.36.0-rc2`, see `lean-toolchain`; Mathlib 
 | `PackLean/D16/Kernel*.lean`, `PackLean/*/K/`, `*/KL/`, `*/KR/`, `PackLean/D28/{FarSeg,LocalSeg,UpperCore}.lean`, `PackLean/D31/{FarSeg,LocalSeg,Upper,UpperCore}.lean`, `PackLean/D40/{FarSeg,LocalSeg}.lean`, `PackLean/D45DT/{CoreL,KSegL,LeafN}.lean`, `PackLean/E3f/`, `PackLean/E3h/`, `PackLean/E3i/`, `PackLean/Kernel/`, `PackLean/AxiomAudit.lean` | v1.0: kernel-only (`decide +kernel`) versions of the certificate trees and their segment checkers, imported by the formal proofs |
 | `tools/export_d28_far_k.py`, `export_d28_kernel.py`, `export_d28_local_k.py`, `export_d28_upper.py`, `export_d31_upper.py`, `export_d40_k.py`, `export_kernel_far.py`, `export_formal_cases.py`, `export_formal_poly.py`, `export_tet_cases.py`, `e3g_gen_d44.py`, `e3g_gen_d30s3.lean`, `e3g3_gen_d45dt.lean`, `formal_src/export_d16.py`, `formal_src/export_d31.py` | v1.0: the generators of the kernel-only modules, as they were run (which tool wrote which modules is recorded in the authors' working notes, which are not part of this repository). `formal_src/` holds the working versions of two exporters whose v0.3.0 English versions keep their names in `tools/` |
 | `tools/e3i/`, `tools/e3h/export_dt_seg.py`, `tools/check.py` | v1.0: rebuilding the 258 generated dodintet modules of `PackLean/E3i/{Gen,Bun,NT}/` (not in this bundle, 223 MB): `tools/e3i/README.md`, `rebuild.py`, the SHA-256 lists `export_meta_kernel.json` (Gen) and `sha256_bun_nt.txt` (Bun, NT) |
+| `PackLean/Formal/SpecEq.lean`, `PackLean/A9q/`, `tools/a9q/` | v1.1.0: the dodintet equality `IsMinEdge dod tet 2 s₀` (see [Added in v1.1.0](#added-in-v110)); 330 of its modules are generated and not stored (`tools/a9q/README.md`) |
+| `PackLean/P1k/`, `PackLean/RD2/Ca*.lean` | v1.1.0: the far region of cubindod, icoinico, dodindod and octinoct at the equality target (`far_eq`) |
+| `PackLean/Formal/Refl.lean` | v1.1.0: allowing reflections does not change any value (`isMinEdgeRefl_iff`) |
 | `SHA256SUMS_sources.txt`, `sources_vs_worktree.tsv` | SHA-256 of every file here, and its relation to the authors' working tree (see [Source identity](#source-identity)) |
 
 ## Build
 
+Run in `lean/`. The times are those of the authors' machine (AMD Ryzen 7 5800X, 8 cores / 16 threads, 64 GB RAM, Windows 11).
+
+Before the first build, install Lean with `elan` (the toolchain is pinned in `lean-toolchain`); on the first `lake build` Lake fetches the dependency Mathlib pinned in `lake-manifest.json`. For the formal proofs below, run `lake exe cache get` once first, or Mathlib itself is built from source. The Python packages of `requirements.txt` (`pip install -r requirements.txt` in the repository root) are needed only by the generators in `tools/` (for example the export scripts use SymPy); `build.py` itself uses the standard library only.
+
+The targets in this block do **not** build the formal proofs of the 19 n = 2 cases; for those see [Formal proofs (v1.0)](#formal-proofs-v10) (`python build.py formal`).
+
 ```bash
+# in: lean/
 python build.py icoinoct     # about 40 s; cubinoct ~40 s, icoincub ~1 min, dodinico ~5 min, icointet ~4 min, cubintet ~12 min
-python build.py all          # all n = 2 cases, then the #print axioms summaries
+python build.py all          # re-check of all n = 2 cases (not the formal proofs), then the #print axioms summaries
 python build.py icoindod     # also octindod (~3 min), cubinico (~2 min), octintet (~5 min)
 python build.py octinico     # ~3 min (mostly Data: the field Q(√2, √5)); tetintet ~16 min (the far sequence of 452,642 items)
 python build.py tetintet_n05 # ~80 min (98 far modules, about 4,600 s; local about 75 s)
@@ -64,6 +74,7 @@ python build.py d87          # v1.0.0 upper bounds of octincub_n09 and dodinico_
 From the repository root (the exporters read `verifier/` and `certificates/` and change nothing there):
 
 ```bash
+# in: repository root
 python -X utf8 lean/tools/export_d16.py --prob icoinoct     # also dodinico, icoincub, cubinoct
 python -X utf8 lean/tools/export_d28.py --prob icointet     # also cubintet
 python -X utf8 lean/tools/export_d16e.py --prob octindod    # also icoindod
@@ -104,12 +115,49 @@ Kernel trials (`build.py kernel`, not part of `all`): for octinico, the first 40
 
 ## Formal proofs (v1.0)
 
-```bash
-lake exe cache get           # Mathlib cache (once)
-python build.py formal       # the 19 case modules one at a time, then PackLean.Formal.N2All; prints #print axioms
-```
+`PackLean/Formal/Cases/DodTet.lean` (the case `dodintet`) imports 258 generated modules of `PackLean/E3i/{Gen,Bun,NT}/` (223 MB) that are not stored here, so they must be written before the formal proofs can be built. The steps, in order (details of steps 3–5 in [tools/e3i/README.md](tools/e3i/README.md)). The `bash` blocks use POSIX shell syntax (`cp`, `grep`, `sha256sum`); on Windows run them in a POSIX shell such as Git Bash, not in PowerShell or cmd.
 
-`build.py formal` needs the generated dodintet modules first: `PackLean/Formal/Cases/DodTet.lean` imports 258 modules of `PackLean/E3i/{Gen,Bun,NT}/` (223 MB) that are not stored here. They are written by `tools/e3i/rebuild.py` (about 9.5 hours on 8 cores in the authors' run, with up to about 30 GB of commit memory) and checked against the SHA-256 lists in `tools/e3i/`. Note: `tools/e3i/coarsen.py` reads the Python far checker from `../../../pp/global_opt/` (the authors' working tree); in this bundle the same checker is `verifier/d45_dodintet_far.py`, and `tools/e3i/README.md` gives the one-line copy that puts it where `coarsen.py` expects it.
+1. **Environment.** [elan](https://github.com/leanprover/elan) (it installs the toolchain pinned in `lean-toolchain`, `leanprover/lean4:v4.36.0-rc2`, on the first `lake` call); Python 3.10 or later with the packages of `../requirements.txt` (`numpy` is needed by step 4). The authors' machine had 64 GB of RAM and a 16 GB page file; with less memory, lower `--jobs` in step 4, for example `python -X utf8 lean/tools/e3i/rebuild.py --jobs 2` (the default is 4; one module can take about 8 GB of commit memory).
+2. **Mathlib cache** (once; downloads the compiled Mathlib of the commit in `lake-manifest.json`):
+
+   ```bash
+   # in: lean/
+   lake exe cache get
+   ```
+
+3. **Put the Python far checker where `coarsen.py` expects it.** `tools/e3i/coarsen.py` imports `d45_dodintet_far.py` from `pp/global_opt/` next to `lean/` (its place in the authors' working tree); in this repository the same checker is in `verifier/`:
+
+   ```bash
+   # in: repository root
+   mkdir -p pp && cp -r verifier pp/global_opt
+   cp certificates/d45_dodintet_upper.json certificates/d45_dodintet_far.json certificates/dodintet_n02.json pp/global_opt/
+   ```
+
+4. **Write and build the 258 modules** (about 9.5 hours on 8 cores in the authors' run, up to about 30 GB of commit memory; `--dry-run` lists the stages without running them):
+
+   ```bash
+   # in: repository root
+   python -X utf8 lean/tools/e3i/rebuild.py
+   ```
+
+   `rebuild.py` compares the 101 written `Gen/` files with the SHA-256 list `tools/e3i/export_meta_kernel.json` and stops at the first difference. It ends with exit code 0 only after `DodTet` is built and its three checked theorems (listed in `tools/e3i/README.md`) depend on the three standard axioms only; on any failure it stops with exit code 1.
+5. **Check the other 159 generated files** (`Bun/`, `NT/`; `rebuild.py` does not check them). No output means that all files match:
+
+   ```bash
+   # in: lean/
+   grep -v '^#' tools/e3i/sha256_bun_nt.txt | sha256sum -c --quiet
+   ```
+
+6. **Build the formal proofs** (the 19 case modules one at a time, then `PackLean.Formal.N2All`; one target at a time the peak memory was 15.6–26.3 GB, the per-target times in `build_log.txt` are 35–292 s):
+
+   ```bash
+   # in: lean/
+   python build.py formal
+   ```
+
+   With 16 GB of memory the far segment theorems of the D44 cases (cubindod, icoinico, dodindod, octinoct; up to about 22 GB each at the end of dodindod) swap. The journal's review of the paper (platonic-packing#150) proved the same segment theorems in another way: each segment is evaluated only inside the one or two chunks of the token list that hold it. This fits in 16 GB (`review/150/lean/SegChunk.lean` in the platonic-packing repository). It is a different proof of the same statements; the proofs stored here are unchanged.
+
+7. **Read the result.** Success is: every one of the 20 targets prints `passed`, the last line is `== 20/20 as expected, … s total`, the exit code is 0, and every axiom line printed under a target lists only `propext`, `Classical.choice`, `Quot.sound`: either `… depends on axioms: [propext, Classical.choice, Quot.sound]` (`#print axioms`) or `axiom audit: … theorem(s) use only propext, Classical.choice, Quot.sound` (`#assert_std_axioms`). In particular `Lean.ofReduceBool` (`native_decide`) and `sorryAx` must not appear. A target that fails prints `FAILED` and its error lines, and the exit code is 1. `#assert_std_axioms` (`PackLean/AxiomAudit.lean`) also makes a target fail by itself when one of the 19 main theorems or `n2_all` uses another axiom.
 
 | claim (Spec.lean) | main theorem | module |
 |---|---|---|
@@ -117,6 +165,24 @@ python build.py formal       # the 19 case modules one at a time, then PackLean.
 | icoincub_n02, dodinico_n02, icoinoct_n02, icoindod_n02, octindod_n02, cubinico_n02, icointet_n02, cubintet_n02, octintet_n02, octinico_n02, dodincub_n02, dodinoct_n02, tetintet_n02, dodintet_n02, cubindod_n02, icoinico_n02, dodindod_n02, octinoct_n02 | `PackLean.Formal.Cases.<Case>.<claim>_proof` | `Formal/Cases/{IcoCub,DodIco,IcoOct,IcoDod,OctDod,CubIco,IcoTet,CubTet,OctTet,OctIco,DodCub,DodOct,TetTet,DodTet,CubDodR,IcoIco,DodDod,OctOct}.lean` |
 | all 19 | `PackLean.Formal.N2All.n2_all` | `Formal/N2All.lean` |
 
+## Added in v1.1.0
+
+v1.1.0 adds new files only. No `.lean` file of v1.0.0 changes, nor `lean-toolchain`, `lakefile.toml` or `lake-manifest.json` (so Mathlib is the same); under `lean/`, only this README, the two SHA-256 tables, `build.py` and `tools/check.py` are edited. The edits to `build.py` and `tools/check.py` only make a failure visible (an empty list of modules now fails, and the exit code of `lean` is checked); what is built is the same. `PackLean.lean` and `build.py` do not import or build the new files, so the builds above are unchanged. The new main theorems below depend only on `propext`, `Classical.choice`, `Quot.sound`: `A9q/Main.lean` and `P1k/*.lean` stop the build otherwise (`#assert_std_axioms`), `P1k/*.lean` also print them (`#print axioms`), and `rebuild_x.py` (A9q) and `python -X utf8 tools/check.py PackLean/Formal/Refl.lean --axioms PackLean.Formal.fitsRefl_iff_fits PackLean.Formal.isMinEdgeRefl_iff` print them.
+
+| claim | main theorem | module | build (in `lean/` unless noted) |
+|---|---|---|---|
+| dodintet_n02_eq (`Formal/SpecEq.lean`): `IsMinEdge dod tet 2 dodintet_s0` | `PackLean.A9q.Main.dodintet_n02_eq_proof` | `A9q/Main.lean` | `python -X utf8 lean/tools/a9q/rebuild_x.py --jobs 3 --bun-jobs 1` in the repository root, after steps 1–3 of [Formal proofs (v1.0)](#formal-proofs-v10) |
+| the far region of cubindod, icoinico, dodindod, octinoct at the equality target | `PackLean.P1k.{CubDodEq,IcoIcoEq,DodDodEq,OctOctEq}.far_eq` | `P1k/*.lean` | `lake build PackLean.P1k.CubDodEq` (and the other three) |
+| reflections allowed or not, the same values | `PackLean.Formal.fitsRefl_iff_fits`, `PackLean.Formal.isMinEdgeRefl_iff` | `Formal/Refl.lean` | `lake build PackLean.Formal.Refl` |
+
+**The dodintet equality (`PackLean/A9q/`).** `dodintet_s0` is a number in nested square roots, written out in `Formal/SpecEq.lean`, which imports `Formal/Spec.lean` and does not change it. That this number is the root s₀ of the polynomial P of the paper is not proved in Lean (they agree to 79 digits; see the paper). The proof reuses, unchanged, the v1.0 dodintet modules `E3i/Coarse/`, `E3i/Bun/Recs.lean` and `E3i/NT/NTree.lean`; the first stage of `rebuild_x.py` writes these with `tools/e3i/rebuild.py` if they are not there (so step 3 above is needed). 330 modules are generated and not stored (`A9q/GenX/` 101, `A9q/BunX/` 153, `A9q/LocalXK/` 76); `rebuild_x.py` writes them, compares them with `tools/a9q/sha256_a9q.txt` (it stops at the first difference), builds `PackLean.A9q.Main` and prints the axioms of its three checked theorems. The stages, the module order and the generated files are described in [tools/a9q/README.md](tools/a9q/README.md). On the authors' machine one `GenX` module took about 11 minutes with a peak of 3.0 GB, one `BunX/F*` module about 1 minute with a peak of 9–10 GB (three at a time exceeded 28 GB), and loading `Main` about 11 GB; with 16 GB of memory keep `--bun-jobs 1`. The whole run, on top of the v1.0.0 build, took 7.8 hours of wall-clock time with `--jobs 3 --bun-jobs 1` (about 20 CPU hours, most of it in `GenX`). `KData.lean` and `LocalXData.lean` are stored; their generators `tools/a9q/export_kdata.py` and `export_local_x.py` are included as they were run, and read the Python modules `d45x_dodintet_common.py` and `d45x_dodintet_local.py` (in `verifier/` here) from `pp/global_opt/`, as in step 3.
+
+**The far region at the equality target (`PackLean/P1k/`).** For the four cases with a symmetric container, `far_eq` states: if the linear programme of the pair is feasible at `(R, t, S)`, then it is feasible at the same `S` for some rotation `Q`, and `S̄ ≤ S` or the chart-0 point of `Q` lies in the cube of half-width `ρ₀` (the constants are in the docstring of each theorem). It is checked from a second far certificate with another leaf rule (rule Ca, `PackLean/RD2/Ca*.lean`: the multipliers of a leaf are affine in the box coordinates). The modules are generated and stored (each carries a header comment; the generator is not part of this repository). In the authors' build the 123 modules took 6,614 s one at a time, and the peak was 16.4 GB with two builds at a time. This does not bring the four equalities into Lean: `S̄ > C₀s₀`, the local region and the upper bound are checked in Python (paper, §6.7).
+
+**Reflections (`Formal/Refl.lean`).** It imports only `Formal/Spec.lean`. For each of the five solids, every container, every `n` and every `s`, `FitsRefl K C n s ↔ Fits K C n s`, hence `IsMinEdgeRefl K C n s ↔ IsMinEdge K C n s`.
+
 ## Source identity
 
 The import closure of `PackLean.Formal.N2All` has 3,951 modules: 3,693 are stored here and 258 are the generated dodintet modules above. `sources_vs_worktree.tsv` lists every file with its SHA-256 and its relation to the authors' working tree (in its source column, `v040` is the authors' name of a staging directory; no v0.4.0 was released): 3,636 of the 3,693 closure files are byte-identical to the files that were built for the results; the other 57 are the English copies already published in v0.3.0 (53) or made for the four enclosures of v1.0.0 (4, `D44/*/Data.lean`, whose header comment cites the English verifier) and are identical to the working tree after removing comments. The byte-identical files keep the authors' comments, which are partly in Japanese (3,449 files); the Lean code itself contains no Japanese. `build_log.txt` records the build of 2026-11-25 in the authors' working tree, whose sources are those of this directory (byte-identical, or identical apart from comments for the 57 files above). That build was made after the last source edits (comments in `Spec.lean`, an axiom assertion in `CubDodR.lean`), with the Lake artifact cache disabled; Lake rebuilt every module that imports `Spec.lean` (the modules of `PackLean.Formal`, the hand-written `E3i.BunCore` and `E3i.BunCase`, `PackLean.Formal.N2All`, and the generated `E3i.Bun` and `E3i.NT` modules; the 154 `E3i.Bun` modules were built first, two at a time), one target at a time (`lake build` of `Spec`, each of the 19 case modules, then `N2All`); all 21 targets exited with 0 and every axiom report lists only `propext`, `Classical.choice`, `Quot.sound`. An earlier build of the same day, with the compiled files of the 113 hand-written modules deleted beforehand, also passed. The rest of the closure (the generated certificate modules, the checkers and Mathlib) was reused from earlier builds of the same sources; the 258 generated dodintet modules were rebuilt from scratch on 2026-11-24 (`tools/e3i/README.md`). A single `lake build PackLean.Formal.N2All` with everything to rebuild ran out of memory (91.6 GB); one target at a time the peak was 15.6–26.3 GB (in the final build, a single `lake build` of `Cases.DodTet` that had to rebuild the `E3i.Bun` modules in parallel was also stopped, at 114.7 GB, and those modules were then built two at a time). No build from this copy of the repository has been made.
+
+**v1.1.0.** The 166 added files (above) are listed in both tables with the source `v1.1.0 new`. 44 of them are byte-identical to the authors' working tree; the other 122 are the generated `P1k/` modules, whose two-line header comment was translated into English (`v1.1.0 new (header comments translated)`, identical after removing comments). Every line of the v1.0.0 `SHA256SUMS_sources.txt` is unchanged, except those of this README, `build.py` and `tools/check.py`. The relation column of the v1.0 files is that of v1.0.0.

@@ -8,6 +8,9 @@
 #   Q5(lo) and Q5(hi) have opposite signs, and Q5′ ≠ 0 on the interval (checked by interval arithmetic). Since lo > 0, the interval of c^j is [lo^j, hi^j].
 # Sign test: an element that is 0 as a polynomial is 0. Otherwise refine the interval of c until the interval of the value excludes 0 (K is a field and c is a root
 #   of Q5, so a nonzero element has a nonzero value and this always stops; if it does not stop by 4000 bits, an exception is raised).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import math, itertools
 from fractions import Fraction as Fr
 import numpy as np

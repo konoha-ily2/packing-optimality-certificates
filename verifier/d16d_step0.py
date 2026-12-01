@@ -7,6 +7,12 @@
 # B_{J,α}(R) = Σ_j λ_j(R) n_j·R v_j + μ(R) D0 (λ = A/ΣA, μ = N/ΣA, A = −M_J⁻¹ Rq n0) is a lower bound of φ(R) where λ ≥ 0.
 # First order: c·ω = Σ λ_j* n_j·(ω × v_j) + μ*(ω × u*)·t*, i.e. c = Σ λ_j* (v_j × n_j) + μ* (u* × t*).
 # (Σ dλ_j h_j + dμ D0 = μ*(ω×u*)·t* follows from the primal equalities n_j·t* + h_j = S*, u*·t* = −D0 and Σλ n + μu = 0)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, itertools, time
 from fractions import Fraction as Fr
 import numpy as np

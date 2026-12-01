@@ -16,6 +16,12 @@ Based on d86_far.py (stage 2, far region A). The rotation group of the piece, th
   Type L: the polygon of n lies in x ≤ R_PM, and for some rotation k of the piece, R k⁻¹ is q = (1, p) with |p_i| ≤ R_PM (the region of the local PM, from the header of the record d86_local_PM*).
 Usage: python -X utf8 d86_far_m.py run [--local d86_local_PM_wide] [--procs 3] [--name d86_far_M] [--sample K] / replay / check
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse
 from fractions import Fraction as Fr
 import numpy as np

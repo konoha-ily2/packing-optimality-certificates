@@ -4,6 +4,9 @@
 # (3) W is the generalised test W of D30 (d30_tests.test_w, with the weight + lift certificates of the local record, including corners and small ρ),
 # (4) the local runs of m1 and m2 use d30_local.run (weighted). Everything else is the same.
 # Usage: python -X utf8 d30_tests_full.py <problem> [count=300] [local record=d30_<problem>_local_r16.json]  → d30_<problem>_tests.json
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, gzip, time, random, math
 from fractions import Fraction as Fr
 import numpy as np
@@ -34,6 +37,27 @@ t00 = time.time()
 
 def log(k, v):
     res[k] = v; print(k, ":", v, flush=True)
+
+
+# ---------- exit code (v1.1.0, CG7g): every test below records its pass condition here; exit code 1 if one fails ----------
+GATE = []
+
+
+def gate(ok, what):
+    if not ok:
+        GATE.append(what)
+        print("TEST FAILED:", what, flush=True)
+
+
+def finish():
+    if GATE:
+        print(f"== {len(GATE)} test(s) FAILED: {GATE}", flush=True)
+        sys.exit(1)
+    print("== all tests passed", flush=True)
+
+
+if NT <= 0:
+    sys.exit(f"count = {NT}: no test points (an empty run is not a pass)")
 
 
 def rand_quat():
@@ -105,6 +129,7 @@ for it in range(NT):
         nV += 1
 log("S reduction (to the image of maximal tr; φ agrees exactly)", f"all {nS} agree, φ ≥ S*, smallest φ (units of s) = {P.s_of(minphi):.6f} ({time.time()-t0:.0f} s)")
 log("V coverage (the image of maximal tr lies in an accepted or L box, never in a discarded box)", f"{nV}/{nS}, misses {badV[:5]}")
+gate(nS > 0 and nV == nS and not badV, "S/V: reduction or coverage")
 
 # ---------- C counterexample search ----------
 t0 = time.time()
@@ -125,6 +150,7 @@ for it in range(NT):
     ok, _ = F.check_box(ch, lo, hi, L, M, cand[3], Sbar=Sb, T=P.default_T(Sb))
     acc += ok; nC += 1
 log("C counterexample search (boxes of width 2^-30 asked to certify φ(R) + 2^-20)", f"{nC} boxes, accepted {acc} ({time.time()-t0:.0f} s)")
+gate(nC > 0 and acc == 0, "C: a box certified phi(R) + 2^-20, or no box was tried")
 
 # ---------- P φ ≥ S̄ at points inside accepted boxes ----------
 t0 = time.time()
@@ -139,6 +165,7 @@ for it in range(min(NT, len(As))):
     viol += (ph < QD(SBAR)); nP += 1
     m = float(ph) - float(P.SSTAR); minmarg = m if minmarg is None else min(minmarg, m)
 log("P exact φ ≥ S̄ at points inside accepted boxes", f"{nP} points, violations {viol}, min φ − S* {minmarg:.4g} (units of S, {time.time()-t0:.0f} s)")
+gate(nP > 0 and viol == 0, "P: phi < Sbar inside an accepted box, or no point")
 
 # ---------- W local (generalised for D30: substitute the certificates of the local record exactly at points) ----------
 t0 = time.time()
@@ -146,6 +173,7 @@ rw = T30.test_w(PROB, LOCAL, n_uniform=NT, max_boxes=100)
 log("W local (generalised: with the recorded certificates, E = 0, a ≥ 0, F > 0, B ≤ φ, including corners and small ρ)",
     f"{rw['n']} points, violations {rw['viol_B_gt_phi'] + rw['viol_F_le_0'] + rw['viol_E'] + rw['viol_a']}, not_found {rw['not_found']}, "
     f"LP failures for φ {rw['phi_fail']}, min (B − S*)/ρ {rw['min_ratio']:.4g} (units of S, {time.time()-t0:.0f} s)")
+gate(rw["n"] > 0 and rw["viol_B_gt_phi"] + rw["viol_F_le_0"] + rw["viol_E"] + rw["viol_a"] == 0, "W: local violations, or no point")
 
 # ---------- X independent re-formulation (LP of d16b_common, s directly, different coordinates) ----------
 t0 = time.time()
@@ -176,6 +204,7 @@ for it in range(NT):
         Rb2 = Ft.T @ Rf @ Rs @ h.T @ Q1.T
         mxe = max(mxe, abs(Pb.lp(Rb2) - P.s_of(P.phi_exact(Rq)[0])))
 log("X independent re-formulation (difference to the LP of d16b_common, units of s)", f"float vs float {mx:.2e}, vs exact φ {mxe:.2e} ({time.time()-t0:.0f} s)")
+gate(mx < 1e-7 and mxe < 1e-7, "X: differs from the LP of d16b_common")
 
 
 # ---------- injected-error certificates ----------
@@ -187,7 +216,9 @@ def expect_fail(fn):
     except RuntimeError as e:
         return f"rejected ({e})"
     if isinstance(r, dict) and "closed" in r:
+        gate(not r["closed"], "injected error closed (not rejected)")
         return f"closed={r['closed']} (counts as rejected if not closed)"
+    gate(False, "injected error NOT rejected")
     return f"NOT rejected: {r}"
 
 
@@ -196,6 +227,7 @@ st = F.run(PROB, "_m1far", Sbar=SBAR + Fr(1, 1000), quiet=True, save=False, wmin
 log("m1 S* larger by 1e-3 (far, for reference)", f"closed {st['closed']}, split limit {st['X']}")
 ph2 = P.phi_exact(C.eye(), scale=Fr(1001, 1000))[0]
 log("m2 piece scaled by 1.001 (upper bound)", f"φ(I) = {float(ph2):.6f} > S* = {float(P.SSTAR):.6f}: {ph2 > P.SSTAR} (the optimal configuration no longer fits)")
+gate(ph2 > P.SSTAR, "m2: the piece scaled by 1.001 still fits")
 log("m2 piece scaled by 0.999 (local, S* unchanged)", expect_fail(lambda: Lc.run(PROB, "_m2", scale=Fr(999, 1000), quiet=True, save=False, P=P)))
 r = next(r for r in LEAVES if r["k"] == "A")
 Lneg = list(r["lam"]); i0 = min(range(P.NF), key=lambda i: Lneg[i]); j0 = max(range(P.NF), key=lambda i: Lneg[i])
@@ -230,8 +262,10 @@ for it in range(50):
     R = C.rot_exact(rand_quat())
     mis += P.phi_exact(R)[0] != P.phi_exact(C.mmul(C.mmul(G, R), Gi))[0]
 log("m5b mix in a non-symmetry pair (conjugated by 2·atan(1/2) about the x axis)", f"detected: φ disagrees in {mis} of 50")
+gate(mis > 0, "m5b: a non-symmetry pair was not detected")
 
 res["seconds"] = round(time.time() - t00, 1)
 res["note"] = "Arguments, code and tests were written by Claude with no third-party review; not a formal proof"
 json.dump(res, open(f"d30_{PROB}_tests.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("== total test time", res["seconds"], "s")
+finish()

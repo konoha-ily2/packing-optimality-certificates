@@ -5,6 +5,12 @@
 # What is checked (all exactly, by signs of elements of K): (1) b_f·x ≤ c₀ at all 40 vertices (container {b_f·x ≤ c}, c = s/(2√2) for a piece of unit edge),
 # (2) on the plane nc·x = h containing edge {3,15} (piece 0) and edge {4,16} (piece 1), the vertices of piece 0 are ≤ h and those of piece 1 are ≥ h (or the reverse).
 # Pieces and container are convex, so by (1) the pieces lie in the container, and by (2) the interiors of the 2 pieces do not meet. The piece vertices are V of d45_dodintet_upper (edge length 1 is checked below).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, math, itertools
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

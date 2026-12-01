@@ -17,6 +17,12 @@
 # Usage: python -X utf8 d30_s3_local.py run [--name name] [--no-lp] [--no-lift] [--fault kind] [--time-limit seconds] [--max-eval boxes]
 #        python -X utf8 d30_s3_local.py verify <record.json>
 #        python -X utf8 d30_s3_local.py probe     (only looks at G of the candidates in floating point)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, argparse, itertools, hashlib, os
 from fractions import Fraction as Fr
 import numpy as np

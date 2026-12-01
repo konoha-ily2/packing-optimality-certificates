@@ -10,6 +10,12 @@
 #   - Multipliers W: Σ_{k∈S} w_k c_k = 0, Σ w = 1 by Cramer's rule (w_j = Δ_j/Δ, Δ ∈ R). The remaining equations Σ_j (row)_j Δ_j − (right-hand side) Δ = 0 are checked to be 0 in R,
 #     and w_j > 0 is checked as φ(Δ_j)·φ(Δ) > 0 (balls).
 # Usage: python -X utf8 f6/f6_local3.py run|verify|fault|analyze|sample icoinico|<record.json> [--rho0 1/32]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, time, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

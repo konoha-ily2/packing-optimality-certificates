@@ -12,6 +12,9 @@ Coordinates (the piece scaled by √2, everything rational):
 Exact computations use fractions.Fraction, floating-point computations use numpy. To swap the piece, replace only
 the three PIECE_* parts (vertices, h_K, e_i) (for stage I0 of icoincub).
 """
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as Fr
 import itertools
 import numpy as np

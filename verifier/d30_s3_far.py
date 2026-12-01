@@ -10,6 +10,12 @@
 #   python -X utf8 d30_s3_far.py run [--name name] [--max-boxes N] [--time-limit seconds]
 #   python -X utf8 d30_s3_far.py replay [--name name]
 #   python -X utf8 d30_s3_far.py trial [--sec seconds]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, argparse, itertools
 from fractions import Fraction as Fr
 import d30_s3_common as T3

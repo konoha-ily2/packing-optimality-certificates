@@ -1,6 +1,9 @@
 # F6 stage 3: the two-step field L = K(y), K = Q[x]/(f) (x = s₀), y² = D (D ∈ K).
 # 2026-11-15, written by Claude (Opus 5.5). The arguments, code and tests were written by Claude and have no third-party review; this is not a formal proof.
 # An element is (u, v) (u + v·y, u, v ∈ K). Its sign is decided with arb by substituting the ball of s₀ and the ball of y (y = +√D; the ball of D is checked to be positive).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json
 from fractions import Fraction as Fr
 import flint

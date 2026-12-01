@@ -225,7 +225,9 @@ def run(mods, expect_fail=False, marks=None):
             bad.append(m)
             print("\n".join(l for l in log.splitlines() if "error" in l.lower())[-2000:], flush=True)
     print(f"== {len(mods) - len(bad)}/{len(mods)} as expected, {time.time() - t_all:.0f} s total")
-    return not bad
+    if not mods:      # v1.1.0 (CG7g): an empty list of modules is not a pass
+        print("== no module to build: FAILED", flush=True)
+    return bool(mods) and not bad
 
 
 def main(argv):

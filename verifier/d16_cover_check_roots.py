@@ -5,6 +5,12 @@
 # It changes no value and no decision rule (it only adds checks). It only reads json files and takes milliseconds.
 #
 # Usage: python -X utf8 d16_cover_check_roots.py [name1=d16_far_t0 name2=d16_far_t1 local=d16_local]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json
 from fractions import Fraction as Fr
 import d16_cover_common as C

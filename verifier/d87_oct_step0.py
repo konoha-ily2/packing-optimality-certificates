@@ -10,6 +10,12 @@ Units: |n| = 1. Lengths are given in "piece edge 1" (the original unit, = ration
 The floating-point parts (b) and (c) are not evidence (a multi-start descent can miss the minimum).
 Written by Claude (Opus 5.5). The arguments, code and tests were written by Claude and have no third-party review; this is not a formal proof.
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, time, itertools, argparse, zlib
 from fractions import Fraction as Fr
 import numpy as np

@@ -10,6 +10,12 @@
 #  M  injected-error certificates m1–m5
 #
 # Usage: python d16_cover_tests.py [count=300]   (reads the far records d16_far_t0/t1.boxes.jsonl.gz)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, gzip, time, random, itertools
 from fractions import Fraction as Fr
 import numpy as np
@@ -245,6 +251,7 @@ def main():
     log("C counterexample search", f"{nC} boxes asked to certify φ(R)+2^-20, accepted {nCacc}")
     log("X difference to the stage-1 LP", f"max |φ (exact) − stage-1 LP| over {nX} cases: {maxX:.2e}")
     need(nVmiss == 0 and nCacc == 0 and maxX < 1e-7, "S, V, C, X")
+    need(nS > 0 and nC > 0 and nX > 0, f"S, V, C, X: no test points (count = {NT})")   # v1.1.0 (CG7g): an empty run is not a pass
 
     # ---- P: φ ≥ S̄ at points of accepted boxes ----
     acc = [r for r in leaves if r["k"] == "A"]
@@ -257,7 +264,7 @@ def main():
         if v < C.SSTAR_UP:
             bad += 1
     log("P φ ≥ S̄ at points of accepted boxes", f"{nP} points, violations {bad}")
-    need(bad == 0, "P")
+    need(bad == 0 and nP > 0, "P")
 
     # ---- W: local ----
     nW = 0; badW = 0; minr = None
@@ -276,7 +283,7 @@ def main():
         r_ = (float(max(Bp, Bm)) - (1 + 2**.5/2)) / Nx
         minr = r_ if minr is None else min(minr, r_)
     log("W local (weak duality and B > S*, exact)", f"{nW} points, violations {badW}; min of (max B − S*)/N(x) {minr:.4f}")
-    need(badW == 0, "W")
+    need(badW == 0 and nW > 0, "W")
 
     # ---- M: injected-error certificates ----
     M = {}
@@ -324,6 +331,9 @@ def main():
             miss += 1
     M["m5 halved domain"] = f"of {NT} random rotations, {miss} not covered (> 0 means detected)"
     log("M injected-error certificates", M)
+    # v1.1.0 (CG7g): the injected errors must be detected; before, a "NOT rejected" was only written into the json (exit code 0)
+    need(not [k for k, v in M.items() if "NOT rejected" in str(v)], f"M: injected errors not rejected: {[k for k, v in M.items() if 'NOT rejected' in str(v)]}")
+    need(miss > 0, "M m5: the halved domain was not detected")
     RES["seconds"] = round(time.time() - t0, 1)
     json.dump(RES, open("d16_cover_tests.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print(f"== total test time {RES['seconds']} s")

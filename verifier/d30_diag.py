@@ -9,6 +9,12 @@
 # The unit is s (edge of the container). Rotations act from the left: R(ε) = exp(ε[ω]×) R*, d(R v)/dε = ω × R v.
 #
 # Usage: python -X utf8 d30_diag.py [case,case,...] [--procs 3]  → d30_diag.tsv and d30_diag.json
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, itertools, argparse
 import numpy as np
 from scipy.optimize import linprog, minimize

@@ -9,6 +9,9 @@
 #   G̃_μ(n, R) = max_v n·Rṽ + (1/4)Σ_f (n·(b₂ − b_f) + μ)·H̃_f(R) − (s/2)·n·b₂ − μs/2 − κ̃(n),  H̃_f(R) = max_v b_f·Rṽ.
 #   Š(R) = Σ_f H̃_f(R) − 2s  (s₁(R) ≤ s ⇔ Š ≤ 0).
 # Rotations use the same convention as d31_common: R = M(q)/|q|², q = (w, a, b, c).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools, math
 from fractions import Fraction as Fr
 import numpy as np

@@ -16,6 +16,12 @@
 #     [my own reasoning] T4̃ is needed only for R with s̃₁(R) ≤ s < s₀ (in the "shrink to make a gap" argument of 6.1, the placements that enter have s < s₀), so points with Š ≥ 0 may be discarded.
 # Acceptance is decided with rationals only. Floating point is used only for choosing candidates.
 # Usage: python -X utf8 d37_tet_n05_local.py run [--only T_S,...] [--name d37_tet_n05_local] / replay [--name ...]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

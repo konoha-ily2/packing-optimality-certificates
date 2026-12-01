@@ -5,6 +5,9 @@
 #   the margin of k = 8 (about 3e-8 in units of S), so the multiplier E = sum lambda n + mu R n0 deviated from 0 and the loss T*|E| ate the margin.
 # Fix: (1) set the LP tolerance to 1e-10, (2) on the support of the multipliers (faces with lambda_f > 1e-12, and mu) re-solve "E = 0, sum lambda = 1" by least squares (if a negative appears, keep the original multipliers).
 #   Acceptance is, as before, only the exact judgement of check_box (sound whatever the multipliers are; only whether it closes changes).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import numpy as np
 from scipy.optimize import linprog
 import d16e_far as F

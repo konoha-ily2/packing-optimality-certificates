@@ -6,6 +6,12 @@
 #   (3) Far (d44_far_par.py replay, D44_RHO0 = ρ₀): φ ≥ S̄ outside L₀, and S̄ > C0·s₀ with arb.
 #   Consistency of the premises: RHO0 of the far record = ρ₀ of the local part; the far record has 0 boxes not accepted and 0 LP failures; the local part is all accepted.
 # Usage: python -X utf8 f6_chain.py <pair> [--procs 4]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, time, subprocess, argparse
 from fractions import Fraction as Fr
 import flint
@@ -30,6 +36,7 @@ def main():
     FAR = f"f6/f6_{pair}_far"
     loc = json.load(open(LOCAL, encoding="utf-8"))
     far = json.load(open(os.path.join(HERE, FAR + ".json"), encoding="utf-8"))
+    need(loc.get("pair") == pair, f"the local record is for the pair {loc.get('pair')}, not {pair}")   # the local verify takes the pair from the record (CG4)
     need(loc.get("all_accepted") is True, "the local record is all accepted")
     need(far["closed"] is True and far["X"] == 0 and far["lp_fail"] == 0, "far record (split limits 0, LP failures 0)")
     need(Fr(far["params"]["RHO0"]) == Fr(loc["rho0"]), "RHO0 of the far part = ρ₀ of the local part")

@@ -2,6 +2,23 @@
 
 This document describes how the lower bounds are certified, how the far and local regions fit together, what the tests do, and what the Lean re-check covers. The reductions themselves are in [reduction_symmetric.md](reduction_symmetric.md), [reduction_tetrahedron.md](reduction_tetrahedron.md), [reduction_octintet.md](reduction_octintet.md), [reduction_tetintet.md](reduction_tetintet.md) and [reduction_dodintet.md](reduction_dodintet.md); the cases with three to five icosahedra or octahedra are in [plateau.md](plateau.md), and five tetrahedra in [reduction_tetintet_n05.md](reduction_tetintet_n05.md). §1–§7 describe the Python certificates and the Lean re-check of their arithmetic as in v0.3.0; the formal Lean proofs of the nineteen $n=2$ results are described in §8, and the additions of v1.0.0 in §9.
 
+### Terms used below
+
+| term | meaning |
+|---|---|
+| stage 0 | the upper bound: the optimal configuration is substituted exactly and shown to fit (§1, §7) |
+| far region, far | the rotation domain (after the symmetry reduction) minus the local boxes; covered by a tree of boxes, each accepted, discarded or outside, stored in a box record (§2) |
+| local region, local | small boxes around the minimiser(s), where the box bounds of the far region cannot work; proved by the local lemma of each reduction document (§3) |
+| to local | a far leaf that lies entirely in the local region and is therefore left to the local stage (§2) |
+| replay | re-deciding every leaf of a stored record and rebuilding its tree, without searching again (§2) |
+| re-run | running a checker again from the start; for the local stages that store no record, this is the check (§3, §7) |
+| tests | separate scripts that exercise the checkers with random cases and with injected errors (§5); they are not part of the proofs |
+| Lean re-check | the arithmetic of the certificates rebuilt in Lean with `native_decide` (§6); not a formal proof |
+| formal proof | the Lean theorems of the nineteen $n=2$ results, from `Spec.lean`, kernel-checked (§8) |
+| tokens, `Tok*` | a far tree exported to Lean as a preorder sequence of "split"/"leaf" tokens; the `Tok*` modules hold chunks of such sequences (§6) |
+| $T_A$, $T_B$ (`TA`, `TB`) | the two tubes of the local region of dodintet, with one local leaf record each (§3) |
+| `d16`, `d28`, `d30`, `d30_s3`, `d31`, `d37`, `d40`, `d44`, `d45`, `d87`, `E3i`, … | numbers of the authors' working notes, kept as prefixes of file and module names; they carry no meaning of their own. Which prefix belongs to which case is listed in the README ([Repository layout](../README.md#repository-layout)) |
+
 ## 1. Structure of one proof
 
 Each case is the combination of three Python checks and one Lean re-check:
@@ -46,7 +63,7 @@ Replay reads only the box record. It (i) re-decides every accepted, discarded an
 
 ## 3. Local region: re-running is the check
 
-The local stage stores no box record. Its result ("closed": every face closed, split limit 0) is produced by re-running the tool, which redoes the exact zero-order identities and the box bounds. Acceptance is integer-only; floating point is used only to order the candidates tried on each box.
+For the cases not marked (stored) in the table below, the local stage stores no box record: its result ("closed": every face closed, split limit 0) is produced by re-running the tool, which redoes the exact zero-order identities and the box bounds. Acceptance is integer-only; floating point is used only to order the candidates tried on each box. For the cases marked (stored), the local leaves are saved in a record and re-decided by a verifier (see "Stored local records" below).
 
 The local polynomials are built with sympy (expansion, simplification, `cancel`, `Poly`); the far polynomials use python-flint integer polynomials.
 
@@ -87,6 +104,8 @@ The Python checkers rely on:
 An error in these would invalidate the corresponding check. The tests P, C and X partially exercise them; the Lean re-check (§6) is independent of all three.
 
 Versions used: Python 3.10.5, python-flint 0.9.0, sympy 1.14.0, numpy 2.2.6, scipy 1.15.3 (numpy and scipy only propose candidates); see `requirements.txt`.
+
+Python 3.10.7 and later (and 3.11 and later) limit conversions between `int` and `str` to 4,300 digits by default. Some records hold integers of about 6,000 digits, so the equality chains of §9 (cubindod, icoinico, dodindod, octinoct) stop with `ValueError: Exceeds the limit (4300 digits) for integer string conversion` under that limit. Every checker in `verifier/` that can be run as a script lifts it when it starts (`sys.set_int_max_str_digits(0)` where the function exists, and `PYTHONINTMAXSTRDIGITS=0` for the processes it starts), so a checker can also be run directly; `tests/replay_all.py` and `tests/run_python_tests.py` also set `PYTHONINTMAXSTRDIGITS=0` for every checker they start. Lifting the limit changes no result, only whether the conversion is allowed. With the limit lifted, the four chains pass under Python 3.14.5 with python-flint 0.9.0 and SymPy 1.14.0 (2026-11-29, `tests/replay_all.py cubindod_eq dodindod_eq icoinico_eq octinoct_eq`, 2 processes: 229 s, 496 s, 688 s, 749 s, other jobs running at the same time). Run directly, without the runner and without `PYTHONINTMAXSTRDIGITS` in the environment, `f6_chain_cubindod.py --procs 2` passes under Python 3.14.5 (2026-11-30, 161 s).
 
 ## 5. Tests
 
@@ -195,17 +214,21 @@ This list is about the re-check of the arithmetic in this section. For the ninet
 
 ## 7. Reproduction
 
+The `bash` blocks use POSIX shell syntax (`cp`, `mkdir -p`, `NAME=value command`). On Windows run them in a POSIX shell such as Git Bash, not in PowerShell or cmd.
+
 Python 3.10 or later with the packages in `requirements.txt`; all commands from the repository root unless stated. File names are listed in [certificates/README.md](../certificates/README.md).
 
 **Replay the stored certificates** (reads `certificates/` only; includes `d16_cover_check_roots.py` for cubinoct):
 
 ```bash
+# in: repository root
 python -X utf8 tests/replay_all.py
 ```
 
-**Re-run the local lemma** (the local stage stores no box record; re-running it is the check). The verifier reads nothing from `certificates/` here, but writes a summary `<name>.json` into the current directory, so run it in a scratch directory:
+**Re-run the local lemma** (for the cases not marked (stored) in the table of §3 there is no box record, and re-running is the check). The verifier reads nothing from `certificates/` here, but writes a summary `<name>.json` into the current directory, so run it in a scratch directory:
 
 ```bash
+# in: repository root (then work/run)
 mkdir -p work/run && cd work/run
 python -X utf8 ../../verifier/d16_cover_local.py                       # cubinoct  -> d16_local.json
 python -X utf8 ../../verifier/d16d_local.py icoincub                   # -> d16d_icoincub_local.json
@@ -218,6 +241,7 @@ python -X utf8 ../../verifier/d28_local.py --prob cubintet
 **Stage 0** (exact substitution of the optimal configuration; upper bound):
 
 ```bash
+# in: work/run
 python -X utf8 ../../verifier/d16d_step0.py cubinoct      # likewise icoincub, dodinico, icoinoct
 python -X utf8 ../../verifier/d28_step0.py --prob icointet --skip-map
 python -X utf8 ../../verifier/d28_step0.py --prob cubintet --skip-map
@@ -228,6 +252,7 @@ python -X utf8 ../../verifier/d28_step0.py --prob cubintet --skip-map
 **Re-create the far certificates from scratch** (writes `<name>.json` and `<name>.boxes.jsonl.gz` into the current directory; the parameters below are those of the recorded runs, and the result can be compared with `certificates/`):
 
 ```bash
+# in: work/run
 python -X utf8 ../../verifier/d16_cover_far.py run d16_far_t0 --troot 0,1/2
 python -X utf8 ../../verifier/d16_cover_far.py run d16_far_t1 --troot 1/2,1
 python -X utf8 ../../verifier/d16d_far.py run icoincub --T 1/2
@@ -240,6 +265,7 @@ python -X utf8 ../../verifier/d28_far.py run --prob cubintet --procs 3
 **v0.2.0 cases** (same scratch directory; the parameters are those of the recorded runs):
 
 ```bash
+# in: work/run (except the n = 2..5 lines at the end)
 # icoindod (d16d_*, T = 77/64 by default) and octindod (d16e_*, T = 13/16 by default)
 python -X utf8 ../../verifier/d16d_step0.py icoindod
 python -X utf8 ../../verifier/d16d_far.py run icoindod && python -X utf8 ../../verifier/d16d_far.py replay icoindod
@@ -267,6 +293,7 @@ python -X utf8 verifier/plateau_end_check.py
 **v0.3.0 cases** (same scratch directory):
 
 ```bash
+# in: work/run
 # octinico (stage 0 is test U of d30_s3_tests.py)
 python -X utf8 ../../verifier/d30_s3_far.py run && python -X utf8 ../../verifier/d30_s3_far.py replay
 python -X utf8 ../../verifier/d30_s3_local.py run
@@ -312,6 +339,7 @@ The re-created cubinico local record has three more fields in `params` (`SSTAR_s
 **Lean re-check** (elan installs the toolchain pinned in `lean/lean-toolchain`; the re-check modules import no Mathlib, but the project's `lakefile.toml` now requires Mathlib for the formal proofs, so `lake exe cache get` is needed once; the formal proofs are built with `python build.py formal`, see §8 and [lean/README.md](../lean/README.md#formal-proofs-v10)):
 
 ```bash
+# in: repository root (then lean/)
 cd lean
 python build.py icoinoct      # one case; also cubinoct, icoincub, dodinico, icointet, cubintet, icoindod, octindod, cubinico, octintet,
                               # octinico, tetintet, dodincub, dodinoct, dodintet, tetintet_n05
@@ -323,7 +351,7 @@ python build.py inject plateau
 
 To re-export the Lean data from the Python records: `python -X utf8 lean/tools/export_d16.py --prob icoinoct` (likewise `dodinico`, `icoincub`, `cubinoct`) and `python -X utf8 lean/tools/export_d28.py --prob icointet` (or `cubintet`); the exporters do not rewrite files whose content is unchanged.
 
-**Running times.** The development runs took, at low priority on one desktop CPU: cubinoct under 10 seconds (far 3.3 s, local 5.1 s); icoincub about half a minute (far + local); icoinoct about 2 minutes; dodinico about 4–5 minutes (far 107 s + replay 54 s + local 147 s); icointet about 5 minutes (far 178 s on 2 processes, replay 87 s, local 28 s); cubintet about 11 minutes (far 247 s on 3 processes, replay 327 s, local 71 s). The test scripts take 1–17 minutes per case. v0.2.0: icoindod about 1 minute (far 19 s, replay 10–14 s, local 29 s); octindod about 3 minutes (far 63 s, replay 27–44 s, local 30–44 s); cubinico about 2–3 minutes (far 60 s, local 26 s, `d30_claim.py` 68 s); octintet about 2 minutes on 4–8 processes (far 25–39 s, $J$ 11–18 s, $C$ 12–18 s, `replay_all` 25–31 s); the plateau scripts a few seconds. v0.3.0: octinico about 10 minutes (far 14–57 s, replay 7–35 s, local 2–4 min, verify 2.5–3.5 min, `d30_s3_claim.py` 5 min); tetintet about 35–40 minutes (local 451–466 s on one process, far 1,528–1,928 s on 2 processes, chain 2.5–3 min); dodincub about 5 minutes (local 68 s, far 71 s, `d30_claim.py` 112 s) and dodinoct about 5 minutes (local 22 s, far 153 s, `d30_claim.py` 102 s), with the translated code; dodintet about 2.3 hours on 8 processes for the far run (8,051 s; local 27 + 11 s), replay 358 s on 8 processes (980 s on 4); tetintet_n05 local 97–158 s, far 1,983–3,233 s on 3 processes, `replay_both` 434–449 s. Tests: icoindod and octindod about 12–14 minutes, cubinico about 15 minutes, octintet about 22 minutes, octinico about 6 minutes, tetintet about 2 minutes (W, t1–t6, L1: 85 s; R3: 25 s), dodincub about 18 minutes and dodinoct about 26 minutes (`d30_tests_full.py`; `d30x_testsX.py` 2–5 minutes), dodintet about 6 minutes plus chain 5–8 minutes, tetintet_n05 about 15 minutes for the local tests (905 s; tb and ts run until their time limit) and 671–795 s for test X of the far tests alone.
+**Running times.** All times in this document and in `lean/` were measured on one machine: AMD Ryzen 7 5800X (8 cores / 16 threads), 64 GB RAM with a 16 GB page file, Windows 11; the number of processes is given where more than one was used. The development runs took, at low priority on one desktop CPU: cubinoct under 10 seconds (far 3.3 s, local 5.1 s); icoincub about half a minute (far + local); icoinoct about 2 minutes; dodinico about 4–5 minutes (far 107 s + replay 54 s + local 147 s); icointet about 5 minutes (far 178 s on 2 processes, replay 87 s, local 28 s); cubintet about 11 minutes (far 247 s on 3 processes, replay 327 s, local 71 s). The test scripts take 1–17 minutes per case. v0.2.0: icoindod about 1 minute (far 19 s, replay 10–14 s, local 29 s); octindod about 3 minutes (far 63 s, replay 27–44 s, local 30–44 s); cubinico about 2–3 minutes (far 60 s, local 26 s, `d30_claim.py` 68 s); octintet about 2 minutes on 4–8 processes (far 25–39 s, $J$ 11–18 s, $C$ 12–18 s, `replay_all` 25–31 s); the plateau scripts a few seconds. v0.3.0: octinico about 10 minutes (far 14–57 s, replay 7–35 s, local 2–4 min, verify 2.5–3.5 min, `d30_s3_claim.py` 5 min); tetintet about 35–40 minutes (local 451–466 s on one process, far 1,528–1,928 s on 2 processes, chain 2.5–3 min); dodincub about 5 minutes (local 68 s, far 71 s, `d30_claim.py` 112 s) and dodinoct about 5 minutes (local 22 s, far 153 s, `d30_claim.py` 102 s), with the translated code; dodintet about 2.3 hours on 8 processes for the far run (8,051 s; local 27 + 11 s), replay 358 s on 8 processes (980 s on 4); tetintet_n05 local 97–158 s, far 1,983–3,233 s on 3 processes, `replay_both` 434–449 s. Tests: icoindod and octindod about 12–14 minutes, cubinico about 15 minutes, octintet about 22 minutes, octinico about 6 minutes, tetintet about 2 minutes (W, t1–t6, L1: 85 s; R3: 25 s), dodincub about 18 minutes and dodinoct about 26 minutes (`d30_tests_full.py`; `d30x_testsX.py` 2–5 minutes), dodintet about 6 minutes plus chain 5–8 minutes, tetintet_n05 about 15 minutes for the local tests (905 s; tb and ts run until their time limit) and 671–795 s for test X of the far tests alone.
 
 ## 8. Formal proofs in Lean (v1.0)
 
@@ -338,11 +366,11 @@ The nineteen $n=2$ results are formally verified in Lean 4 (kernel-checked, stan
 | kernel-only certificate modules | `lean/PackLean/*/K/`, `*/KL/`, `*/KR/`, `D16/Kernel*.lean`, `E3f/`, `E3h/`, `E3i/`, `Kernel/` and others listed in [lean/README.md](../lean/README.md); written by the generators in `lean/tools/` from the records |
 | generated dodintet modules (not stored, 258 files, 223 MB) | `lean/tools/e3i/rebuild.py` writes them and checks them against `export_meta_kernel.json` (101 `Gen/` files) and `sha256_bun_nt.txt` (159 `Bun/`, `NT/` files: 157 in the closure, plus `Bun/All.lean` and `Bun/NTree.lean`, which are written but not built) |
 
-**Build and axioms.** `lean/build_log.txt` records the build of 2026-11-25 (Lean `v4.36.0-rc2`, Mathlib commit `9d581dfff2e41de989072ea63abf3daf69311520`) in the authors' working tree, whose sources are byte-identical to `lean/` (`lean/SHA256SUMS_sources.txt`; 57 files of the closure are English copies that differ only in comments, `lean/sources_vs_worktree.tsv`). The Lake artifact cache was disabled and `Spec`, the 19 case modules and `N2All` were each built with `lake build <module>`, one at a time. This build was made after the last source edits (comments in section 6 of `Spec.lean` and in the D44 modules, `#assert_std_axioms` for `cubindod_n02_proof`), so Lake rebuilt every module that imports `Spec.lean`: the modules of `PackLean.Formal`, the hand-written `E3i.BunCore` and `E3i.BunCase`, `N2All`, and the generated `E3i.Bun` and `E3i.NT` modules (the 154 `E3i.Bun` modules were built two at a time first, in 77 steps, to keep memory down). An earlier build of the same day, with the compiled files of the 113 hand-written modules of `PackLean.Formal` deleted beforehand, also passed. All 21 targets (`Spec`, the 19 case modules, `N2All`) exited with 0, with no error and no `sorry`; every axiom report printed by the build (`#print axioms` and the audit lines of `#assert_std_axioms`) lists only `propext`, `Classical.choice`, `Quot.sound`. The rest of the closure (the generated certificate modules, the checkers, Mathlib) was reused from earlier builds; the 258 generated dodintet modules were rebuilt from scratch on 2026-11-24 in 34,133 s (`lean/tools/e3i/README.md`). The per-target times in the log range from 35 s (`CubTet`) to 292 s (`OctIco`).
+**Build and axioms.** `lean/build_log.txt` records the build of 2026-11-25 (Lean `v4.36.0-rc2`, Mathlib commit `9d581dfff2e41de989072ea63abf3daf69311520`) in the authors' working tree, whose sources are byte-identical to `lean/` (`lean/SHA256SUMS_sources.txt`; 57 files of the closure are English copies that differ only in comments, `lean/sources_vs_worktree.tsv`). The Lake artifact cache was disabled and `Spec`, the 19 case modules and `N2All` were each built with `lake build <module>`, one at a time. This build was made after the last source edits (comments in section 6 of `Spec.lean` and in the D44 modules, `#assert_std_axioms` for `cubindod_n02_proof`), so Lake rebuilt every module that imports `Spec.lean`: the modules of `PackLean.Formal`, the hand-written `E3i.BunCore` and `E3i.BunCase`, `N2All`, and the generated `E3i.Bun` and `E3i.NT` modules (the 154 `E3i.Bun` modules were built two at a time first, in 77 steps, to keep memory down). An earlier build of the same day, with the compiled files of the 113 hand-written modules of `PackLean.Formal` deleted beforehand, also passed. All 21 targets (`Spec`, the 19 case modules, `N2All`; `python build.py formal` lists 20, because `Spec` is built as a dependency of them) exited with 0, with no error and no `sorry`; every axiom report printed by the build (`#print axioms` and the audit lines of `#assert_std_axioms`) lists only `propext`, `Classical.choice`, `Quot.sound`. The rest of the closure (the generated certificate modules, the checkers, Mathlib) was reused from earlier builds; the 258 generated dodintet modules were rebuilt from scratch on 2026-11-24 in 34,133 s (`lean/tools/e3i/README.md`). The per-target times in the log range from 35 s (`CubTet`) to 292 s (`OctIco`).
 
 **Memory.** A single `lake build PackLean.Formal.N2All` with all 113 hand-written modules of `PackLean.Formal` to rebuild reached 91.6 GB of private memory and was stopped; built one target at a time the peak was 15.6–26.3 GB. `python build.py formal` builds one target at a time.
 
-**What remains outside Lean.** That `Spec.lean` states the intended problem and values (checked by reading, by Claude models only); the trusted base (Lean kernel, the release candidate `v4.36.0-rc2`, the Mathlib commit above; no external re-checker of the compiled files was used); the absence of a third-party rebuild and of a build from this copy of the repository; the exact values $s^{\ast}=s_0$ of the six enclosures (§9); the remarks on reflections and on forbidding contact; all results with $n\ge3$.
+**What remains outside Lean.** That `Spec.lean` states the intended problem and values (checked by reading only: by Claude models and once by ChatGPT, not by a human; that the five vertex sets are regular solids of edge 1 is not a Lean theorem); the trusted base (Lean kernel, the release candidate `v4.36.0-rc2`, the Mathlib commit above; no external re-checker of the compiled files was used); the absence of a third-party rebuild and of a build from this copy of the repository; the exact values $s^{\ast}=s_0$ of the six enclosures (§9); the remarks on reflections and on forbidding contact; all results with $n\ge3$.
 
 ## 9. Additions in v1.0.0
 
@@ -382,3 +410,11 @@ Tests of the enclosures: u4 raises $\bar s$ above $s_{\rm up}$ and checks that e
 Reductions: [reduction_octincub_n09.md](reduction_octincub_n09.md), [reduction_dodinico_n13.md](reduction_dodinico_n13.md), [reduction_tetintet_n03.md](reduction_tetintet_n03.md).
 
 **Change to ten v0.3.0 checkers.** `verifier/d30_local.py` gained one line in the coverage check of `verify` (an additional guard against holes in the cover: no level of the tree may have more boxes than recorded leaves not yet seen; acceptance is unchanged). It now has the same tokens as the authors' working version. The same line (the same check on the trees of the far records and of the stored local leaves) was added to `d16_cover_far.py`, `d28_far.py`, `d30_far.py`, `d31_far.py`, `d31_local.py`, `d37_tet_n05_far.py`, `d37_tet_n05_local.py`, `d40_far.py` and `d40_local.py`. All replays of v0.3.0 and the replays that import `d30_local.py` were re-run afterwards and passed; see [review_log.md](review_log.md#findings-while-assembling-v100).
+
+## 10. Additions in the revised version of the paper (after v1.0.1)
+
+**Radicals (Remark `rem:radicals` of the paper).** `verifier/p1_galois.py` decides for the six algebraic values of Theorem 2.3 whether they can be written with radicals (factorization types mod p, Jordan's theorem, and over $\mathbb Q(\sqrt5)$ where $\sqrt5\in\mathbb Q(s_0)$); `verifier/p1_dodintet_radical.py` writes $s_0$ of `dodintet_n02` with nested square roots and checks the expression exactly (its $\sqrt2$-multiple has the minimal polynomial $P_w$ of `d45_dodintet_step0.json`). Both read the polynomials from `certificates/` (the files of Table 2 of the paper) and need python-flint and SymPy; about 10 s and 2 s. Result: only `dodintet` is solvable (degree 4 over $\mathbb Q(\sqrt5)$); the other five have Galois group $S_5$, $S_{10}$ over $\mathbb Q$, or $S_{14}$, $S_{16}$, $S_{24}$ over $\mathbb Q(\sqrt5)$. This is a side remark and is not used in any proof.
+
+**Table 2: the polynomials that fix $s_0$.** `verifier/p1_table2.py` checks, for the six polynomials $P$ of Table 2 and for $P_w$ of `dodintet_n02`, the degree, irreducibility over $\mathbb Q$ (python-flint), the leading coefficient and the longest coefficient where the table states them, and, with Sturm sequences in exact rational arithmetic (SymPy `count_roots`), the number of real (for `octinoct`, positive) roots, that the stated interval holds exactly one root and none at its ends, and how many roots lie above it. For `dodintet` it also checks that $P(s)$ is a constant times $P_w(\sqrt2 s)P_w(-\sqrt2 s)$ and that the root of $P_w$ in its interval, divided by $\sqrt2$, lies in the interval of $P$. About 13 s; exit code 1 if a check fails. Run on 2026-11-30 (Python 3.14.5, python-flint 0.9.0, SymPy 1.14.0): all 50 checks pass. In the proofs of equality, $s_0$ is defined as the root of $P$ in the interval, so "exactly one root" is what makes that definition sound; the other checks (irreducibility, which root) support Remark `rem:irred` and the description in Table 2 and are not used in the proofs.
+
+**Fixes to the checkers after a code review (CG4).** A code review of the Python checkers of the six equalities (by ChatGPT, given only the public v1.0.1 files; not a human review) and our own search for the same patterns found places where a broken input or a broken run could still pass. None of them affects the published results: the stored records and the published runs are not of that form (checked: the exit codes, both tubes `T_A` and `T_B` in the local record `d45x_dodintet_local` of the dodintet equality, and one tube in each of the two local records of the dodintet enclosure (`T_A` in `d45_dodintet_local_TA`, `T_B` in `d45_dodintet_local_TB`), together both, no `L` leaf with an empty name among the 268 + 223 + 987 `L` leaves of `d40x_far`, `d40_far` and `d37_tet_n05_far`, and the `pair` of the four F6 local records). The fixes: (1) `d40x_tests.py --only chain` and `d45x_dodintet_tests.py --only chain` now exit with code 1 when a child checker fails (before, they printed `chain pass/fail False` and exited with 0, so `tests/replay_all.py` reported OK); (2) `d45x_dodintet_local.py replay` (the equality; one record with both tubes) takes the tubes to check from the code (`TUBES`), not from the header of the record, requires the record to have exactly those tubes, and refuses the trial override `D45_TUBES`; `d45_dodintet_local.py replay` (the enclosure; one record per tube) takes the tube with `--tube` (default: all of `TUBES`), requires the record to have exactly that tube and also refuses `D45_TUBES`, and `d45_dodintet_tests.py --only chain` passes `--tube T_A` and `--tube T_B` to the two records and checks that together they are `TUBES`; (3) the far replays of `d40x_far.py`, `d40_far.py` and `d37_tet_n05_far.py` reject an `L` leaf whose name is empty (before, a leaf outside every local cube matched an empty name); (4) every checker and runner stops at start-up under `python -O` or `PYTHONOPTIMIZE`, which would remove the `assert` checks; (5) `f6_chain.py` and `f6_chain_cubindod.py` check that the `pair` of the local record is the pair being checked. `tests/reject_cg4.py` runs eight injected errors (the four that passed before the fixes, the `pair` swap, the two ways of optimizing, and the dodintet enclosure chain with the record of `T_B` replaced by a copy of the record of `T_A`, after checking that the chain passes on the original records) and requires each to be rejected for the expected reason: all eight are rejected (2026-12-01, about 1 min). The eighth was added because the first version of fix (2) also applied the two-tube rule to the enclosure, whose records hold one tube each, so that its chain rejected its own correct records; this was found by `tests/replay_all.py` and corrected as described in (2). Because the entry scripts of `octincub_n09`, `dodinico_n13` and `tetintet_n03` changed (fix (4) and the lifted digit limit), their manifests, which hold the SHA-256 of the code, no longer matched; their test results (`d86_tests.json`, `d87_oct_tests.json`, `d87_dod_tests.json`) and manifests (`d86_manifest.json`, `d87_oct_manifest.json`, `d87_dod_manifest.json`) were regenerated with the current code on 2026-12-01 (`certificates/SHA256SUMS` updated); the hashes of the records in the new manifests are those of v1.0.0. `tests/replay_all.py` passes on all cases with the fixed checkers (2026-12-01, 112 minutes).

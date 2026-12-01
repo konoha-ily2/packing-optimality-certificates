@@ -8,6 +8,12 @@
 # in normalised coordinates z = r·θ (θ on the boundary faces of the box, r ∈ [0, 1]) G_c = r·H_c. For each box in (r, 4 components of θ), some c
 # gives lower bound of H_c > 0, shown with integers only. Then F > β·y on L \ {(n*, R_c)}, and F = 0 = κ at (n*, R_c).
 # Usage: python d28_local.py [--prob P] [--name name] [--c-shift fraction] [--scale fraction] (the last two are for injected-error tests)
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import sympy as sp

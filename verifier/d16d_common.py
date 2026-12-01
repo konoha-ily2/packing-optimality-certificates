@@ -6,6 +6,9 @@
 #   φ(R) = min S  s.t.  n_f·t + h_f(R) ≤ S (all f), (R n0)·t ≤ −D0, h_f(R) = max_v n_f·R v
 # The minimum over SO(3) is S*. The field is Q(√D) (D per problem: 5 for icoincub and dodinico, 2 for cubinoct).
 # Rotations use 4 quaternion charts (as in d16c). Acceptance is an integer computation with √D enclosed between rationals.
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as Fr
 import itertools
 import math

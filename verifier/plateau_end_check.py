@@ -14,6 +14,12 @@ Checked exactly here:
 Note: r² (1/6 for octintet, (7+3√5)/24 for icointet) is a hand-written number. Python alone does not detect an error in the input r.
 Deriving r from the pieces is done by inrad_*_ok in Lean and by the floating-point comparison in the notes (FD_plateau_end_review fixable 4).
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as F
 from itertools import combinations
 import sys

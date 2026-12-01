@@ -6,6 +6,12 @@
 # The record is written to d40_upper.json in the current directory. Its keys are those of the original record, some of them in Japanese
 # (written below with \u escapes): K_INSIDE "inside the container", K_SEP "separated by the separating plane",
 # K_GAP "top end − bottom end", K_DEN "number of digits of the denominator", K_S0 "s_up − s0" (with the minus sign U+2212).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import json, os, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

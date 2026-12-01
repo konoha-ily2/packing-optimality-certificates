@@ -2,9 +2,15 @@
 # 2026-11-15, written by Claude (Opus 5.5). The arguments, code and tests were written by Claude and have no third-party review; this is not a formal proof.
 #   (1) Upper bound (redo f6_field_cubindod.py): the configuration that fits at s₀, exactly in K → s* ≤ s₀.
 #   (2) Local (f6_local_cubindod.py verify): φ ≥ C0·s₀ on {‖p − p*‖∞ ≤ ρ₁} ⊇ L.
-#   (3) Far (d44_far_par.py replay, D44_RHO0 = ρ₀): φ ≥ S̄ outside L, and S̄ ≥ C0·s₀ with arb.
+#   (3) Far (d44_far_par.py replay, D44_RHO0 = ρ₀): φ ≥ S̄ outside L, and S̄ > C0·s₀ with arb (strict, as the code checks).
 #   Consistency of the premises: RHO0 of the far record = ρ₀ of the local part; the far record has 0 boxes not accepted and 0 LP failures.
 # Usage: python -X utf8 f6_chain_cubindod.py [--procs 2]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, time, subprocess, argparse
 from fractions import Fraction as Fr
 import flint
@@ -27,10 +33,11 @@ def main():
     loc = json.load(open(LOCAL, encoding="utf-8"))
     far = json.load(open(os.path.join(HERE, FAR + ".json"), encoding="utf-8"))
     # consistency of the premises
+    need(loc.get("pair") == "cubindod", f"the local record is for the pair {loc.get('pair')}, not cubindod")   # the local verify takes the pair from the record (CG4)
     need(loc.get("all_accepted") is True, "the local record is all accepted")
     need(far["closed"] is True and far["X"] == 0 and far["lp_fail"] == 0, "far record (split limits 0, LP failures 0)")
     need(Fr(far["params"]["RHO0"]) == Fr(loc["rho0"]), "RHO0 of the far part = ρ₀ of the local part")
-    # S̄ ≥ C0·s₀ (arb). C0 = 1 + √5/2 (d44_cubindod)
+    # S̄ > C0·s₀ (arb, strict). C0 = 1 + √5/2 (d44_cubindod)
     import f6_local_cubindod as FL
     E, ball, d = FL.load_field()
     import d44_problems as DP; DP.install()

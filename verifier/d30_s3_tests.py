@@ -2,6 +2,9 @@
 # "exact φ = S* at 50 points on the family" (FAM) and tests of the seam of the tube (TUBE). 2026-11-13, written by Claude (Opus 5.5).
 # Arguments, code and tests were written by Claude with no third-party review; this is not a formal proof. Existing files are not changed.
 # Usage: python -X utf8 d30_s3_tests.py [count=300] [local record=d30_s3_octinico_local.json] → d30_s3_octinico_tests.json
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, gzip, time, random, math
 from fractions import Fraction as Fr
 import numpy as np
@@ -36,6 +39,27 @@ ARC = (-0.011307, 0.015864)       # ends of the arc from d30_s3_scan (floating p
 
 def log(k, v):
     res[k] = v; print(k, ":", v, flush=True)
+
+
+# ---------- exit code (v1.1.0, CG7g): every test below records its pass condition here; exit code 1 if one fails ----------
+GATE = []
+
+
+def gate(ok, what):
+    if not ok:
+        GATE.append(what)
+        print("TEST FAILED:", what, flush=True)
+
+
+def finish():
+    if GATE:
+        print(f"== {len(GATE)} test(s) FAILED: {GATE}", flush=True)
+        sys.exit(1)
+    print("== all tests passed", flush=True)
+
+
+if NT <= 0:
+    sys.exit(f"count = {NT}: no test points (an empty run is not a pass)")
 
 
 def rand_quat():
@@ -129,6 +153,7 @@ finally:
     SL.install_tube(); SF.install()
 log("TUBE seam", dict(L_boxes=len(Ls), L_points=npt, L_points_outside_tube=badL, outside_points=nout, outside_points_in_L=leak,
                        replay_with_rho0_1_32=tube_mis, sec=round(time.time() - t0, 1)))
+gate(npt > 0 and badL == 0 and nout > 0 and leak == 0 and str(tube_mis).startswith("failed"), "TUBE seam")
 
 # ---------- S reduction, V cover ----------
 t0 = time.time()
@@ -159,6 +184,7 @@ for it in range(NT):
         nV += 1; inL += ("L" in kinds)
 log("S reduction (to the image with max tr, φ agrees exactly)", f"all {nS} agree, φ ≥ S*, min φ (in units of s) = {P.s_of(minphi):.6f} ({time.time()-t0:.0f} s)")
 log("V cover (the image with max tr falls into an accepted or tube box, never into a discarded box)", f"{nV}/{nS} (tube {inL}), misses {badV[:5]}")
+gate(nS > 0 and nV == nS and not badV, "S/V: reduction or cover")
 
 # ---------- C counterexample search ----------
 t0 = time.time()
@@ -179,6 +205,7 @@ for it in range(NT):
     ok_, _ = F.check_box(ch, lo, hi, Lm, M, cand[3], Sbar=Sb, T=P.default_T(Sb))
     acc += ok_; nC += 1
 log("C counterexample search (claim φ(R) + 2^-20 on boxes of width 2^-30)", f"accepted {acc} of {nC} boxes ({time.time()-t0:.0f} s)")
+gate(nC > 0 and acc == 0, "C: a box certified phi(R) + 2^-20, or no box was tried")
 
 # ---------- P φ ≥ S̄ at points in accepted boxes ----------
 t0 = time.time()
@@ -193,6 +220,7 @@ for it in range(min(NT, len(As))):
     viol += (ph < QD(SBAR)); nP += 1
     m = float(ph) - float(P.SSTAR); minmarg = m if minmarg is None else min(minmarg, m)
 log("P exact φ ≥ S̄ at points in accepted boxes", f"{nP} points, violations {viol}, min φ − S* {minmarg:.4g} (in units of S, {time.time()-t0:.0f} s)")
+gate(nP > 0 and viol == 0, "P: phi < Sbar inside an accepted box, or no point")
 
 
 # ---------- W local (exact substitution of the recorded certificate at points, in tube coordinates) ----------
@@ -304,6 +332,7 @@ log("W local (tube; E = 0, a ≥ 0, F > 0, B ≤ φ with the recorded certificat
     f"LP failures of φ {rw['phi_fail']}, min (B − S*)/ρ (divided by the tube ρ) {rw['min_ratio']} (in units of S), lift points {rw.get('lift_points', 0)}, boxes {rw['boxes_cornered']}/{rw['boxes_total']}, "
     f"kinds {rw['kinds']}, {rw['sec']} s")
 res["W_detail"] = rw
+gate(rw["n"] > 0 and rw["viol_B_gt_phi"] + rw["viol_F_le_0"] + rw["viol_E"] + rw["viol_a"] == 0, "W: local violations, or no point")
 
 # ---------- X independent rewrite (the LP of d16b_common) ----------
 t0 = time.time()
@@ -334,6 +363,7 @@ for it in range(NT):
         Rb2 = Ft.T @ Rf @ Rs @ h.T @ Q1.T
         mxe = max(mxe, abs(Pb.lp(Rb2) - P.s_of(P.phi_exact(Rq)[0])))
 log("X independent rewrite (difference from the LP of d16b_common, in units of s)", f"float vs float {mx:.2e}, vs exact φ {mxe:.2e} ({time.time()-t0:.0f} s)")
+gate(mx < 1e-7 and mxe < 1e-7, "X: differs from the LP of d16b_common")
 
 
 # ---------- certificates with injected errors ----------
@@ -347,7 +377,9 @@ def expect_fail(fn):
     except TimeoutError as e:
         return f"not closed ({str(e)[:120]})"
     if isinstance(r, dict) and "closed" in r:
+        gate(not r["closed"], "injected error closed (not rejected)")
         return f"closed={r['closed']} (counted as failed if not closed)"
+    gate(False, "injected error did not fail")
     return f"did not fail: {r}"
 
 
@@ -361,6 +393,7 @@ st = F.run(PROB, "_m1far", Sbar=SBAR + Fr(1, 1000), quiet=True, save=False, wmin
 log("m1 S* raised by 1e-3 (far, for reference)", f"closed {st['closed']}, split limit {st['X']}")
 ph2 = P.phi_exact(C.eye(), scale=Fr(1001, 1000))[0]
 log("m2 piece scaled by 1.001 (upper bound)", f"φ(I) = {float(ph2):.6f} > S* = {float(P.SSTAR):.6f}: {ph2 > P.SSTAR}")
+gate(ph2 > P.SSTAR, "m2: the piece scaled by 1.001 still fits")
 r = next(r for r in LEAVES if r["k"] == "A")
 Lneg = list(r["lam"]); i0 = min(range(P.NF), key=lambda i: Lneg[i]); j0 = max(range(P.NF), key=lambda i: Lneg[i])
 Lneg[i0] -= 1; Lneg[j0] += 1
@@ -385,8 +418,10 @@ for it in range(50):
     R = C.rot_exact(rand_quat())
     mis += P.phi_exact(R)[0] != P.phi_exact(C.mmul(C.mmul(G, R), Gi))[0]
 log("m5b mixing in a non-symmetric pair", f"φ disagreed (detected) in {mis} of 50")
+gate(mis > 0, "m5b: a non-symmetric pair was not detected")
 
 res["seconds"] = round(time.time() - t00, 1)
 res["caution"] = "Arguments, code and tests were written by Claude with no third-party review; this is not a formal proof"
 json.dump(res, open("d30_s3_octinico_tests.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
 print("== total test time", res["seconds"], "s")
+finish()

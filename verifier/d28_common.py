@@ -12,6 +12,9 @@
 #
 # The problem is selected by the environment variable D28_PROB (icointet or cubintet, default icointet), one per process. The field is Q(√p, …) (Q(√5) for icointet,
 # Q(√2, √3) for cubintet); acceptance encloses square roots between rationals of width 2^-120.
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 from fractions import Fraction as Fr
 import itertools, math, json, os
 import numpy as np

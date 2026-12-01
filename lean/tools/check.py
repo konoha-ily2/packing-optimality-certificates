@@ -24,7 +24,7 @@ def run(args):
     t = time.time()
     p = subprocess.run(["lake", "env", "lean"] + args, cwd=LEAN, capture_output=True,
                        text=True, encoding="utf-8", errors="replace")
-    return p.stdout + p.stderr, time.time() - t
+    return p.stdout + p.stderr, time.time() - t, p.returncode
 
 
 def parse(out):
@@ -43,11 +43,13 @@ def parse(out):
 
 
 def check(f, full):
-    out, dt = run([f])
+    out, dt, rc = run([f])
     if full:
         print(out)
     ms = parse(out)
     errs = [m for m in ms if m["k"] == "error"]
+    if rc != 0 and not errs:   # CG7g: lake/lean の失敗で「file:行:列: error」の形でない出力も FAIL にする
+        errs = [dict(k="error", pos="", lines=[f"lake env lean の終了コード {rc}"] + [x for x in out.splitlines() if x.strip()][-3:])]
     sorries = [m for m in ms if m["k"] == "warning" and "sorry" in m["lines"][0]]
     other = [m for m in ms if m["k"] == "warning" and m not in sorries]
     print(f'{"FAIL" if errs else "PASS"} {f}  ({dt:.0f} 秒)  エラー {len(errs)}・sorry {len(sorries)}・他の警告 {len(other)}')
@@ -68,7 +70,7 @@ def axioms(f, names):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(body)
-        out, dt = run([os.path.basename(path)])
+        out, dt, rc = run([os.path.basename(path)])
     finally:
         os.remove(path)
     txt = re.sub(r"^\S*?\.lean:\d+:\d+: (info|error): ", "", out, flags=re.M)
@@ -86,7 +88,7 @@ def axioms(f, names):
         mark = "  !!! " + "・".join(bad) + (" (native_decide)" if "Lean.ofReduceBool" in bad else "") if bad else ""
         print(f"{n}: {', '.join(ax)}{mark}")
         ok = ok and "sorryAx" not in ax
-    return ok
+    return ok and rc == 0   # CG7g: lean の終了コードも見る
 
 
 def log(path):

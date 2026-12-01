@@ -17,6 +17,12 @@
 #   Then F − κ ≥ F_c ≥ 0 on the whole leaf.
 # Acceptance is decided only by rationals and rational enclosures of √5. Floating point is used only for choosing candidates.
 # Usage: python -X utf8 d45_dodintet_local.py diag / run [--only T_A] [--name d45_dodintet_local] / replay [--name ...]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np
@@ -427,11 +433,14 @@ def replay(name):
     with gzip.open(os.path.join(HERE, f"{name}.leaves.jsonl.gz"), "rt", encoding="utf-8") as f:
         lines = [json.loads(s) for s in f]
     hd = lines[0]
-    names = list(hd["tubes"])
+    need(not os.environ.get("D45_TUBES"), "re-check with the trial override D45_TUBES set")
+    names = list(C.TUBES)   # the tubes to check come from the code, not from the record (CG4)
+    need(sorted(hd["tubes"]) == sorted(names), f"the tubes of the record {sorted(hd['tubes'])} differ from {sorted(names)}")
     need(hd == json.loads(json.dumps(header(names))), "the premises of the record (constants, centres, κ) differ from the current d45_dodintet_common")
     by = {}
     for r in lines[1:]:
         by.setdefault(r["c"], {})[(tuple(r["lo"]), tuple(r["hi"]))] = r["cand"]
+    need(set(by) == set(names), f"the record has leaves of tubes {sorted(set(by) - set(names))} outside {sorted(names)}")
     cnt = dict(ok=0, bad=0)
     for nm in names:
         tb = Tube(nm)

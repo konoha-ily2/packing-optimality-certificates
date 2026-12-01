@@ -1,6 +1,12 @@
 # D31 step 4: tests (octintet_n02). Counterparts of the U, S, V, P, C, W, X and m tests of D28, and n1, n2, n3, W′ of D31.
 # 2026-11-13, written by Claude. Arguments, code and tests were written by Claude with no third-party review; this is not a formal proof.
 # Usage (in a working directory holding the records): python d31_tests.py [--n 300]   → d31_tests.json
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, random, argparse, shutil, subprocess
 from fractions import Fraction as Fr
 import numpy as np
@@ -718,6 +724,18 @@ def main():
     out["seconds"] = round(time.time() - t0, 1)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print("seconds", out["seconds"])
+    # exit code (v1.1.0, CG7g): decided from the tests of this run only (with --only, older results in d31_tests.json are not looked at).
+    # "n2 ..." is a robustness run without a pass condition (it records exit codes only).
+    ran = [nm for nm, _ in tests]
+    failed = [nm for nm in ran if not nm.startswith("n2 closes")
+              and not (isinstance(out[nm].get("passed"), (bool, np.bool_)) and bool(out[nm]["passed"]))]   # P and X give numpy bools
+    if not ran or a.n <= 0:
+        print(f"== no test was run (--only {a.only!r} matched nothing) or --n {a.n} <= 0", flush=True)
+        sys.exit(1)
+    if failed:
+        print(f"== {len(failed)} test(s) FAILED: {failed}", flush=True)
+        sys.exit(1)
+    print(f"== all {len(ran)} tests passed", flush=True)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,9 @@
 #   The arc (P1) is b = 0, a ∈ [0, 4/5] (n_A(a, 0) = (1−a)·(1, 1/(1−a), 1); the arc of d37 is (1, 1+4u, 1), with 1 + 4u = 1/(1 − a)). a = 0 is (1,1,1) (the fixed point of C3v, the corner of D_n),
 #   a = 4/5 is the end (1,5,1) (edge to edge). The side a = 0 is the mirror x = y, the side b = 0 is the mirror x = z (the arc lies on it), a + b = 1 is x = 0 (the boundary of σ).
 # The rotation has the same orientation as d31_common and d40_common: R = M(q)/|q|², q = (w, a, b, c).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools, math, os
 from fractions import Fraction as Fr
 import numpy as np

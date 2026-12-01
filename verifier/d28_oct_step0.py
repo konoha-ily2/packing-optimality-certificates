@@ -6,6 +6,12 @@
 # Form (as in D28 2.4): container {b_f·x ≤ c}, c = s/(2√2), the piece is the unit-edge octahedron (vertices ±e_i·√2/2, orientation of solids.py).
 #   F(n, R; c) = max_v n·Rv + ¼Σ_f (m(n) − n·b_f)·H_f(R) − c·m(n), n = (x, y, 1) ∈ D_n = {|y| ≤ x ≤ 1}, m(n) = b_2·n.
 # If s* = 3 then c* = 3/(2√2) = 3√2/4.
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, argparse
 import numpy as np
 from scipy.optimize import linprog, minimize

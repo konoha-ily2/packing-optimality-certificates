@@ -14,11 +14,20 @@ For dodinoct the full test set has not been run on the record of the claim (rho0
 (see tests/README.md).
 The tests of the n = 3..5 substitutions (injected errors) are part of tests/replay_all.py plateau.
 """
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+# Records hold integers of about 6,000 digits. Python >= 3.10.7 / 3.11 limits int <-> str conversion to 4,300
+# digits by default; lift the limit here so that every checker started below inherits it (#150 review, 3.3.1).
+os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 
 ROOT = Path(__file__).resolve().parents[1]
 CERT = ROOT / "certificates"

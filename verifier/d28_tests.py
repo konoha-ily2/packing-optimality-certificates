@@ -1,6 +1,9 @@
 # D28 stage 4 (icointet_n02, cubintet_n02, selected by --prob): tests of the checker.
 # 2026-11-12, written by Claude. Arguments, code and tests were written by Claude with no third-party review; this is not a formal proof.
 # Usage: python d28_tests.py [count=300]  → d28_<problem>_tests.json (needs d28_<problem>_far.* first)
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, gzip, time, random, math, os
 from fractions import Fraction as Fr
 import numpy as np
@@ -31,11 +34,33 @@ def log(k, v):
     res[k] = v; print(k, ":", v, flush=True)
 
 
+# ---------- exit code (v1.1.0, CG7g): every test below records its pass condition here; exit code 1 if one fails ----------
+GATE = []
+
+
+def gate(ok, what):
+    if not ok:
+        GATE.append(what)
+        print("TEST FAILED:", what, flush=True)
+
+
+def finish():
+    if GATE:
+        print(f"== {len(GATE)} test(s) FAILED: {GATE}", flush=True)
+        sys.exit(1)
+    print("== all tests passed", flush=True)
+
+
+if NT <= 0:
+    sys.exit(f"count = {NT}: no test points (an empty run is not a pass)")
+
+
 def expect_fail(fn):
     try:
         fn()
     except (CheckFailed, RuntimeError) as e:
         return f"rejected ({str(e)[:80]})"
+    gate(False, "injected error NOT rejected")
     return "NOT rejected"
 
 
@@ -254,6 +279,7 @@ for it in range(50):
     R = C.rot_exact(rand_q())
     cnt += C.F_exact(n, R) != C.F_exact(mvec(h, n), mmul(mmul(h, R), NEG))
 log("m5b conjugate by the reflection diag(−1,1,1) not in T_d", f"detected: F disagrees in {cnt} of 50")
+gate(cnt > 0, "m5b: the reflection was not detected")
 
 
 def m6():
@@ -263,3 +289,4 @@ log("m4 (discarding by s₁)", "not applicable: the side condition s₁(R) ≤ s
 res["seconds"] = round(time.time() - t00, 1)
 json.dump(res, open(C.out_name("tests") + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("== tests", res["seconds"], "s", flush=True)
+finish()

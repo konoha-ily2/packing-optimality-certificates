@@ -1,5 +1,5 @@
 {
- "作成": "2026-11-15 14:20",
+ "作成": "2026-12-01 08:37",
  "注": "改行は LF に直して計算（作業の写しの CRLF によらない）。versions は記録だけ（照合しない）",
  "versions": {
   "python": "3.10.5",
@@ -16,16 +16,16 @@
   "d87_dod_far_T.boxes.jsonl.gz": "dd02bae5f3e0b11d5467fa2236fc194a57692b176d8b87895fd5d4f97450ecec",
   "d87_dod_step0.json": "e27a2fec49a48302ab99e0ec1ec3c39bda12d4d9df7201a133f8356413c14b5c",
   "d87_dod_table.json": "ecb5295ab22b6d0f7bc414b5b8432d8842d7cb82324ceb0a32e160f4330fcd21",
-  "d87_dod_tests.json": "623620adae9e2612f5c54ac87908777b9de6630a657913bf376d29077506805a",
+  "d87_dod_tests.json": "69dc65d2fcb1f44a83d6fccba85703c437eed6894f489d5f3bc927f786592c77",
   "../records/dodinico/dodinico_n13.json": "53044b17e1fc6b4fe0a112ede1fb6de2733e5633b557337a5817b0b53bf4b76b",
-  "d87_common.py": "82655b779f75cf1bb8b983fb5687d009f590b74a7dacc5cd03792c366975660f",
-  "d87_dod_step0.py": "e785866d6ec9b9dac37c4abf1a664472c25268b697170eb87c731396ec7749a8",
-  "d87_dod_local.py": "743c1ddf8ea41f97a2ad05f28d05596549817dd9d654f28ac5f640e0cd17b0d6",
-  "d87_dod_far.py": "5a1eb3e6f27b6792461f8b1c6826e63913e99ef172ad4c523e455e3be26d29a2",
-  "d87_dod_tests.py": "0da35216f077fc98103bd9857f5f6f1c7a89803628975433e6f8b71cafd323a4",
-  "d87_dod_replay_all.py": "c1085c82b8686ba4b60ba83ddeeb12d0b5d3271e1ee9f7cf5fddf39b73eca3eb",
-  "d31_common.py": "c7257465cd4a074f6b98b60996dd115c7b0fd65035e0cdfcb86f9f2a25c19441",
-  "d16e_common.py": "407bc3bb6b334cddb92c5ab557ebace1029c56e10a77cd3d4699d24d1667ee75",
-  "d37_tet_n05_common.py": "bdb4bcc64f99f6c233fe96852e9a2a5df6dfd5a0dc0de1f614dbf6c8de9dbe00"
+  "d87_common.py": "05a1d7fe5783e1df0d69f101a0bc200cfa5600a16652a1332b850ed99c50caad",
+  "d87_dod_step0.py": "09fc769440595b2b691bc5c43af5dce615e3c106c82c057f6818d635754ab4c2",
+  "d87_dod_local.py": "7aa957acc3bf294f4714ac9a5cb01a8edf31d1ded82dad70ff8a0222ffc7be90",
+  "d87_dod_far.py": "58dbdc995134a2b863cb4e606cdb4532ccfdd3607620b432661653604459fc67",
+  "d87_dod_tests.py": "423fcf52a98799af41bb98d1686f00a439c2ef74ff3ec48616661c650e4f675b",
+  "d87_dod_replay_all.py": "7670d1f1bc636d73a33add7d8b4263f5e3d0a8d8e3b3db1d2e35494630f97fc7",
+  "d31_common.py": "32f56634843415ee39efe313a9c5c098bce16134ae3b5c6ef066a591456bc539",
+  "d16e_common.py": "7f4f87dcd650339775d26df9203ba69f1988b69a679ff572fdebec796a310884",
+  "d37_tet_n05_common.py": "b251ce4053494bd714e8096ebec2b218cf94b5a94950b52f231b0fb55664683b"
  }
 }

@@ -38,6 +38,12 @@ only as preparation for finding the "points where the value is negative" of the 
 Usage: python -X utf8 d87_dod_tests.py [--only C,X,P,W,B] [--procs 3] [--scratch DIR] [--no-write]   -> d87_dod_tests.json (when all are run)
   --no-write: do not write the result file (when the entry point d87_dod_replay_all.py runs C directly; stage D7)
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, argparse, random, subprocess, math, itertools, tempfile, hashlib, shutil
 from fractions import Fraction as Fr
 import numpy as np

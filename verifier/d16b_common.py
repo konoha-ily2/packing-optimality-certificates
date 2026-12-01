@@ -3,6 +3,9 @@
 # Written independently of d16_cover_*: the support function is a maximum over vertices, container faces use unit normals n_f, and s is a direct variable.
 #   φ(R) = min s  s.t.  n_f·t + max_v n_f·R v ≤ s·r_C (container face f), (R n0)·t ≤ −d_K (origin outside the piece face n0)
 # The piece is K0 = (unit-edge Platonic solid with n0 turned to e_x); the container is oriented with "corner A of the fundamental triangle at e_x".
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools
 import numpy as np
 from scipy.optimize import linprog

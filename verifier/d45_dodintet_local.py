@@ -11,6 +11,12 @@
 #   Then F − κ ≥ F_c ≥ 0 on the whole leaf.
 # Acceptance is decided only by rationals and rational enclosures of √5. Floating point is used only for choosing candidates.
 # Usage: python -X utf8 d45_dodintet_local.py diag / run [--only T_A] [--name d45_dodintet_local] / replay [--name ...]
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np
@@ -364,17 +370,26 @@ def run(name, only=None, wmin_exp=22, time_limit=3600):
     return stats
 
 
-def replay(name):
-    """Re-check from the records alone: the covering from the root leaf (a fixed way of splitting) and the exact decision of the candidate of each leaf."""
+def replay(name, tubes=None):
+    """Re-check from the records alone: the covering from the root leaf (a fixed way of splitting) and the exact decision of the candidate of each leaf.
+    tubes: the names of the tubes this record must hold (default: all of C.TUBES). The records of d45 hold one tube each
+    (d45_dodintet_local_TA: T_A, _TB: T_B); d45_dodintet_tests.py --only chain checks that the given names together are C.TUBES."""
     t0 = time.time()
     with gzip.open(os.path.join(".", f"{name}.leaves.jsonl.gz"), "rt", encoding="utf-8") as f:
         lines = [json.loads(s) for s in f]
     hd = lines[0]
-    names = list(hd["tubes"])
+    need(not os.environ.get("D45_TUBES"), "re-check with the trial override D45_TUBES set")
+    if tubes:
+        need(len(set(tubes)) == len(tubes) and all(t in C.TUBES for t in tubes), f"--tube {list(tubes)}: names must be distinct and in {list(C.TUBES)}")
+        names = [t for t in C.TUBES if t in tubes]
+    else:
+        names = list(C.TUBES)   # the tubes to check come from the code or the command line, not from the record (CG4)
+    need(sorted(hd["tubes"]) == sorted(names), f"the tubes of the record {sorted(hd['tubes'])} differ from {sorted(names)}")
     need(hd == json.loads(json.dumps(header(names))), "the premises of the record (constants, centres, κ) differ from the current d45_dodintet_common")
     by = {}
     for r in lines[1:]:
         by.setdefault(r["c"], {})[(tuple(r["lo"]), tuple(r["hi"]))] = r["cand"]
+    need(set(by) == set(names), f"the record has leaves of tubes {sorted(set(by) - set(names))} outside {sorted(names)}")
     cnt = dict(ok=0, bad=0)
     for nm in names:
         tb = Tube(nm)
@@ -449,13 +464,14 @@ if __name__ == "__main__":
     ap.add_argument("cmd"); ap.add_argument("--name", default="d45_dodintet_local")
     ap.add_argument("--only", default=None); ap.add_argument("--wmin-exp", type=int, default=22)
     ap.add_argument("--time-limit", type=int, default=3600); ap.add_argument("--nu", type=int, default=13)
+    ap.add_argument("--tube", action="append", default=None, help="replay: a tube the record must hold exactly (repeat for more; default: all of C.TUBES)")
     a = ap.parse_args()
     only = a.only.split(",") if a.only else None
     if a.cmd == "run":
         st = run(a.name, only, a.wmin_exp, a.time_limit)
         sys.exit(0 if st["closed"] else 2)
     elif a.cmd == "replay":
-        replay(a.name)
+        replay(a.name, a.tube)
     elif a.cmd == "diag":
         d = diag(only or list(C.TUBES), a.nu)
         json.dump(d, open(os.path.join(".", f"{a.name}_diag.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)

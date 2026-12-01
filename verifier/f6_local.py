@@ -17,6 +17,12 @@
 #         python -X utf8 f6_local.py analyze <case>    (gradients, multipliers, critical directions and quadratic coefficients, numerically)
 #         python -X utf8 f6_local.py verify <record.json>
 #         python -X utf8 f6_local.py fault <record.json>
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, time, math, argparse, itertools
 from fractions import Fraction as Fr
 import numpy as np

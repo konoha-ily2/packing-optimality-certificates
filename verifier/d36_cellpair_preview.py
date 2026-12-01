@@ -16,6 +16,12 @@ and at the end normalizes (n, R1, R2) and re-solves s with the LP above (the rep
 (The first version, "Nelder–Mead on the LP value", tended to get stuck at 10 seconds per start, so it is only kept as --nm.)
 --nocell removes the cell constraint (a check that the n=2 value of D28 comes back). --ball replaces piece 2 by the inscribed ball (route 1′).
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import argparse, json, math, os, sys, time
 import numpy as np
 from scipy.optimize import linprog, minimize

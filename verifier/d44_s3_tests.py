@@ -7,6 +7,12 @@
 #   u5: cross-check of the local formulas against the far LP: at 300 random rational points in L, for each candidate with A^(k) >= 0,
 #       B_k := S-bar + Phi_k/(N sum A_k) <= phi(p) (floating-point LP, d16e_far.lp_f) + 10^-10, and record the maximum of the difference between max_k B_k and phi.
 # Usage: python -X utf8 d44_s3_tests.py <local record.json>   -> appended to d44_s3_tests.json
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, math, random
 from fractions import Fraction as Fr
 import numpy as np
@@ -88,7 +94,7 @@ def main(path):
             best = max(best, B)
         if best > -math.inf:
             gapmax = max(gapmax, phi - best); n += 1
-    out["u5"] = dict(points=n, violations=int(viol), max_B_minus_phi=worst, max_phi_minus_bestB=gapmax, ok=viol == 0)
+    out["u5"] = dict(points=n, violations=int(viol), max_B_minus_phi=worst, max_phi_minus_bestB=gapmax, ok=(viol == 0 and n > 0))   # n > 0: v1.1.0 (CG7g)
     out["ok"] = all(out[k]["ok"] for k in ("u4", "u1", "u2", "u5"))
     res_path = os.path.join(".", "d44_s3_tests.json")
     res = json.load(open(res_path, encoding="utf-8")) if os.path.exists(res_path) else {}

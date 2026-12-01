@@ -108,7 +108,7 @@
   {
    "name": "B1: with far (III) on w_Q (without local), the n box of that point fails",
    "ok": true,
-   "detail": "box [0.71875, 0.21875] to [0.75, 0.25], evaluations 40001, 10 s"
+   "detail": "box [0.71875, 0.21875] to [0.75, 0.25], evaluations 40001, 11 s"
   },
   {
    "name": "B1: the same box passes with the correct version",
@@ -158,7 +158,7 @@
   {
    "name": "B4 removing the quadratic treatment of (IV): local J4 without the treatment of T_c = τ²A_c has a face that does not pass",
    "ok": true,
-   "detail": "{'failed_face': [0, 1], 'faces': [{'face': [0, 1], 'ev': 73428, 'leaves': 19427, 'lim': 0, 'timeout': True, 'sec': 180.0}], 'sec': 180}"
+   "detail": "{'failed_face': [0, 1], 'faces': [{'face': [0, 1], 'ev': 67079, 'leaves': 19427, 'lim': 0, 'timeout': True, 'sec': 180.0}], 'sec': 180}"
   },
   {
    "name": "B4: with far (IV) without local (noL), an n box containing d′ fails",
@@ -168,27 +168,27 @@
   {
    "name": "W local P2: 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] 確かめ直し 局所 P2 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_P2_0: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、25 秒 (26 s)"
+   "detail": "[0] し 局所 P2 E:\\packing-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_P2_0: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、27 秒 (28 s)"
   },
   {
    "name": "W local P2: candidate changed to one not accepted (leaf 1) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (26 s)"
+   "detail": "[1] RuntimeError: some leaves failed (28 s)"
   },
   {
    "name": "W local P2: type F changed to D (leaf 1) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (26 s)"
+   "detail": "[1] RuntimeError: some leaves failed (28 s)"
   },
   {
    "name": "W local P2: delete 1 leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (26 s)"
+   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (28 s)"
   },
   {
    "name": "W local P2: shift the box of a leaf (the cover breaks) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (25 s)"
+   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (27 s)"
   },
   {
    "name": "W local P2: double the upper limit of r in the header → rejected",
@@ -203,12 +203,12 @@
   {
    "name": "W local P2: type changed to an unknown one → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (27 s)"
+   "detail": "[1] RuntimeError: some leaves failed (28 s)"
   },
   {
    "name": "W local J3: 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] 確かめ直し 局所 J3 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_J3_0: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒 (6 s)"
+   "detail": "[0] packing-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_J3_0: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒 (7 s)"
   },
   {
    "name": "W local J3: candidate changed to one not accepted (leaf 1) → rejected",
@@ -243,32 +243,32 @@
   {
    "name": "W local J3: type changed to an unknown one → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (6 s)"
+   "detail": "[1] RuntimeError: some leaves failed (7 s)"
   },
   {
    "name": "W local J4: 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] かめ直し 局所 J4 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_J4_0: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、15 秒 (16 s)"
+   "detail": "[0] acking-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_J4_0: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、17 秒 (18 s)"
   },
   {
    "name": "W local J4: candidate changed to one not accepted (leaf 1) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (16 s)"
+   "detail": "[1] RuntimeError: some leaves failed (18 s)"
   },
   {
    "name": "W local J4: type F changed to D (leaf 1) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (16 s)"
+   "detail": "[1] RuntimeError: some leaves failed (18 s)"
   },
   {
    "name": "W local J4: delete 1 leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (16 s)"
+   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (17 s)"
   },
   {
    "name": "W local J4: shift the box of a leaf (the cover breaks) → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (16 s)"
+   "detail": "[1] RuntimeError: a gap in the cover (a box without a leaf) (17 s)"
   },
   {
    "name": "W local J4: double the upper limit of r in the header → rejected",
@@ -283,12 +283,12 @@
   {
    "name": "W local J4: type changed to an unknown one → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: some leaves failed (16 s)"
+   "detail": "[1] RuntimeError: some leaves failed (20 s)"
   },
   {
    "name": "W far (II): 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] local: 確かめ直し 局所 P2 d87_oct_local_P2: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、24 秒 (28 s)"
+   "detail": "[0] local: 確かめ直し 局所 P2 d87_oct_local_P2: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、27 秒 (31 s)"
   },
   {
    "name": "W far (II): candidate of type A changed to one with lower bound < 0 → rejected",
@@ -333,12 +333,12 @@
   {
    "name": "W far (III): 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] local: 確かめ直し 局所 J3 d87_oct_local_J3: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、5 秒 (13 s)"
+   "detail": "[0] local: 確かめ直し 局所 J3 d87_oct_local_J3: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒 (15 s)"
   },
   {
    "name": "W far (III): candidate of type A changed to one with lower bound < 0 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (7 s)"
+   "detail": "[1] RuntimeError: failed 1 (8 s)"
   },
   {
    "name": "W far (III): rotation of type D changed to one under which tr does not increase → rejected",
@@ -358,7 +358,7 @@
   {
    "name": "W far (III): delete 1 R leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (8 s)"
+   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (9 s)"
   },
   {
    "name": "W far (III): kind of an n box changed to out → rejected",
@@ -383,17 +383,17 @@
   {
    "name": "W far (IV): 写し（壊していない） → passes",
    "ok": true,
-   "detail": "[0] local: 確かめ直し 局所 J4 d87_oct_local_J4: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、15 秒 (22 s)"
+   "detail": "[0] local: 確かめ直し 局所 J4 d87_oct_local_J4: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、17 秒 (24 s)"
   },
   {
    "name": "W far (IV): candidate of type A changed to one with lower bound < 0 → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (6 s)"
+   "detail": "[1] RuntimeError: failed 1 (7 s)"
   },
   {
    "name": "W far (IV): rotation of type D changed to one under which tr does not increase → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: failed 1 (6 s)"
+   "detail": "[1] RuntimeError: failed 1 (7 s)"
   },
   {
    "name": "W far (IV): rotation of the piece of type L changed to one not in the assigned region → rejected",
@@ -403,17 +403,17 @@
   {
    "name": "W far (IV): delete 1 n box → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (9 s)"
+   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (7 s)"
   },
   {
    "name": "W far (IV): delete 1 R leaf → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (8 s)"
+   "detail": "[1] RuntimeError: hole in the cover (a box without a leaf) (7 s)"
   },
   {
    "name": "W far (IV): kind of an n box changed to out → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: out box (2 s)"
+   "detail": "[1] RuntimeError: out box (1 s)"
   },
   {
    "name": "W far (IV): local name in the header changed to another lemma → rejected",
@@ -423,7 +423,7 @@
   {
    "name": "W far (IV): double the assigned region of the local lemma in the header → rejected",
    "ok": true,
-   "detail": "[1] RuntimeError: premises of the record (2 s)"
+   "detail": "[1] RuntimeError: premises of the record (1 s)"
   },
   {
    "name": "W far (IV): w_A in the header changed to w_Q → rejected",
@@ -488,10 +488,10 @@
   }
  },
  "sec": {
-  "X": 26,
-  "P": 32,
-  "B": 271,
-  "W": 520
+  "X": 27,
+  "P": 35,
+  "B": 279,
+  "W": 556
  },
  "P": {
   "results": [
@@ -2600,7 +2600,7 @@
        0,
        1
       ],
-      "ev": 73428,
+      "ev": 67079,
       "leaves": 19427,
       "lim": 0,
       "timeout": true,
@@ -2615,28 +2615,28 @@
  "W": {
   "local P2: 写し（壊していない）": {
    "returncode": 0,
-   "msg": "確かめ直し 局所 P2 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_P2_0: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、25 秒",
-   "sec": 26
+   "msg": "確かめ直し 局所 P2 E:\\packing-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_P2_0: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、27 秒",
+   "sec": 28
   },
   "local P2: candidate changed to one not accepted (leaf 1)": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 26
+   "sec": 28
   },
   "local P2: type F changed to D (leaf 1)": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 26
+   "sec": 28
   },
   "local P2: delete 1 leaf": {
    "returncode": 1,
    "msg": "RuntimeError: a gap in the cover (a box without a leaf)",
-   "sec": 26
+   "sec": 28
   },
   "local P2: shift the box of a leaf (the cover breaks)": {
    "returncode": 1,
    "msg": "RuntimeError: a gap in the cover (a box without a leaf)",
-   "sec": 25
+   "sec": 27
   },
   "local P2: double the upper limit of r in the header": {
    "returncode": 1,
@@ -2651,12 +2651,12 @@
   "local P2: type changed to an unknown one": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 27
+   "sec": 28
   },
   "local J3: 写し（壊していない）": {
    "returncode": 0,
-   "msg": "確かめ直し 局所 J3 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_J3_0: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒",
-   "sec": 6
+   "msg": "確かめ直し 局所 J3 E:\\packing-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_J3_0: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒",
+   "sec": 7
   },
   "local J3: candidate changed to one not accepted (leaf 1)": {
    "returncode": 1,
@@ -2691,32 +2691,32 @@
   "local J3: type changed to an unknown one": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 6
+   "sec": 7
   },
   "local J4: 写し（壊していない）": {
    "returncode": 0,
-   "msg": "確かめ直し 局所 J4 E:\\packing-lab\\release\\proof_v040\\work\\d87\\tests_scratch\\w_d87_oct_local_J4_0: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、15 秒",
-   "sec": 16
+   "msg": "確かめ直し 局所 J4 E:\\packing-lab\\release\\proof_v100\\work\\regen\\octincub_n09\\tests_scratch\\w_d87_oct_local_J4_0: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、17 秒",
+   "sec": 18
   },
   "local J4: candidate changed to one not accepted (leaf 1)": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 16
+   "sec": 18
   },
   "local J4: type F changed to D (leaf 1)": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 16
+   "sec": 18
   },
   "local J4: delete 1 leaf": {
    "returncode": 1,
    "msg": "RuntimeError: a gap in the cover (a box without a leaf)",
-   "sec": 16
+   "sec": 17
   },
   "local J4: shift the box of a leaf (the cover breaks)": {
    "returncode": 1,
    "msg": "RuntimeError: a gap in the cover (a box without a leaf)",
-   "sec": 16
+   "sec": 17
   },
   "local J4: double the upper limit of r in the header": {
    "returncode": 1,
@@ -2731,12 +2731,12 @@
   "local J4: type changed to an unknown one": {
    "returncode": 1,
    "msg": "RuntimeError: some leaves failed",
-   "sec": 16
+   "sec": 20
   },
   "far (II): 写し（壊していない）": {
    "returncode": 0,
-   "msg": "local: 確かめ直し 局所 P2 d87_oct_local_P2: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、24 秒",
-   "sec": 28
+   "msg": "local: 確かめ直し 局所 P2 d87_oct_local_P2: 葉 537（型 {'F': 537}）、不合格 0、被覆の木 OK、27 秒",
+   "sec": 31
   },
   "far (II): candidate of type A changed to one with lower bound < 0": {
    "returncode": 1,
@@ -2780,13 +2780,13 @@
   },
   "far (III): 写し（壊していない）": {
    "returncode": 0,
-   "msg": "local: 確かめ直し 局所 J3 d87_oct_local_J3: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、5 秒",
-   "sec": 13
+   "msg": "local: 確かめ直し 局所 J3 d87_oct_local_J3: 葉 2415（型 {'F': 1739, 'D': 676}）、不合格 0、被覆の木 OK、6 秒",
+   "sec": 15
   },
   "far (III): candidate of type A changed to one with lower bound < 0": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 7
+   "sec": 8
   },
   "far (III): rotation of type D changed to one under which tr does not increase": {
    "returncode": 1,
@@ -2806,7 +2806,7 @@
   "far (III): delete 1 R leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the cover (a box without a leaf)",
-   "sec": 8
+   "sec": 9
   },
   "far (III): kind of an n box changed to out": {
    "returncode": 1,
@@ -2830,18 +2830,18 @@
   },
   "far (IV): 写し（壊していない）": {
    "returncode": 0,
-   "msg": "local: 確かめ直し 局所 J4 d87_oct_local_J4: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、15 秒",
-   "sec": 22
+   "msg": "local: 確かめ直し 局所 J4 d87_oct_local_J4: 葉 1438（型 {'F': 1290, 'D': 148}）、不合格 0、被覆の木 OK、17 秒",
+   "sec": 24
   },
   "far (IV): candidate of type A changed to one with lower bound < 0": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 6
+   "sec": 7
   },
   "far (IV): rotation of type D changed to one under which tr does not increase": {
    "returncode": 1,
    "msg": "RuntimeError: failed 1",
-   "sec": 6
+   "sec": 7
   },
   "far (IV): rotation of the piece of type L changed to one not in the assigned region": {
    "returncode": 1,
@@ -2851,17 +2851,17 @@
   "far (IV): delete 1 n box": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the cover (a box without a leaf)",
-   "sec": 9
+   "sec": 7
   },
   "far (IV): delete 1 R leaf": {
    "returncode": 1,
    "msg": "RuntimeError: hole in the cover (a box without a leaf)",
-   "sec": 8
+   "sec": 7
   },
   "far (IV): kind of an n box changed to out": {
    "returncode": 1,
    "msg": "RuntimeError: out box",
-   "sec": 2
+   "sec": 1
   },
   "far (IV): local name in the header changed to another lemma": {
    "returncode": 1,
@@ -2871,7 +2871,7 @@
   "far (IV): double the assigned region of the local lemma in the header": {
    "returncode": 1,
    "msg": "RuntimeError: premises of the record",
-   "sec": 2
+   "sec": 1
   },
   "far (IV): w_A in the header changed to w_Q": {
    "returncode": 1,
@@ -2886,15 +2886,15 @@
   "W",
   "X"
  ],
- "total_sec": 849,
- "when": "2026-11-15 11:13",
+ "total_sec": 896,
+ "when": "2026-12-01 08:11",
  "code_sha256": {
-  "d87_cub_common.py": "a7e5baa4709b921a537e12fb41a2fffddfa6ffc79984b4467ac23314e7db7c35",
-  "d87_oct_step0.py": "cca648ce366d9dc054f187b06c95b56498976b4edca06feb10d0da29bbaab9c7",
-  "d87_oct_local.py": "24a05813fe201a8f65395b8262c2753b1d05e1a009a7ee05de6463e40c7c3455",
-  "d87_oct_far.py": "f75dde69af478f008df39abb5e827edab81b0703124b59c56aa60eada13baa01",
-  "d87_oct_tests.py": "64f4952db0ca205b592954a6aa1726a4b34ab201d2035bb3ae0a0dfdd9494c33",
-  "d31_common.py": "c7257465cd4a074f6b98b60996dd115c7b0fd65035e0cdfcb86f9f2a25c19441",
-  "d37_tet_n05_common.py": "bdb4bcc64f99f6c233fe96852e9a2a5df6dfd5a0dc0de1f614dbf6c8de9dbe00"
+  "d87_cub_common.py": "c5ba354da2df1dffbb12efb447e458189978d9583d985112e4f5986615b66e42",
+  "d87_oct_step0.py": "1b626002b81593842c4fd2a2e0d96831ff432088e48cf822b8a15766a3ac35dc",
+  "d87_oct_local.py": "c3d6018f8a02f810336d0c85b97dca7aad1228c453a60fdb2aef03df7d660d7d",
+  "d87_oct_far.py": "78ef5ab773357b6ceed0794515d5a27966aba61afed7270330952c72d0bb6009",
+  "d87_oct_tests.py": "8cc80dede9e4f9200361bab2a021a3628f518a28461aa314161c2b2d657aac69",
+  "d31_common.py": "32f56634843415ee39efe313a9c5c098bce16134ae3b5c6ef066a591456bc539",
+  "d37_tet_n05_common.py": "b251ce4053494bd714e8096ebec2b218cf94b5a94950b52f231b0fb55664683b"
  }
 }

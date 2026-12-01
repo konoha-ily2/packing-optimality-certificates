@@ -5,6 +5,9 @@
 # An element is its coefficients of γ⁰..γ^{d−1} (Fraction). A product is the remainder modulo f. The inverse is sympy's invert (with a check).
 # Sign: 0 if it is 0 as a polynomial. Otherwise refine the interval of γ and use interval arithmetic until the value no longer contains 0 (K is a field, so a nonzero element has a nonzero value).
 # Correctness of the interval of γ: f(lo)·f(hi) < 0 and f′ does not contain 0 on the interval (a single root), checked exactly. The interval must not contain 0.
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import math
 from fractions import Fraction as Fr
 

@@ -2,6 +2,9 @@
 # Reduction: container = s × unit-edge regular octahedron (centre 0): |x|+|y|+|z| ≤ s√2/2. Piece = unit cube (rotation R, translation t).
 # Minimal s such that one piece fits in the container with "the origin not inside the cube" (= on one side of a plane through the origin).
 # Origin outside the cube face with normal R e_i: −(R e_i)·t ≥ 1/2. By the symmetry of the cube only i=1 is needed (R ranges over SO(3)).
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import numpy as np, itertools, time
 from scipy.optimize import linprog, minimize
 from scipy.spatial.transform import Rotation as Rot

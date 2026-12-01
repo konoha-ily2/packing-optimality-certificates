@@ -9,6 +9,12 @@
 #   x <case> <certificate json> : X1–X4 of review §4 (calls check_mix directly: are certificates that must fail rejected, and do the faulty versions show up in test W)
 #   m1 <case>      : increasing S* by 1e-3 fails at the zero-order identity.
 #   rstar <case>   : check of D30 §2.2 (weights making every face active at R* positive).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, random, subprocess, os, itertools
 from fractions import Fraction as Fr
 

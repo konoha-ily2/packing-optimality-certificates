@@ -8,6 +8,9 @@ Coordinates as in D47 section 1: container C = {b_f·x ≤ 1}, piece K = {b_f·x
   H_f(R) = max_i b_f·Rv_i, corner cell A_0 = {b_0·t ≤ −k}, middle M = {b_f·t ≥ −k ∀f}.
 Rotations are R = M(q)/|q|², q = (w, a, b, c) (the same formula as d37_tet_n05_common.Mq).
 """
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import itertools, math
 from fractions import Fraction as Fr
 import numpy as np

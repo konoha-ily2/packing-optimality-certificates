@@ -8,6 +8,12 @@
 #   (d is (e_y, −e_x) times a rational λ ≈ 1/|e|; the transverse ŵ stays the rational one of route Y: the chart only needs to be a linear bijection);
 #   k̂ (rounded to 2^−80) → k ∈ K³ exactly from the 3 linear equations. The order-0 terms e_A, e_B of the two sides are exactly 0 in K.
 # s₀ has degree 16, but only c₀ = s₀/(2√2) appears in the formulas, so the octic field K is enough [own reasoning; the same fact as u_minpoly (degree 8) of step 0a].
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, itertools, math
 from fractions import Fraction as Fr
 import numpy as np

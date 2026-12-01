@@ -26,6 +26,12 @@ d87_cub_common.G_formula (the formula, checked against the LP in t in step0). Fl
           far (IV) without local (noL) fails the n box of d′.
 Usage: python -X utf8 d87_oct_tests.py [--only X,W,P,B] [--scratch DIR]   -> d87_oct_tests.json (when all are run)
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, argparse, random, subprocess, math, itertools, tempfile
 from fractions import Fraction as Fr
 import numpy as np

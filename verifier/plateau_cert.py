@@ -8,6 +8,9 @@
 # and the container constant c (container {b_f·x ≤ c}, edge s = 2√2·c). Every number is a pair [a, b] meaning a + b√d,
 # with a and b written as strings of integers or fractions "p/q" (no floats). Acceptance is decided only by the exact
 # checks of the scripts (congruence, containment, separating planes); the file only supplies the candidate configuration.
+import sys as _sys
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import json
 import os
 import re

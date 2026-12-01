@@ -1,6 +1,12 @@
 # D30 stage 3: runs a local record made with an injected error (--fault nolift, lift1, ...) through test W of the tube (exact substitution). 2026-11-13, written by Claude (Opus 5.5).
 # Arguments and code were written by Claude with no third-party review. Expected: violations of W (F ≤ 0 or B > φ) in the lifted boxes accepted by the faulty version.
 # Usage: python -X utf8 d30_s3_fault.py <record.json> [count=100]  → <record>_testW.json
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, random, time
 from fractions import Fraction as Fr
 import d30_s3_common as T3

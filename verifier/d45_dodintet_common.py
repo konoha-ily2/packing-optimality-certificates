@@ -10,6 +10,12 @@
 # Route Y (the form of D40 3.1 and 3.2): for a rational c̄ < c₀, show F(n, R; c̄) − κ(n) ≥ 0 inside the tube, side by side.
 #   Side B (image of piece 1, n near P̂): κ_B(n) = k̂·n. Side A (image of piece 0, n near σP̂): κ_A(n) = −k̂·σn.
 #   Hence κ_A(σn) + κ_B(n) = 0 (the pairing condition of T4 holds with equality).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, itertools, math
 from fractions import Fraction as Fr
 import numpy as np

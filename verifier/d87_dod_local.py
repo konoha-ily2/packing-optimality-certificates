@@ -28,6 +28,12 @@ Usage: python -X utf8 d87_dod_local.py run [--procs 2] [--name d87_dod_local_P] 
         python -X utf8 d87_dod_local.py check                    (only the identity of order 0 and the direction of y_B)
         Tests (broken copies, which must not be accepted): --s0-shift 1/1000 (fails at order 0), --lam fraction (subtract fraction·|q|² from Λ_c)
 """
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse, itertools, hashlib
 from fractions import Fraction as Fr
 import numpy as np

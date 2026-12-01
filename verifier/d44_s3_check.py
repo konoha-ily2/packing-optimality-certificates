@@ -4,6 +4,12 @@
 #   (3) upper bound: substituting again with the t-hat of the record gives the same s_up_rat, (4) s-bar < s_up. If it passes, s-bar <= s* <= s_up (the claim before review; the premises are Lemma R and the far-field tools of d16e).
 # Usage: python -X utf8 d44_s3_check.py <pair> [--k 9] [--procs 3]   (local d44_<pair>_local_k<k>.json, far d44_<pair>_s3far_k<k>, output d44_<pair>_s3_check_k<k>.json)
 #   In A3d' (2026-11-14) the checks of --k, of the pair matching, and of the 3 runs seeing the same R-hat were added (the acceptance formulas are not changed).
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import os, sys, json, subprocess, argparse, hashlib
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

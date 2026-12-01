@@ -5,6 +5,12 @@
 #   python d31_step0.py --part abc            → d31_octintet_step0.json (0a to 0c)
 #   python d31_step0.py --part d --procs 4    → adds 0d to the same json
 # Printed lines are also appended to d31_octintet_step0.log.
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, json, time, math, argparse, random, os
 from fractions import Fraction as Fr
 import numpy as np

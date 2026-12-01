@@ -15,6 +15,12 @@
 # Type S: Σ_f L_f − 2s₀ > 0 (Š > 0, an R that T4̃ does not need, the note of NOTES_d37 7.4). Type D: a piece rotation k with tr(Rk) > tr(R).
 # Type L: (box of n, box of R) enters the region of the local lemma (around the 5 centres of d37_tet_n05_local).
 # Usage: python -X utf8 d37_tet_n05_far.py run [--procs 3] [--name d37_tet_n05_far] [--sample K] / replay [--name ...] / check
+import os as _os, sys as _sys  # records hold integers of about 6,000 digits: lift the 4,300-digit int/str limit of Python >= 3.10.7 (#150 review, 3.3.1)
+_os.environ["PYTHONINTMAXSTRDIGITS"] = "0"
+if hasattr(_sys, "set_int_max_str_digits"):
+    _sys.set_int_max_str_digits(0)
+if _sys.flags.optimize:   # -O or PYTHONOPTIMIZE would remove the assert checks (CG4)
+    raise SystemExit("run without -O and without PYTHONOPTIMIZE: the checks use assert")
 import sys, os, json, gzip, time, math, argparse
 from fractions import Fraction as Fr
 import numpy as np
@@ -593,7 +599,7 @@ def replay(name):
                 elif kind == "D":
                     ok = 0 <= lf[4] < len(PROT_NONID) and D31.discard_lb(rb, PROT_NONID[lf[4]]) > 0
                 elif kind == "L":
-                    ok = allowL and in_L(side, lo, hi, ch, rlo, rhi) == lf[4]
+                    ok = allowL and lf[4] is not None and in_L(side, lo, hi, ch, rlo, rhi) == lf[4]   # a null name would match a leaf outside every neighbourhood (CG4)
                 else:
                     ok = False
                 cnt[kind] += 1; cnt["bad"] += (not ok)
