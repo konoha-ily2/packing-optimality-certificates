@@ -77,11 +77,11 @@ at a time: each uses about 50 MB.
 | `cubindod_check.py` | about 2.5 min (64 s + 81 s) | |
 | `dodindod_check.py` | about 6 min | |
 | `octinoct_check.py` | about 9 min | |
-| `icoinico_check.py` | about 17.5 min | |
+| `icoinico_check.py` | about 17.5 min | re-run with the v1.2.0 `symeq.py` on 2026-12-09 (its weights also go through `rel_ival`): `RESULT: PASS`, 174 of 174 boxes accepted, controls 0 of 39 and 39 of 39, same result dictionary as before; 1,785.7 s on a busy machine |
 | `tetintet_check.py` | about 2 min | |
 | `p1kc_tet_handover.py` | a few seconds | |
-| `dodindod_iv_check.py` | about 114 min (6,864 s) | control only; much slower than the exact form with the current `symeq.py` |
-| `octinoct_iv_check.py` | not re-run | control only; 1,061 boxes, expected to take many hours with the current `symeq.py` |
+| `dodindod_iv_check.py` | about 70 s (69.6 s; 72 of 72 boxes accepted, controls 0 of 64 and 64 of 64) | control only. Before v1.2.0 this run took about 114 min (6,864 s) with the previous `symeq.py`; `rel_ival` now takes a width that is a power of 2, and the result is unchanged; of the five main checks only `icoinico_check.py` calls `rel_ival` |
+| `octinoct_iv_check.py` | about 45 s (44.8 s; 1,061 of 1,061 boxes accepted, controls 0 of 109 and 109 of 109) | control only. The translated script was not run before v1.2.0 (expected to take many hours with the previous `symeq.py`) |
 
 The two `*_iv_check.py` controls are optional: they re-run the same cases in the
 interval form and are not needed for the five main checks.

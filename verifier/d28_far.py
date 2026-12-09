@@ -160,13 +160,14 @@ def task(args):
     return dict(kind="ok", lo=lo, hi=hi, recs=out, ev=evs, psis=psis, sec=time.time() - t0, inL=inL)
 
 
-def run(name, procs, nmin, budget, wmin_exp, sample=None, time_limit=7200):
+def run(name, procs, nmin, budget, wmin_exp, sample=None, time_limit=7200, forced_exp=4):
     from multiprocessing import Pool
     t0 = time.time()
     stats = dict(evaluated=0, n_ok=0, n_out=0, n_split=0, n_X=0, n_L=0, levels=[], X_boxes=[], neg=[])
-    # start from the upper half of the root [0,1]×[−1,1] split at y = 0. Split unconditionally down to width 1/16
+    # start from the upper half of the root [0,1]×[−1,1] split at y = 0. Split unconditionally down to width 2^-forced_exp
+    # (1/16 by default, as in d28_*_far; the coarser trees d28_*_far_w4 of v1.2.0 use 1/4)
     cur = [([0, 0], [NDEN, NDEN])]
-    forced = NDEN >> 4
+    forced = NDEN >> forced_exp
     out = gzip.open(f"{name}.boxes.jsonl.gz", "wt", encoding="utf-8")
     out.write(json.dumps(dict(kind="root", beta=str(C.BETA), c=str(C.C0), NDEN=NDEN, DEN=DEN)) + "\n")
     level = 0
@@ -317,9 +318,11 @@ if __name__ == "__main__":
     ap.add_argument("--procs", type=int, default=4); ap.add_argument("--nmin", type=int, default=12)
     ap.add_argument("--budget", type=int, default=6000); ap.add_argument("--wmin-exp", type=int, default=12)
     ap.add_argument("--sample", type=int, default=None); ap.add_argument("--time-limit", type=int, default=7200)
+    ap.add_argument("--forced", type=int, default=4,
+                    help="split the n boxes unconditionally down to width 2^-k (k = 4 for d28_*_far, 2 for d28_*_far_w4; v1.2.0)")
     a = ap.parse_args()
     if a.cmd == "run":
-        st = run(a.name, a.procs, a.nmin, a.budget, a.wmin_exp, a.sample, a.time_limit)
+        st = run(a.name, a.procs, a.nmin, a.budget, a.wmin_exp, a.sample, a.time_limit, a.forced)
         sys.exit(0 if st["closed"] else 2)
     elif a.cmd == "replay":
         replay(a.name)

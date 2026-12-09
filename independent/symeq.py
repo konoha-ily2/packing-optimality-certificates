@@ -689,7 +689,10 @@ def run(CFG):
         """Interval of relative width about 2^-bits (for a nonzero element)."""
         I = L.ival(a, Fr(1, 2 ** 64))
         mag = max(abs(I[0]), abs(I[1]))
-        return L.ival(a, Fr(1, 2 ** bits) * (mag if mag > 0 else 1))
+        if mag > 0:   # the width is a power of 2 (a large denominator of mag makes ival refine to excessive precision; P1x)
+            e = mag.numerator.bit_length() - mag.denominator.bit_length() + 1   # 2^e > mag
+            return L.ival(a, Fr(2) ** (e - bits))
+        return L.ival(a, Fr(1, 2 ** bits))
 
     def imul(I, J):
         pr = [I[0] * J[0], I[0] * J[1], I[1] * J[0], I[1] * J[1]]

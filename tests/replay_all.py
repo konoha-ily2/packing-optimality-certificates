@@ -31,6 +31,8 @@ tetintet_eq (d40x_tests.py --only chain), dodintet_eq (d45x_dodintet_tests.py --
 icoinico_eq, dodindod_eq, octinoct_eq (f6_chain.py <case>). They use the same layout (verifier/f6/*.py and the records
 f6_<case>_* go into run/f6/). The chains rewrite some records in run/ (upper bounds, field data, tests json); certificates/
 is not touched. About 85 minutes in total (two processes).
+icointet_w4 and cubintet_w4 (v1.2.0) replay the coarser far records d28_<case>_far_w4 with the same checker (d28_far.py replay
+--name); these records are the far trees of the second Lean proofs (lean/README.md, Added in v1.2.0).
 "plateau" runs the exact substitutions for n = 2..5 and the n >= 5 lower-bound check.
 Nothing is written to certificates/: tools that write files run in a copy under work/replay/.
 """
@@ -69,6 +71,9 @@ COMMANDS = {
                  ["d30_cubinico_local_r16_nolp.json", "d30_cubinico_far.json", "d30_cubinico_far.boxes.jsonl.gz"]),
     "icointet": ([["d28_far.py", "replay", "--prob", "icointet"]], None),
     "cubintet": ([["d28_far.py", "replay", "--prob", "cubintet"]], None),
+    # v1.2.0: the coarser far trees (forced width 1/4) behind the second Lean proofs IcoTetS / CubTetS
+    "icointet_w4": ([["d28_far.py", "replay", "--prob", "icointet", "--name", "d28_icointet_far_w4"]], None),
+    "cubintet_w4": ([["d28_far.py", "replay", "--prob", "cubintet", "--name", "d28_cubintet_far_w4"]], None),
     "octintet": ([["d31_far.py", "replay_all"]],
                  ["d31_far.json", "d31_far.boxes.jsonl.gz", "d31_local_J.json", "d31_local_J.leaves.jsonl.gz",
                   "d31_local_C.json", "d31_local_C.leaves.jsonl.gz"]),

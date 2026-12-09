@@ -11,6 +11,8 @@ python -X utf8 tests/replay_all.py            # all cases (n = 2, n >= 3 and the
 python -X utf8 tests/replay_all.py icoinoct   # one case; also cubinico, octintet, dodincub, dodintet, tetintet_n05, plateau, ...
 ```
 
+Added in v1.2.0: `icointet_w4` and `cubintet_w4` replay the second far records `d28_icointet_far_w4` and `d28_cubintet_far_w4` (n boxes split without a test only down to width 1/4) with the same checker, `verifier/d28_far.py replay --name <record>`; 36 s and 135 s (2026-12-06). There are no new test scripts for them: the injected-error tests of `d28_tests.py` (§2) test the checker, and the checker differs from v1.1.1 only by the option `--forced` of `run`, which `replay` does not read.
+
 The cases added in v1.0.0 (names as in `tests/replay_all.py`):
 
 | case | what is replayed | about |

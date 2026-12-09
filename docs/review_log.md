@@ -459,11 +459,25 @@ No v0.4.0 was released. This section covers the work between v0.3.0 and v1.0.0. 
 - The re-check of the arithmetic of the four enclosures (`PackLean/D44/`, 11-15): far, local and constants of each case with the Python counts on the right-hand side, `native_decide`; `#print axioms` shows the three standard axioms and the `native_decide` auxiliary axioms, no `sorryAx`. Injected errors: octinoct 10 kinds, icoinico and dodindod 5, cubindod 3; the 27 targets that must fail all fail with `native_decide` evaluating the statement to false; the far module of the raised $\bar s$ of octinoct builds (its far boxes keep a margin above $\bar S$), which is listed in `EXPECT_PASS`.
 - The upper bounds of `octincub_n09` and `dodinico_n13` (`PackLean/D87Oct/Arith.lean`, `D87Dod/Arith.lean`): integers only, `decide +kernel`.
 
+## v1.2.0
+
+As before, every reviewer is a separate session of a Claude model; none is a human or a third party, and a review that finds no gap is not a proof that there is none.
+
+| date | what | by |
+|---|---|---|
+| 12-06 | **Review of the second proofs of `icointet_n02` and `cubintet_n02`** (shared D leaves, coarser trees): the bridge modules and the two case modules were read, the main theorems are the claims of `Spec.lean`; the comparison of the 948 imported modules with the working tree and the SHA-256 tables were repeated with a separate script | Claude Fable |
+| 12-06 | **Review of the tetintet equality in Lean** (reading, and `lake build --no-build` of `A15.Main` in the working tree): 0 fatal, 2 to fix (both in the preparation for release, not in the proof), 5 minor | Claude Fable |
+| 12-08 | **Review of the chunked far segments of the four enclosures**: 0 gaps, 5 to fix (in the descriptions and tables, not in the Lean files), 6 minor; the reviewer did not run Lean | Claude Fable |
+| 12-09 | **Pre-release review of v1.2.0**: the texts against the Lean statements, the SHA-256 tables and the logs; the statements of `A9q/RootP.lean` and `RootPMain.lean` were read (Lean not run): 0 fatal, 7 to fix (all in the texts), 9 minor | Claude Fable |
+| 12-09 | **Review of the parts added after the pre-release review** (not seen by the review above): the statements of the 35 theorems of `Formal/SpecSound.lean` against the READMEs (axioms printed again), the five changed lines of `independent/symeq.py`, the wording on the chunked route, and all lines of the three SHA-256 tables: 0 fatal, 3 to fix (all in the texts), 5 minor | Claude Opus |
+
+The theorems for the root of P of `dodintet` (`A9q/RootP.lean`, `RootPMain.lean`) were written on 12-01 and added to the bundle on 12-04; their statements were read in the review of 12-09 (Lean not run).
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
-- For the nineteen $n=2$ results (formally verified in Lean): a rebuild by a third party, a build from a fresh copy of this repository, a check of the compiled files by an independent kernel checker, a stable Lean release instead of the release candidate, and a Lean theorem for the remark on reflections.
-- Formalisation of the equalities $s^{\ast}=s_0$ of the six algebraic values (exact arithmetic in fields of degree up to 48 in Lean) and of the results with $n\ge3$.
+- For the nineteen $n=2$ results (formally verified in Lean): a rebuild by a third party, a build from a fresh copy of this repository, a check of the compiled files by an independent kernel checker, and a stable Lean release instead of the release candidate.
+- Formalisation of the four equalities $s^{\ast}=s_0$ that are not yet in Lean (`cubindod`, `icoinico`, `dodindod`, `octinoct`) and of the results with $n\ge3$.
 - For the results with $n\ge3$ and the Python certificates in general: formalisation of the reductions and the meaning of the box checks.
 - Running the Lean re-check entirely in the kernel (`decide +kernel`), estimated at many hours per case (for example about 12 hours for the far region of `cubinico_n02`, about 6 hours for `octintet_n02`).
 - For the six equalities $s^{\ast}=s_0$ (v1.0.0; for `tetintet_n02` the certificate repeated in the quintic number field, as suggested here in v0.3.0): a second reviewer for each case (each was read once by Fable, dodindod and octinoct also on two points by Opus).

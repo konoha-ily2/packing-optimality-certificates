@@ -1,0 +1,411 @@
+Build log of `python -X utf8 tools/a15/rebuild.py` (v1.2.0: the tetintet equality, PackLean.A15.Main)
+Date: 2026-12-07 20:07 - 2026-12-08 11:55 JST
+Lean: v4.36.0-rc2 (leanprover/lean4:v4.36.0-rc2), Lake 5.0.0
+Mathlib: v4.36.0-rc2, commit 9d581dfff2e41de989072ea63abf3daf69311520
+
+What this log is: the build was run in a copy of the lean/ directory of this bundle itself, not in the
+authors' working tree. All 6,327 files of SHA256SUMS_sources.txt were compared with the copy after the
+build (2026-12-08), 0 different, 0 missing; lean-toolchain, lake-manifest.json and lakefile.toml are
+the same files. The copy got the directory .lake/packages (Mathlib, already built) from the working
+tree instead of `lake exe cache get`. certificates/ and verifier/ of the bundle were next to the copy,
+as rebuild.py expects.
+
+How it was run. A wrapper script with a time limit started the steps below, one Lean process at a
+time. It was stopped twice by its time limit and started again; Lake keeps the modules that are
+already built, and rebuild.py skips them. The two modules that were being built when the limit came
+(LocS16_0, FarS006_1) were built again from the start in the next run.
+  run 1  2026-12-07 20:07 - 23:45  the 44 modules that the modules of A15/K/ import, one
+                                   `lake build <module>` each (1,481 s), then `rebuild.py --only build`:
+                                   46 modules of A15/K/ built, stopped by the time limit
+  run 2  2026-12-07 23:54 - 07:30  `rebuild.py --only build`: 157 modules built, stopped by the time limit
+  run 3  2026-12-08 07:30 - 11:37  `rebuild.py --only build`: the last 42 modules, exit code 0
+  run 4  2026-12-08 11:37 - 11:55  the 25 remaining modules outside the list of A15/K/ (SpecEqTet,
+                                   LocSound, CubeX, MainCert, UpperX, ...), one `lake build <module>` each
+                                   (980 s), then `rebuild.py` with no arguments: all stages
+                                   (tabs, export, build, final, axioms), exit code 0
+
+Result.
+  - A15/K/: 245 of the 245 modules of A15/K/items.txt built with exit code 0 (46 + 157 + 42), each
+    name exactly once. Sum of the build times 53,291 s (14.8 hours); longest module 914 s (LocS10_1).
+  - The 44 + 25 other modules: all exit code 0.
+  - rebuild.py, all stages: the SHA-256 checks match (tables 1 of 1, inputs 2 of 2, the 250 generated
+    files written again from certificates/ 250 of 250), `lake build PackLean.A15.Main` exit code 0.
+  - Axioms: PackLean.A15.tetintet_n02_eq, PackLean.A15.tetintet_n02_eq_one, PackLean.A15.K.far_hb and
+    PackLean.A15.K.hlocA each report propext, Classical.choice, Quot.sound and nothing else.
+  - No line of the four run logs contains "error" or "sorry" (any case); no step has a nonzero exit code.
+  - Peak memory of the process tree, as recorded by the launcher: about 10.2 GB.
+
+What is below: the lines of the four run logs that state a step and its result. Left out: the
+compiler warnings (linter messages, e.g. long lines, unused variables and simp arguments, deprecated
+names; they are most of the 6.4 MB of the four logs), Lake's "Built"/"Replayed" lines, and the wrapper's own start/stop lines.
+For A15/K/ the three lines printed per module (time, command, result) are joined into one. The times
+are wall-clock seconds of each `lake build <module>`. Like build_log.txt and build_log_tets.txt, this
+file is not in the SHA-256 tables.
+
+---- run 1 (2026-12-07 20:07 - 23:45): the 44 imported modules, one `lake build <module>` each ----
+20:07:56 [1/44] PackLean.A12.Poly1: exit=0 (10 s)
+20:08:01 [2/44] PackLean.D40.Core: exit=0 (5 s)
+20:08:06 [3/44] PackLean.A15.GCore: exit=0 (5 s)
+20:08:11 [4/44] PackLean.A15.ConstsData: exit=0 (5 s)
+20:08:16 [5/44] PackLean.A15.LocCore: exit=0 (5 s)
+20:08:21 [6/44] PackLean.A15.LocTab: exit=0 (5 s)
+20:08:26 [7/44] PackLean.D40.FarSeg: exit=0 (5 s)
+20:08:31 [8/44] PackLean.A15.FarCore: exit=0 (5 s)
+20:08:36 [9/44] PackLean.A15.K.FarData: exit=0 (5 s)
+20:08:41 [10/44] PackLean.Formal.KSeg: exit=0 (5 s)
+20:08:46 [11/44] PackLean.A15.FarKD: exit=0 (5 s)
+20:15:12 [12/44] PackLean.Formal.Spec: exit=0 (386 s)
+20:15:47 [13/44] PackLean.Formal.Proper: exit=0 (35 s)
+20:16:27 [14/44] PackLean.Formal.CubinoctLP: exit=0 (40 s)
+20:16:32 [15/44] PackLean.D28.Core: exit=0 (5 s)
+20:16:42 [16/44] PackLean.AxiomAudit: exit=0 (10 s)
+20:17:17 [17/44] PackLean.Formal.FieldSem: exit=0 (35 s)
+20:17:57 [18/44] PackLean.Formal.Polytope: exit=0 (40 s)
+20:18:32 [19/44] PackLean.Formal.PolyLP: exit=0 (35 s)
+20:19:13 [20/44] PackLean.Formal.Orbit: exit=0 (40 s)
+20:19:53 [21/44] PackLean.Formal.TetSep: exit=0 (40 s)
+20:19:58 [22/44] PackLean.D16.Core: exit=0 (5 s)
+20:20:03 [23/44] PackLean.D16.CoverCore: exit=0 (5 s)
+20:20:38 [24/44] PackLean.Formal.PolySem: exit=0 (35 s)
+20:21:18 [25/44] PackLean.Formal.PolySemG: exit=0 (40 s)
+20:21:53 [26/44] PackLean.Formal.QuadSem: exit=0 (35 s)
+20:22:43 [27/44] PackLean.Formal.FarAccept: exit=0 (50 s)
+20:23:18 [28/44] PackLean.Formal.CoverTreeG: exit=0 (35 s)
+20:23:58 [29/44] PackLean.Formal.Charts: exit=0 (40 s)
+20:24:43 [30/44] PackLean.Formal.FarG: exit=0 (45 s)
+20:25:29 [31/44] PackLean.Formal.LocalG: exit=0 (45 s)
+20:26:09 [32/44] PackLean.Formal.UpperG: exit=0 (40 s)
+20:26:49 [33/44] PackLean.Formal.PolytopeData: exit=0 (40 s)
+20:27:59 [34/44] PackLean.Formal.PolytopeSolids: exit=0 (70 s)
+20:28:34 [35/44] PackLean.Formal.TetData: exit=0 (35 s)
+20:29:14 [36/44] PackLean.Formal.TetReduction: exit=0 (40 s)
+20:29:19 [37/44] PackLean.D28.UpperCore: exit=0 (5 s)
+20:29:24 [38/44] PackLean.D31.Core: exit=0 (5 s)
+20:30:04 [39/44] PackLean.Formal.OctFar: exit=0 (40 s)
+20:30:54 [40/44] PackLean.Formal.TetintFar: exit=0 (50 s)
+20:31:39 [41/44] PackLean.Formal.OctCover: exit=0 (45 s)
+20:32:19 [42/44] PackLean.Formal.TetintCover: exit=0 (40 s)
+20:32:24 [43/44] PackLean.D40.LocalSeg: exit=0 (5 s)
+20:32:29 [44/44] PackLean.Formal.TetintLocalKD: exit=0 (5 s)
+
+---- run 1 (2026-12-07 20:32 - 23:45): `rebuild.py --only build`, modules of A15/K/ ----
+20:32:29 K Tab0  $ lake build PackLean.A15.K.Tab0  exit=0, 79 s
+20:33:48 K Ents0  $ lake build PackLean.A15.K.Ents0  exit=0, 5 s
+20:33:54 K Sur0  $ lake build PackLean.A15.K.Sur0  exit=0, 534 s
+20:42:48 K Items0  $ lake build PackLean.A15.K.Items0  exit=0, 10 s
+20:42:58 K LocKey00  $ lake build PackLean.A15.K.LocKey00  exit=0, 11 s
+20:43:09 K LocS00_0  $ lake build PackLean.A15.K.LocS00_0  exit=0, 804 s
+20:56:32 K LocS00_1  $ lake build PackLean.A15.K.LocS00_1  exit=0, 225 s
+21:00:18 K LocKey01  $ lake build PackLean.A15.K.LocKey01  exit=0, 3 s
+21:00:21 K LocS01_0  $ lake build PackLean.A15.K.LocS01_0  exit=0, 8 s
+21:00:29 K LocKey02  $ lake build PackLean.A15.K.LocKey02  exit=0, 3 s
+21:00:32 K LocS02_0  $ lake build PackLean.A15.K.LocS02_0  exit=0, 4 s
+21:00:36 K LocKey03  $ lake build PackLean.A15.K.LocKey03  exit=0, 4 s
+21:00:40 K LocS03_0  $ lake build PackLean.A15.K.LocS03_0  exit=0, 4 s
+21:00:44 K LocKey04  $ lake build PackLean.A15.K.LocKey04  exit=0, 3 s
+21:00:47 K LocS04_0  $ lake build PackLean.A15.K.LocS04_0  exit=0, 8 s
+21:00:55 K LocKey05  $ lake build PackLean.A15.K.LocKey05  exit=0, 17 s
+21:01:12 K LocS05_0  $ lake build PackLean.A15.K.LocS05_0  exit=0, 761 s
+21:13:53 K LocS05_1  $ lake build PackLean.A15.K.LocS05_1  exit=0, 832 s
+21:27:45 K LocS05_2  $ lake build PackLean.A15.K.LocS05_2  exit=0, 347 s
+21:33:32 K LocKey06  $ lake build PackLean.A15.K.LocKey06  exit=0, 4 s
+21:33:35 K LocS06_0  $ lake build PackLean.A15.K.LocS06_0  exit=0, 4 s
+21:33:40 K Tab1  $ lake build PackLean.A15.K.Tab1  exit=0, 83 s
+21:35:03 K Ents1  $ lake build PackLean.A15.K.Ents1  exit=0, 6 s
+21:35:09 K Sur1  $ lake build PackLean.A15.K.Sur1  exit=0, 696 s
+21:46:45 K Items1  $ lake build PackLean.A15.K.Items1  exit=0, 12 s
+21:46:57 K LocKey10  $ lake build PackLean.A15.K.LocKey10  exit=0, 75 s
+21:48:12 K LocS10_0  $ lake build PackLean.A15.K.LocS10_0  exit=0, 893 s
+22:03:05 K LocS10_1  $ lake build PackLean.A15.K.LocS10_1  exit=0, 914 s
+22:18:18 K LocS10_2  $ lake build PackLean.A15.K.LocS10_2  exit=0, 858 s
+22:32:37 K LocS10_3  $ lake build PackLean.A15.K.LocS10_3  exit=0, 785 s
+22:45:42 K LocS10_4  $ lake build PackLean.A15.K.LocS10_4  exit=0, 768 s
+22:58:29 K LocS10_5  $ lake build PackLean.A15.K.LocS10_5  exit=0, 790 s
+23:11:39 K LocS10_6  $ lake build PackLean.A15.K.LocS10_6  exit=0, 723 s
+23:23:42 K LocS10_7  $ lake build PackLean.A15.K.LocS10_7  exit=0, 717 s
+23:35:39 K LocS10_8  $ lake build PackLean.A15.K.LocS10_8  exit=0, 136 s
+23:37:56 K LocKey11  $ lake build PackLean.A15.K.LocKey11  exit=0, 4 s
+23:37:59 K LocS11_0  $ lake build PackLean.A15.K.LocS11_0  exit=0, 7 s
+23:38:06 K LocKey12  $ lake build PackLean.A15.K.LocKey12  exit=0, 3 s
+23:38:10 K LocS12_0  $ lake build PackLean.A15.K.LocS12_0  exit=0, 4 s
+23:38:13 K LocKey13  $ lake build PackLean.A15.K.LocKey13  exit=0, 3 s
+23:38:17 K LocS13_0  $ lake build PackLean.A15.K.LocS13_0  exit=0, 4 s
+23:38:20 K LocKey14  $ lake build PackLean.A15.K.LocKey14  exit=0, 3 s
+23:38:24 K LocS14_0  $ lake build PackLean.A15.K.LocS14_0  exit=0, 7 s
+23:38:31 K LocKey15  $ lake build PackLean.A15.K.LocKey15  exit=0, 3 s
+23:38:34 K LocS15_0  $ lake build PackLean.A15.K.LocS15_0  exit=0, 4 s
+23:38:38 K LocKey16  $ lake build PackLean.A15.K.LocKey16  exit=0, 22 s
+23:38:59 K LocS16_0  $ lake build PackLean.A15.K.LocS16_0  (stopped by the time limit; built again from the start in the next run)
+
+---- run 2 (2026-12-07 23:54 - 2026-12-08 07:30): `rebuild.py --only build`, modules of A15/K/ ----
+23:54:17 K LocS16_0  $ lake build PackLean.A15.K.LocS16_0  exit=0, 681 s
+00:05:39 K LocS16_1  $ lake build PackLean.A15.K.LocS16_1  exit=0, 695 s
+00:17:13 K LocS16_2  $ lake build PackLean.A15.K.LocS16_2  exit=0, 693 s
+00:28:47 K LocS16_3  $ lake build PackLean.A15.K.LocS16_3  exit=0, 231 s
+00:32:38 K Tab2  $ lake build PackLean.A15.K.Tab2  exit=0, 73 s
+00:33:51 K Ents2  $ lake build PackLean.A15.K.Ents2  exit=0, 5 s
+00:33:56 K Sur2  $ lake build PackLean.A15.K.Sur2  exit=0, 458 s
+00:41:34 K Items2  $ lake build PackLean.A15.K.Items2  exit=0, 10 s
+00:41:44 K LocKey20  $ lake build PackLean.A15.K.LocKey20  exit=0, 6 s
+00:41:50 K LocS20_0  $ lake build PackLean.A15.K.LocS20_0  exit=0, 434 s
+00:49:04 K LocKey21  $ lake build PackLean.A15.K.LocKey21  exit=0, 4 s
+00:49:08 K LocS21_0  $ lake build PackLean.A15.K.LocS21_0  exit=0, 151 s
+00:51:40 K LocKey22  $ lake build PackLean.A15.K.LocKey22  exit=0, 4 s
+00:51:44 K LocS22_0  $ lake build PackLean.A15.K.LocS22_0  exit=0, 4 s
+00:51:48 K LocKey23  $ lake build PackLean.A15.K.LocKey23  exit=0, 4 s
+00:51:52 K LocS23_0  $ lake build PackLean.A15.K.LocS23_0  exit=0, 9 s
+00:52:01 K LocKey24  $ lake build PackLean.A15.K.LocKey24  exit=0, 4 s
+00:52:05 K LocS24_0  $ lake build PackLean.A15.K.LocS24_0  exit=0, 4 s
+00:52:09 K LocKey25  $ lake build PackLean.A15.K.LocKey25  exit=0, 6 s
+00:52:15 K LocS25_0  $ lake build PackLean.A15.K.LocS25_0  exit=0, 402 s
+00:58:57 K LocKey26  $ lake build PackLean.A15.K.LocKey26  exit=0, 4 s
+00:59:01 K LocS26_0  $ lake build PackLean.A15.K.LocS26_0  exit=0, 6 s
+00:59:07 K LocKey27  $ lake build PackLean.A15.K.LocKey27  exit=0, 4 s
+00:59:11 K LocS27_0  $ lake build PackLean.A15.K.LocS27_0  exit=0, 5 s
+00:59:15 K Tab3  $ lake build PackLean.A15.K.Tab3  exit=0, 72 s
+01:00:27 K Ents3  $ lake build PackLean.A15.K.Ents3  exit=0, 5 s
+01:00:32 K Sur3  $ lake build PackLean.A15.K.Sur3  exit=0, 434 s
+01:07:46 K Items3  $ lake build PackLean.A15.K.Items3  exit=0, 8 s
+01:07:54 K LocKey30  $ lake build PackLean.A15.K.LocKey30  exit=0, 5 s
+01:08:00 K LocS30_0  $ lake build PackLean.A15.K.LocS30_0  exit=0, 333 s
+01:13:33 K LocKey31  $ lake build PackLean.A15.K.LocKey31  exit=0, 7 s
+01:13:40 K LocS31_0  $ lake build PackLean.A15.K.LocS31_0  exit=0, 507 s
+01:22:06 K LocKey32  $ lake build PackLean.A15.K.LocKey32  exit=0, 4 s
+01:22:10 K LocS32_0  $ lake build PackLean.A15.K.LocS32_0  exit=0, 5 s
+01:22:15 K LocKey33  $ lake build PackLean.A15.K.LocKey33  exit=0, 7 s
+01:22:22 K LocS33_0  $ lake build PackLean.A15.K.LocS33_0  exit=0, 509 s
+01:30:50 K LocKey34  $ lake build PackLean.A15.K.LocKey34  exit=0, 4 s
+01:30:54 K LocS34_0  $ lake build PackLean.A15.K.LocS34_0  exit=0, 42 s
+01:31:36 K LocKey35  $ lake build PackLean.A15.K.LocKey35  exit=0, 4 s
+01:31:40 K LocS35_0  $ lake build PackLean.A15.K.LocS35_0  exit=0, 4 s
+01:31:44 K LocKey36  $ lake build PackLean.A15.K.LocKey36  exit=0, 4 s
+01:31:48 K LocS36_0  $ lake build PackLean.A15.K.LocS36_0  exit=0, 4 s
+01:31:52 K LocKey37  $ lake build PackLean.A15.K.LocKey37  exit=0, 4 s
+01:31:56 K LocS37_0  $ lake build PackLean.A15.K.LocS37_0  exit=0, 9 s
+01:32:05 K Tab4  $ lake build PackLean.A15.K.Tab4  exit=0, 66 s
+01:33:11 K Ents4  $ lake build PackLean.A15.K.Ents4  exit=0, 5 s
+01:33:16 K Sur4  $ lake build PackLean.A15.K.Sur4  exit=0, 425 s
+01:40:21 K Items4  $ lake build PackLean.A15.K.Items4  exit=0, 9 s
+01:40:31 K LocKey40  $ lake build PackLean.A15.K.LocKey40  exit=0, 4 s
+01:40:35 K LocS40_0  $ lake build PackLean.A15.K.LocS40_0  exit=0, 178 s
+01:43:33 K LocKey41  $ lake build PackLean.A15.K.LocKey41  exit=0, 4 s
+01:43:37 K LocS41_0  $ lake build PackLean.A15.K.LocS41_0  exit=0, 111 s
+01:45:28 K LocKey42  $ lake build PackLean.A15.K.LocKey42  exit=0, 4 s
+01:45:32 K LocS42_0  $ lake build PackLean.A15.K.LocS42_0  exit=0, 4 s
+01:45:36 K LocKey43  $ lake build PackLean.A15.K.LocKey43  exit=0, 4 s
+01:45:40 K LocS43_0  $ lake build PackLean.A15.K.LocS43_0  exit=0, 42 s
+01:46:22 K LocKey44  $ lake build PackLean.A15.K.LocKey44  exit=0, 6 s
+01:46:28 K LocS44_0  $ lake build PackLean.A15.K.LocS44_0  exit=0, 346 s
+01:52:14 K LocKey45  $ lake build PackLean.A15.K.LocKey45  exit=0, 4 s
+01:52:18 K LocS45_0  $ lake build PackLean.A15.K.LocS45_0  exit=0, 4 s
+01:52:22 K LocKey46  $ lake build PackLean.A15.K.LocKey46  exit=0, 4 s
+01:52:26 K LocS46_0  $ lake build PackLean.A15.K.LocS46_0  exit=0, 6 s
+01:52:32 K LocKey47  $ lake build PackLean.A15.K.LocKey47  exit=0, 4 s
+01:52:36 K LocS47_0  $ lake build PackLean.A15.K.LocS47_0  exit=0, 4 s
+01:52:40 K Tab5  $ lake build PackLean.A15.K.Tab5  exit=0, 65 s
+01:53:45 K Ents5  $ lake build PackLean.A15.K.Ents5  exit=0, 5 s
+01:53:50 K Sur5  $ lake build PackLean.A15.K.Sur5  exit=0, 460 s
+02:01:31 K Items5  $ lake build PackLean.A15.K.Items5  exit=0, 10 s
+02:01:41 K LocKey50  $ lake build PackLean.A15.K.LocKey50  exit=0, 9 s
+02:01:50 K LocS50_0  $ lake build PackLean.A15.K.LocS50_0  exit=0, 901 s
+02:16:50 K LocS50_1  $ lake build PackLean.A15.K.LocS50_1  exit=0, 62 s
+02:17:53 K LocKey51  $ lake build PackLean.A15.K.LocKey51  exit=0, 21 s
+02:18:14 K LocS51_0  $ lake build PackLean.A15.K.LocS51_0  exit=0, 888 s
+02:33:01 K LocS51_1  $ lake build PackLean.A15.K.LocS51_1  exit=0, 869 s
+02:47:31 K LocS51_2  $ lake build PackLean.A15.K.LocS51_2  exit=0, 392 s
+02:54:02 K LocKey52  $ lake build PackLean.A15.K.LocKey52  exit=0, 7 s
+02:54:10 K LocS52_0  $ lake build PackLean.A15.K.LocS52_0  exit=0, 750 s
+03:06:40 K LocKey53  $ lake build PackLean.A15.K.LocKey53  exit=0, 4 s
+03:06:44 K LocS53_0  $ lake build PackLean.A15.K.LocS53_0  exit=0, 4 s
+03:06:48 K LocKey54  $ lake build PackLean.A15.K.LocKey54  exit=0, 4 s
+03:06:53 K LocS54_0  $ lake build PackLean.A15.K.LocS54_0  exit=0, 9 s
+03:07:02 K LocKey55  $ lake build PackLean.A15.K.LocKey55  exit=0, 4 s
+03:07:06 K LocS55_0  $ lake build PackLean.A15.K.LocS55_0  exit=0, 5 s
+03:07:11 K LocKey56  $ lake build PackLean.A15.K.LocKey56  exit=0, 4 s
+03:07:15 K LocS56_0  $ lake build PackLean.A15.K.LocS56_0  exit=0, 4 s
+03:07:19 K LocKey57  $ lake build PackLean.A15.K.LocKey57  exit=0, 4 s
+03:07:24 K LocS57_0  $ lake build PackLean.A15.K.LocS57_0  exit=0, 48 s
+03:08:11 K Tab6  $ lake build PackLean.A15.K.Tab6  exit=0, 6 s
+03:08:18 K Ents6  $ lake build PackLean.A15.K.Ents6  exit=0, 6 s
+03:08:23 K Sur6  $ lake build PackLean.A15.K.Sur6  exit=0, 25 s
+03:08:48 K Items6  $ lake build PackLean.A15.K.Items6  exit=0, 13 s
+03:09:01 K LocKey60  $ lake build PackLean.A15.K.LocKey60  exit=0, 6 s
+03:09:07 K LocS60_0  $ lake build PackLean.A15.K.LocS60_0  exit=0, 366 s
+03:15:13 K LocKey61  $ lake build PackLean.A15.K.LocKey61  exit=0, 4 s
+03:15:17 K LocS61_0  $ lake build PackLean.A15.K.LocS61_0  exit=0, 4 s
+03:15:21 K LocKey62  $ lake build PackLean.A15.K.LocKey62  exit=0, 4 s
+03:15:25 K LocS62_0  $ lake build PackLean.A15.K.LocS62_0  exit=0, 7 s
+03:15:32 K LocKey63  $ lake build PackLean.A15.K.LocKey63  exit=0, 4 s
+03:15:36 K LocS63_0  $ lake build PackLean.A15.K.LocS63_0  exit=0, 4 s
+03:15:40 K LocKey64  $ lake build PackLean.A15.K.LocKey64  exit=0, 4 s
+03:15:44 K LocS64_0  $ lake build PackLean.A15.K.LocS64_0  exit=0, 7 s
+03:15:50 K LocKey65  $ lake build PackLean.A15.K.LocKey65  exit=0, 4 s
+03:15:54 K LocS65_0  $ lake build PackLean.A15.K.LocS65_0  exit=0, 4 s
+03:15:58 K LocKey66  $ lake build PackLean.A15.K.LocKey66  exit=0, 4 s
+03:16:02 K LocS66_0  $ lake build PackLean.A15.K.LocS66_0  exit=0, 4 s
+03:16:06 K Local  $ lake build PackLean.A15.K.Local  exit=0, 9 s
+03:16:15 K SurAll  $ lake build PackLean.A15.K.SurAll  exit=0, 4 s
+03:16:19 K FarKey000  $ lake build PackLean.A15.K.FarKey000  exit=0, 23 s
+03:16:42 K FarS000_0  $ lake build PackLean.A15.K.FarS000_0  exit=0, 430 s
+03:23:53 K FarS000_1  $ lake build PackLean.A15.K.FarS000_1  exit=0, 424 s
+03:30:57 K FarS000_2  $ lake build PackLean.A15.K.FarS000_2  exit=0, 431 s
+03:38:08 K FarS000_3  $ lake build PackLean.A15.K.FarS000_3  exit=0, 441 s
+03:45:29 K FarS000_4  $ lake build PackLean.A15.K.FarS000_4  exit=0, 450 s
+03:52:59 K FarS000_5  $ lake build PackLean.A15.K.FarS000_5  exit=0, 99 s
+03:54:38 K Far000  $ lake build PackLean.A15.K.Far000  exit=0, 5 s
+03:54:43 K FarKey001  $ lake build PackLean.A15.K.FarKey001  exit=0, 21 s
+03:55:05 K FarS001_0  $ lake build PackLean.A15.K.FarS001_0  exit=0, 443 s
+04:02:28 K FarS001_1  $ lake build PackLean.A15.K.FarS001_1  exit=0, 457 s
+04:10:05 K FarS001_2  $ lake build PackLean.A15.K.FarS001_2  exit=0, 483 s
+04:18:08 K FarS001_3  $ lake build PackLean.A15.K.FarS001_3  exit=0, 447 s
+04:25:35 K FarS001_4  $ lake build PackLean.A15.K.FarS001_4  exit=0, 435 s
+04:32:50 K FarS001_5  $ lake build PackLean.A15.K.FarS001_5  exit=0, 49 s
+04:33:39 K Far001  $ lake build PackLean.A15.K.Far001  exit=0, 4 s
+04:33:43 K FarKey002  $ lake build PackLean.A15.K.FarKey002  exit=0, 21 s
+04:34:05 K FarS002_0  $ lake build PackLean.A15.K.FarS002_0  exit=0, 441 s
+04:41:25 K FarS002_1  $ lake build PackLean.A15.K.FarS002_1  exit=0, 440 s
+04:48:45 K FarS002_2  $ lake build PackLean.A15.K.FarS002_2  exit=0, 437 s
+04:56:02 K FarS002_3  $ lake build PackLean.A15.K.FarS002_3  exit=0, 438 s
+05:03:21 K FarS002_4  $ lake build PackLean.A15.K.FarS002_4  exit=0, 439 s
+05:10:40 K FarS002_5  $ lake build PackLean.A15.K.FarS002_5  exit=0, 119 s
+05:12:38 K Far002  $ lake build PackLean.A15.K.Far002  exit=0, 4 s
+05:12:43 K FarKey003  $ lake build PackLean.A15.K.FarKey003  exit=0, 20 s
+05:13:03 K FarS003_0  $ lake build PackLean.A15.K.FarS003_0  exit=0, 444 s
+05:20:27 K FarS003_1  $ lake build PackLean.A15.K.FarS003_1  exit=0, 456 s
+05:28:03 K FarS003_2  $ lake build PackLean.A15.K.FarS003_2  exit=0, 464 s
+05:35:48 K FarS003_3  $ lake build PackLean.A15.K.FarS003_3  exit=0, 463 s
+05:43:31 K FarS003_4  $ lake build PackLean.A15.K.FarS003_4  exit=0, 447 s
+05:50:58 K FarS003_5  $ lake build PackLean.A15.K.FarS003_5  exit=0, 125 s
+05:53:03 K Far003  $ lake build PackLean.A15.K.Far003  exit=0, 4 s
+05:53:08 K FarKey004  $ lake build PackLean.A15.K.FarKey004  exit=0, 21 s
+05:53:29 K FarS004_0  $ lake build PackLean.A15.K.FarS004_0  exit=0, 470 s
+06:01:18 K FarS004_1  $ lake build PackLean.A15.K.FarS004_1  exit=0, 466 s
+06:09:04 K FarS004_2  $ lake build PackLean.A15.K.FarS004_2  exit=0, 528 s
+06:17:52 K FarS004_3  $ lake build PackLean.A15.K.FarS004_3  exit=0, 503 s
+06:26:15 K FarS004_4  $ lake build PackLean.A15.K.FarS004_4  exit=0, 467 s
+06:34:01 K FarS004_5  $ lake build PackLean.A15.K.FarS004_5  exit=0, 39 s
+06:34:41 K Far004  $ lake build PackLean.A15.K.Far004  exit=0, 4 s
+06:34:45 K FarKey005  $ lake build PackLean.A15.K.FarKey005  exit=0, 22 s
+06:35:07 K FarS005_0  $ lake build PackLean.A15.K.FarS005_0  exit=0, 507 s
+06:43:35 K FarS005_1  $ lake build PackLean.A15.K.FarS005_1  exit=0, 464 s
+06:51:18 K FarS005_2  $ lake build PackLean.A15.K.FarS005_2  exit=0, 525 s
+07:00:03 K FarS005_3  $ lake build PackLean.A15.K.FarS005_3  exit=0, 524 s
+07:08:48 K FarS005_4  $ lake build PackLean.A15.K.FarS005_4  exit=0, 521 s
+07:17:29 K FarS005_5  $ lake build PackLean.A15.K.FarS005_5  exit=0, 182 s
+07:20:31 K Far005  $ lake build PackLean.A15.K.Far005  exit=0, 5 s
+07:20:36 K FarKey006  $ lake build PackLean.A15.K.FarKey006  exit=0, 22 s
+07:20:58 K FarS006_0  $ lake build PackLean.A15.K.FarS006_0  exit=0, 501 s
+07:29:19 K FarS006_1  $ lake build PackLean.A15.K.FarS006_1  (stopped by the time limit; built again from the start in the next run)
+
+---- run 3 (2026-12-08 07:30 - 11:37): `rebuild.py --only build`, modules of A15/K/ ----
+07:30:12 K FarS006_1  $ lake build PackLean.A15.K.FarS006_1  exit=0, 604 s
+07:40:16 K FarS006_2  $ lake build PackLean.A15.K.FarS006_2  exit=0, 623 s
+07:50:39 K FarS006_3  $ lake build PackLean.A15.K.FarS006_3  exit=0, 627 s
+08:01:06 K FarS006_4  $ lake build PackLean.A15.K.FarS006_4  exit=0, 574 s
+08:10:40 K FarS006_5  $ lake build PackLean.A15.K.FarS006_5  exit=0, 65 s
+08:11:45 K Far006  $ lake build PackLean.A15.K.Far006  exit=0, 5 s
+08:11:50 K FarKey007  $ lake build PackLean.A15.K.FarKey007  exit=0, 21 s
+08:12:11 K FarS007_0  $ lake build PackLean.A15.K.FarS007_0  exit=0, 573 s
+08:21:45 K FarS007_1  $ lake build PackLean.A15.K.FarS007_1  exit=0, 588 s
+08:31:32 K FarS007_2  $ lake build PackLean.A15.K.FarS007_2  exit=0, 535 s
+08:40:27 K FarS007_3  $ lake build PackLean.A15.K.FarS007_3  exit=0, 576 s
+08:50:03 K FarS007_4  $ lake build PackLean.A15.K.FarS007_4  exit=0, 546 s
+08:59:08 K FarS007_5  $ lake build PackLean.A15.K.FarS007_5  exit=0, 136 s
+09:01:25 K Far007  $ lake build PackLean.A15.K.Far007  exit=0, 4 s
+09:01:29 K FarKey008  $ lake build PackLean.A15.K.FarKey008  exit=0, 18 s
+09:01:47 K FarS008_0  $ lake build PackLean.A15.K.FarS008_0  exit=0, 549 s
+09:10:56 K FarS008_1  $ lake build PackLean.A15.K.FarS008_1  exit=0, 534 s
+09:19:51 K FarS008_2  $ lake build PackLean.A15.K.FarS008_2  exit=0, 548 s
+09:28:59 K FarS008_3  $ lake build PackLean.A15.K.FarS008_3  exit=0, 555 s
+09:38:13 K FarS008_4  $ lake build PackLean.A15.K.FarS008_4  exit=0, 558 s
+09:47:31 K FarS008_5  $ lake build PackLean.A15.K.FarS008_5  exit=0, 138 s
+09:49:49 K Far008  $ lake build PackLean.A15.K.Far008  exit=0, 4 s
+09:49:54 K FarKey009  $ lake build PackLean.A15.K.FarKey009  exit=0, 20 s
+09:50:13 K FarS009_0  $ lake build PackLean.A15.K.FarS009_0  exit=0, 573 s
+09:59:46 K FarS009_1  $ lake build PackLean.A15.K.FarS009_1  exit=0, 527 s
+10:08:33 K FarS009_2  $ lake build PackLean.A15.K.FarS009_2  exit=0, 546 s
+10:17:39 K FarS009_3  $ lake build PackLean.A15.K.FarS009_3  exit=0, 563 s
+10:27:02 K FarS009_4  $ lake build PackLean.A15.K.FarS009_4  exit=0, 550 s
+10:36:13 K FarS009_5  $ lake build PackLean.A15.K.FarS009_5  exit=0, 141 s
+10:38:34 K Far009  $ lake build PackLean.A15.K.Far009  exit=0, 5 s
+10:38:38 K FarKey010  $ lake build PackLean.A15.K.FarKey010  exit=0, 20 s
+10:38:58 K FarS010_0  $ lake build PackLean.A15.K.FarS010_0  exit=0, 551 s
+10:48:09 K FarS010_1  $ lake build PackLean.A15.K.FarS010_1  exit=0, 537 s
+10:57:06 K FarS010_2  $ lake build PackLean.A15.K.FarS010_2  exit=0, 539 s
+11:06:05 K FarS010_3  $ lake build PackLean.A15.K.FarS010_3  exit=0, 530 s
+11:14:55 K FarS010_4  $ lake build PackLean.A15.K.FarS010_4  exit=0, 516 s
+11:23:31 K FarS010_5  $ lake build PackLean.A15.K.FarS010_5  exit=0, 110 s
+11:25:21 K Far010  $ lake build PackLean.A15.K.Far010  exit=0, 5 s
+11:25:26 K FarKey011  $ lake build PackLean.A15.K.FarKey011  exit=0, 5 s
+11:25:31 K FarS011_0  $ lake build PackLean.A15.K.FarS011_0  exit=0, 310 s
+11:30:41 K Far011  $ lake build PackLean.A15.K.Far011  exit=0, 4 s
+11:30:44 K Far  $ lake build PackLean.A15.K.Far  exit=0, 373 s
+
+---- run 4 (2026-12-08 11:37 - 11:55): the 25 remaining modules outside the list of A15/K/, one `lake build <module>` each ----
+11:38:16 [1/25] PackLean.Formal.OctLocalPoly: exit=0 (35 s)
+11:38:51 [2/25] PackLean.Formal.TetintPoly: exit=0 (35 s)
+11:39:41 [3/25] PackLean.Formal.TetintLocalForm: exit=0 (50 s)
+11:40:16 [4/25] PackLean.A15.Poly6: exit=0 (35 s)
+11:40:56 [5/25] PackLean.Formal.TetintCase: exit=0 (40 s)
+11:41:31 [6/25] PackLean.A12.Poly1Sem: exit=0 (35 s)
+11:42:06 [7/25] PackLean.A15.GRoot: exit=0 (35 s)
+11:42:41 [8/25] PackLean.Formal.SpecEqTet: exit=0 (35 s)
+11:43:16 [9/25] PackLean.A15.ConstsX: exit=0 (35 s)
+11:43:51 [10/25] PackLean.A15.TetScale: exit=0 (35 s)
+11:44:27 [11/25] PackLean.A15.FarSound: exit=0 (35 s)
+11:45:17 [12/25] PackLean.A15.LocSound: exit=0 (50 s)
+11:45:52 [13/25] PackLean.A15.LocCen: exit=0 (35 s)
+11:46:27 [14/25] PackLean.A15.LocSur: exit=0 (35 s)
+11:47:27 [15/25] PackLean.Formal.TetintLocalCube: exit=0 (60 s)
+11:48:32 [16/25] PackLean.A15.CubeX: exit=0 (65 s)
+11:49:07 [17/25] PackLean.Formal.TetintLocalTree: exit=0 (35 s)
+11:49:57 [18/25] PackLean.Formal.TetintLocal: exit=0 (50 s)
+11:50:47 [19/25] PackLean.A15.LocHyp: exit=0 (50 s)
+11:51:22 [20/25] PackLean.A15.LocGlue: exit=0 (35 s)
+11:51:57 [21/25] PackLean.A15.Pre: exit=0 (35 s)
+11:52:32 [22/25] PackLean.A15.K.LocData: exit=0 (35 s)
+11:53:07 [23/25] PackLean.A15.MainCert: exit=0 (35 s)
+11:53:12 [24/25] PackLean.A15.UpperData: exit=0 (5 s)
+11:54:03 [25/25] PackLean.A15.UpperX: exit=0 (50 s)
+
+---- run 4, continued: output of `python -X utf8 tools/a15/rebuild.py` (all stages) ----
+== tabs: 2 steps
+11:54:03 LocTab
+  $ lake build PackLean.A15.LocTab
+  exit=0, 3 s
+11:54:06 tab_print.lean → work/a15_tabs.txt
+  $ (internal)
+  SHA-256 of the tables: 1 of 1 match
+== export: 6 steps
+11:54:10 clear work/A15 and check the inputs
+  $ (internal)
+  SHA-256 of the inputs: 2 of 2 match
+11:54:10 export_consts.py
+  $ python -X utf8 lean/tools/a15/export_consts.py
+  exit=0, 0 s
+11:54:10 export_upper.py
+  $ python -X utf8 lean/tools/a15/export_upper.py
+  exit=0, 0 s
+11:54:11 export_k.py
+  $ python -X utf8 lean/tools/a15/export_k.py
+  exit=0, 12 s
+11:54:23 export_k.py --only locdata
+  $ python -X utf8 lean/tools/a15/export_k.py --only locdata
+  exit=0, 2 s
+11:54:25 SHA-256 check of work/A15
+  $ (internal)
+  SHA-256 of work/A15: 250 of 250 match
+== build: skip (all 245 modules of K/items.txt are built)
+== final: 1 steps
+11:54:26 Main
+  $ lake build PackLean.A15.Main
+  exit=0, 32 s
+== axioms: 1 steps
+11:54:59 axioms
+  $ python -X utf8 lean/tools/check.py PackLean/A15/Main.lean --axioms PackLean.A15.tetintet_n02_eq PackLean.A15.tetintet_n02_eq_one PackLean.A15.K.far_hb PackLean.A15.K.hlocA
+PackLean.A15.tetintet_n02_eq: propext, Classical.choice, Quot.sound
+PackLean.A15.tetintet_n02_eq_one: propext, Classical.choice, Quot.sound
+PackLean.A15.K.far_hb: propext, Classical.choice, Quot.sound
+PackLean.A15.K.hlocA: propext, Classical.choice, Quot.sound
+  axioms: only the three standard axioms
+== done (82 s)

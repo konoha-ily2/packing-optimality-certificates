@@ -18,6 +18,13 @@ Usage (from this lean/ directory, with elan installed; lean-toolchain pins the v
   python build.py formal                   # v1.0: the 19 n = 2 main theorems (Formal/Spec.lean) and N2All.n2_all,
                                            #       kernel only (no native_decide), Mathlib; needs the dodintet modules
                                            #       of PackLean/E3i/ rebuilt first (tools/e3i/README.md, rebuild.py)
+  python build.py tets                     # v1.2.0: the second proofs of icointet_n02 and cubintet_n02 (coarser n tree,
+                                           #       shared D leaves; D28/IcoS, D28/CubS, Formal/Cases/IcoTetS, CubTetS),
+                                           #       kernel only, Mathlib; about 830 far modules, one at a time
+  python build.py sc1                      # v1.2.0: the far segments of cubindod, icoinico, dodindod, octinoct through
+                                           #       chunks (route of the review of platonic-packing#150): chunk
+                                           #       modules, 668 part files, chains, case files, SC1/Check; one at a time.
+                                           #       The part files need about 4.7 GB, KC/Far of dodindod about 18.5 GB
 
 Modules are built in dependency order with `lake build <module>`, one at a time, so that at most one Lean
 process runs (memory). For each case the script lists the modules and prints pass/fail and the wall time.
@@ -174,6 +181,36 @@ def case_modules(case):
     return [f"{prefix}.{s}" for s in sorted((s for s in stems if rank(s)[0] < len(ORDER)), key=rank)]
 
 
+def tets_modules():
+    """v1.2.0: the far modules of D28/IcoS and D28/CubS in dependency order (data, the table of D leaves and its check,
+    the keys, the segments, the pairs, the far theorem), each followed by its case module."""
+    order = [r"DTab", r"DTabOk", r"FarKey\d+", r"FarS\d+_\d+", r"Far\d+", r"Far"]
+
+    def key(s):
+        i = next(i for i, pat in enumerate(order) if re.fullmatch(pat, s))
+        return (i, [int(x) for x in re.findall(r"\d+", s)])
+    out = []
+    for d, case in (("IcoS", "IcoTetS"), ("CubS", "CubTetS")):
+        stems = [p.stem for p in (PL / "D28" / d / "K").glob("*.lean") if any(re.fullmatch(q, p.stem) for q in order)]
+        out += [f"PackLean.D28.{d}.Data"] + [f"PackLean.D28.{d}.K.{s}" for s in sorted(stems, key=key)]
+        out.append(f"PackLean.Formal.Cases.{case}")
+    return out
+
+
+def sc1_modules():
+    """v1.2.0: per case the chunk module, the part files of the far segments, the chains, KC/Far, the case module and
+    SC1/<case>; then SC1/Check.  The other imports (data, local, constants) are built by Lake when first needed."""
+    nums = lambda p: [int(x) for x in re.findall(r"\d+", p.stem)]
+    out = []
+    for c, cx in (("Dodindod", "DodDod"), ("Cubindod", "CubDodR"), ("Icoinico", "IcoIco"), ("Octinoct", "OctOct")):
+        d = PL / "D44" / c
+        out.append(f"PackLean.Review150.Chunks.{c}")
+        out += [f"PackLean.D44.{c}.KR.{p.stem}" for p in sorted((d / "KR").glob("Far*_q*.lean"), key=nums)]
+        out += [f"PackLean.D44.{c}.KC.{p.stem}" for p in sorted((d / "KC").glob("Far?*.lean"), key=nums)]
+        out += [f"PackLean.D44.{c}.KC.Far", f"PackLean.Formal.Cases.{cx}C", f"PackLean.SC1.{c}"]
+    return out + ["PackLean.SC1.Check"]
+
+
 def inject_targets(group):
     """Injected-error modules: in each Test/<name>/ directory, the modules that are not data or tree chunks."""
     out = []
@@ -256,6 +293,10 @@ def main(argv):
         return 0 if ok else 1
     if what == "kernel":
         return 0 if run(KERNEL) else 1
+    if what == "tets":
+        return 0 if run(tets_modules()) else 1
+    if what == "sc1":
+        return 0 if run(sc1_modules()) else 1
     print(__doc__); return 2
 
 

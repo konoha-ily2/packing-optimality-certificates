@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these proofs, certificates or checkers, please cite them. Concept DOI (all versions): 10.5281/zenodo.24191316; v0.1.0: 10.5281/zenodo.24191317; v0.2.0: 10.5281/zenodo.24195467; v0.3.0: 10.5281/zenodo.24223156; v1.0.0: 10.5281/zenodo.24529459; v1.0.1: 10.5281/zenodo.24529695; v1.1.0: 10.5281/zenodo.24706590; v1.1.1: 10.5281/zenodo.24708883. In v1.0.0 the nineteen two-piece results are formally verified in Lean 4 (kernel-checked, standard axioms only; the claims are stated in lean/PackLean/Formal/Spec.lean). Everything else (the results for three or more pieces and the exact algebraic values of the six two-piece enclosures) is computer-assisted, not a formal proof."
+message: "If you use these proofs, certificates or checkers, please cite them. Concept DOI (all versions): 10.5281/zenodo.24191316; v0.1.0: 10.5281/zenodo.24191317; v0.2.0: 10.5281/zenodo.24195467; v0.3.0: 10.5281/zenodo.24223156; v1.0.0: 10.5281/zenodo.24529459; v1.0.1: 10.5281/zenodo.24529695; v1.1.0: 10.5281/zenodo.24706590; v1.1.1: 10.5281/zenodo.24708883; v1.2.0: [DOI-v1.2.0]. In v1.0.0 the nineteen two-piece results are formally verified in Lean 4 (kernel-checked, standard axioms only; the claims are stated in lean/PackLean/Formal/Spec.lean). Since v1.2.0 the exact values of two of the six two-piece enclosures (tetintet and dodintet) are Lean theorems, with s0 the root of the polynomial (for dodintet the bound IsMinEdge is Lean since v1.1.0). Everything else (the results for three or more pieces and the exact algebraic values of the other four enclosures) is computer-assisted, not a formal proof."
 title: "packing-optimality-certificates: optimality proofs for packing unit Platonic solids into a Platonic container"
 authors:
   - family-names: Nakano
@@ -7,5 +7,14 @@ authors:
 repository-code: "https://github.com/konoha-ily2/packing-optimality-certificates"
 doi: 10.5281/zenodo.24191316
 license: MIT
-version: 1.1.1
-date-released: 2026-12-01
+version: 1.2.0
+date-released: 2026-12-09
+references:
+  - type: software
+    title: "Review of submission #150 (platonic-packing, review/150): the chunked route for the far segments"
+    authors:
+      - family-names: Zarzuelo Urdiales
+        given-names: Alejandro
+    url: "https://github.com/alejandrozu/platonic-packing"
+    commit: 8c8fa9c374f6b6a66064c6dbb9433b172c00ab6b
+    date-accessed: 2026-12-02
