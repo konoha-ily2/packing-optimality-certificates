@@ -25,6 +25,10 @@ Usage (from this lean/ directory, with elan installed; lean-toolchain pins the v
                                            #       chunks (route of the review of platonic-packing#150): chunk
                                            #       modules, 668 part files, chains, case files, SC1/Check; one at a time.
                                            #       The part files need about 4.7 GB, KC/Far of dodindod about 18.5 GB
+  python build.py eqs0                     # v1.3.0: the equalities s* = s0 of cubindod, icoinico, dodindod, octinoct
+                                           #       (A12/, Formal/SpecEqS0, Formal/Cases/EqS0), kernel only, Mathlib;
+                                           #       the 422 new modules one at a time in import order (their other
+                                           #       imports, e.g. the far modules of P1k and D44, are built by Lake)
 
 Modules are built in dependency order with `lake build <module>`, one at a time, so that at most one Lean
 process runs (memory). For each case the script lists the modules and prints pass/fail and the wall time.
@@ -211,6 +215,36 @@ def sc1_modules():
     return out + ["PackLean.SC1.Check"]
 
 
+def eqs0_modules():
+    """v1.3.0: the modules of A12/ and Formal/SpecEqS0, Formal/Cases/EqS0 in the import closure of Formal.Cases.EqS0,
+    in import order (each after the modules it imports).  The other imports are built by Lake when first needed."""
+    root, out, seen = "PackLean.Formal.Cases.EqS0", [], set()
+    mine = lambda m: m.startswith("PackLean.A12.") or m in ("PackLean.Formal.SpecEqS0", root)
+
+    def imports(m):
+        res = []
+        with open(HERE / (m.replace(".", "/") + ".lean"), encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if s.startswith("import "):
+                    res.append(s.split()[1])
+                elif s.startswith(("/-", "namespace", "open", "def", "theorem", "set_option", "section")):
+                    break
+        return [i for i in res if i.startswith("PackLean.")]
+    stack = [(root, False)]
+    while stack:                      # iterative post-order (the closure is deep)
+        m, done = stack.pop()
+        if done:
+            if mine(m):
+                out.append(m)
+            continue
+        if m in seen:
+            continue
+        seen.add(m)
+        stack.append((m, True))
+        stack += [(i, False) for i in reversed(imports(m)) if i not in seen]
+    return out
+
 def inject_targets(group):
     """Injected-error modules: in each Test/<name>/ directory, the modules that are not data or tree chunks."""
     out = []
@@ -297,6 +331,8 @@ def main(argv):
         return 0 if run(tets_modules()) else 1
     if what == "sc1":
         return 0 if run(sc1_modules()) else 1
+    if what == "eqs0":
+        return 0 if run(eqs0_modules()) else 1
     print(__doc__); return 2
 
 

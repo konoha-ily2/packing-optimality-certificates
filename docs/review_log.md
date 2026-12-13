@@ -473,11 +473,26 @@ As before, every reviewer is a separate session of a Claude model; none is a hum
 
 The theorems for the root of P of `dodintet` (`A9q/RootP.lean`, `RootPMain.lean`) were written on 12-01 and added to the bundle on 12-04; their statements were read in the review of 12-09 (Lean not run).
 
+## v1.3.0
+
+As before, every reviewer is a separate session of a Claude model; none is a human or a third party, and a review that finds no gap is not a proof that there is none. The Lean files of the four equalities were written by Claude Opus; the reviews below are of the working tree before the files were copied here, except the last one, which is of this bundle. The reviews by Claude Opus were made by the same model that wrote the files (separate sessions); those by Sonnet and Fable by other models.
+
+| date | what | by |
+|---|---|---|
+| 12-06 | **Review of the exact upper bound and the claim of `cubindod`** (`A12/UpK.lean`, its generator, `A12/Test/CubDodUp*.lean`, `CubDodS0.lean`, `CubDodMain.lean`): 0 fatal, 0 to fix, 2 minor | Claude Sonnet |
+| 12-07 | **Review of `octinoct`** (`OctOctS0.octinoct_s0`, `OctOctMain`, the exact upper bound and the arithmetic in `L = K[√D]` it uses), with an independent numerical check of the data by a separate script; the build was not repeated: 0 fatal, 0 to fix, 6 minor | Claude Opus |
+| 12-07 | **Review of `dodindod`** (`DodDodS0.dodindod_s0`, near region `NearS3`, upper bound `UpL`, `L = K[√D]`): 0 fatal, 2 to fix (both concerned the preparation of the icoinico case, not the dodindod claim), 8 minor | Claude Opus |
+| 12-08 | **Review of `dodindod` and `icoinico`** (the Lean of both cases, read; the generators and the build were not checked): 0 fatal, 0 to fix, 8 minor | Claude Fable |
+| 12-09 | **Review of the premises shared by the four cases** (the upper bound, the far region `far_eq` and its constants, the joining in `A12/Main.lean`): 0 fatal, 2 to fix (a further reading of three points, and corrections of comments, now made in the files here), 6 minor; the further reading of the three points by Fable found nothing new | Claude Opus, Claude Fable |
+| 12-09 | **Pre-release review of v1.3.0 (texts and numbers)**: the statements of `Formal/SpecEqS0.lean`, `Formal/Cases/EqS0.lean` and the `…Paper` bridges read, the coefficient lists compared with the certificates, the root counts in the enclosures recomputed (sympy), the SHA-256 tables recomputed; Lean not run: 0 fatal, 3 to fix (all in the texts, now made), 7 minor | Claude Opus |
+
+The statements file `Formal/SpecEqS0.lean`, `Formal/Cases/EqS0.lean` and the `…Paper` bridges were written on 12-09 after these reviews (they restate the theorems above with the polynomial of the paper and the numbers of `Spec.lean`); they were read in the pre-release review of 12-09 (the last row above).
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
 - For the nineteen $n=2$ results (formally verified in Lean): a rebuild by a third party, a build from a fresh copy of this repository, a check of the compiled files by an independent kernel checker, and a stable Lean release instead of the release candidate.
-- Formalisation of the four equalities $s^{\ast}=s_0$ that are not yet in Lean (`cubindod`, `icoinico`, `dodindod`, `octinoct`) and of the results with $n\ge3$.
+- For the four equalities $s^{\ast}=s_0$ of `cubindod`, `icoinico`, `dodindod`, `octinoct` (in Lean since v1.3.0 as a root of the polynomial in the enclosure): a Lean proof that the root is the only one in the interval; and formalisation of the results with $n\ge3$.
 - For the results with $n\ge3$ and the Python certificates in general: formalisation of the reductions and the meaning of the box checks.
 - Running the Lean re-check entirely in the kernel (`decide +kernel`), estimated at many hours per case (for example about 12 hours for the far region of `cubinico_n02`, about 6 hours for `octintet_n02`).
 - For the six equalities $s^{\ast}=s_0$ (v1.0.0; for `tetintet_n02` the certificate repeated in the quintic number field, as suggested here in v0.3.0): a second reviewer for each case (each was read once by Fable, dodindod and octinoct also on two points by Opus).
