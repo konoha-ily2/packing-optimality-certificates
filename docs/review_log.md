@@ -488,6 +488,15 @@ As before, every reviewer is a separate session of a Claude model; none is a hum
 
 The statements file `Formal/SpecEqS0.lean`, `Formal/Cases/EqS0.lean` and the `…Paper` bridges were written on 12-09 after these reviews (they restate the theorems above with the polynomial of the paper and the numbers of `Spec.lean`); they were read in the pre-release review of 12-09 (the last row above).
 
+## v1.3.1
+
+Version 1.3.1 changes texts only (no certificate, checker or `.lean` file). Its changes come from two readings of the public v1.3.0 files by ChatGPT, each given only those files; neither is a human review.
+
+| date | what | by |
+|---|---|---|
+| 12-13 | **Reading of the manuscript `paper/p1.pdf` as a referee**: no point that breaks a claim, no error found; 3 points taken, 2 taken in part, 1 not taken (Table 8 marks the later Lean theorems and the Sturm counts; §1.4 says the correspondence of the model is on paper; the degree-0 term in §3; classical facts and `orbOk` in §4.1; Appendix B separates replay from re-running) | ChatGPT |
+| 12-13 | **Reading of `README.md`, `lean/README.md` and `docs/verification.md` as a first-time reader**: no point that breaks a claim, no error found; 4 points taken, 5 taken in part, 1 already covered (item 2 of the README split into three groups, a table of the kinds of checking, a table of the build entry points in `lean/README.md`, a guide to §10–§12 of `verification.md`, how to read the case IDs and internal names, the Python versions) | ChatGPT |
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
