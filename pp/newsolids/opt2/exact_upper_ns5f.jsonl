@@ -1,0 +1,2 @@
+{"key": "pr6l2", "theta_deg": 15.0, "kind": "face", "corner": [-1, -1, -1], "s_star": "(sqrt(2) + 2*sqrt(6))/2", "s_star_num": "3.1565965239697256226", "float_min": 3.1565965239697253, "gap_zero": true, "minpoly": "4*X**4 - 52*X**2 + 121", "closed_form_equal": true}
+{"key": "pr3", "theta_deg": 15.0, "kind": "face", "corner": [1, -1, -1], "s_star": "sqrt(6)/2", "s_star_num": "1.2247448713915890491", "float_min": 1.224744871391589, "gap_zero": true, "minpoly": "2*X**2 - 3", "closed_form_equal": true}

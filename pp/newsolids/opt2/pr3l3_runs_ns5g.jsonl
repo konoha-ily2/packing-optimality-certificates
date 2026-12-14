@@ -1,0 +1,3 @@
+{"key": "pr3l3", "kind": "point", "kth": null, "rho0": 0.05, "zw": null, "ok": true, "nbox": 12508, "sec": 1.0, "build_sec": 0.0, "n_width": 3, "active_faces": [4], "n_branch": [1], "n_inactive": 4, "fails": [], "step": "local", "when": "2026-12-02 09:38"}
+{"ok": true, "step": "outer", "key": "pr3l3", "rho0": 0.05, "s0": 2.6750939013395616, "nbox": 477418, "nexcl": 22196, "n_images": 288, "sec": 9.1, "when": "2026-12-02 09:38"}
+{"step": "factors", "when": "2026-12-02 09:39", "z_factors": [[2, 0], [8, 0], [16, 1], [16, 0]], "s_factors": [[16, 1], [16, 0], [32, 0]], "elim_sec": 14.1, "s_poly_is_POLY16": true}

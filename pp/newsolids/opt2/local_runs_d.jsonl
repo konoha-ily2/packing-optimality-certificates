@@ -1,0 +1,2 @@
+{"key": "pr5l3", "kind": "tube", "axis": 2, "kth": 0, "rho0": 0.05, "zw": 1.0, "ok": true, "nbox": 24, "sec": 1.2, "build_sec": 1.0, "n_pairs": 25, "n_top": 5, "n_bot": 5, "n_inactive": 3, "fails": [], "tool": "local_w.py"}
+{"key": "ap12", "kind": "ltube", "axis": 1, "kth": 30, "rho0": 0.05, "zw": 1.0, "ok": true, "nbox": 88, "sec": 22.5, "build_sec": 22.3, "n_pairs": 4, "n_top": 2, "n_bot": 2, "n_inactive": 24, "fails": [], "tool": "local_w.py"}

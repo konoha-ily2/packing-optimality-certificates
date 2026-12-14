@@ -1,0 +1,13 @@
+{"key": "pr8", "kind": "point", "kth": 90, "rho0": 0.05, "s0": 2.414213562373096, "ok": true, "nbox": 6492, "nexcl": 56, "n_images": 48, "sec": 0.2}
+{"key": "ap6", "kind": "point", "kth": 60, "rho0": 0.05, "s0": 1.931851652578137, "ok": true, "nbox": 22096, "nexcl": 252, "n_images": 72, "sec": 0.5}
+{"key": "ap8", "kind": "point", "kth": 45, "rho0": 0.05, "s0": 2.5629154477415073, "ok": true, "nbox": 84656, "nexcl": 848, "n_images": 96, "sec": 2.7}
+{"key": "pr6l3", "kind": "tube", "kth": 60, "rho0": 0.05, "s0": 3.1565965239697267, "ok": true, "nbox": 151640, "nexcl": 984, "n_images": null, "sec": 8.5}
+{"key": "pr8l3", "kind": "tube", "kth": 90, "rho0": 0.05, "s0": 4.121320343559645, "ok": true, "nbox": 43544, "nexcl": 416, "n_images": null, "sec": 3.5}
+{"key": "ap5", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 1.7013016167040802, "ok": true, "nbox": 12295, "nexcl": 429, "n_images": null, "sec": 1.0}
+{"key": "pr8l15", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 3.000000000000001, "ok": true, "nbox": 19566, "nexcl": 862, "n_images": null, "sec": 2.5}
+{"key": "ap4", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 1.6817928305074294, "ok": true, "nbox": 83795, "nexcl": 2348, "n_images": null, "sec": 5.3}
+{"key": "pr6l15", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 3.000000000000001, "ok": true, "nbox": 437683, "nexcl": 8840, "n_images": null, "sec": 21.0}
+{"key": "pr8l2", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 4.000000000000002, "ok": true, "nbox": 393956, "nexcl": 11466, "n_images": null, "sec": 25.2}
+{"key": "pr12l3", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 6.000000000000002, "ok": true, "nbox": 363562, "nexcl": 8954, "n_images": null, "sec": 31.5}
+{"key": "pr6l2", "kind": "tube", "kth": 60, "rho0": 0.05, "s0": 3.1565965239697267, "ok": true, "nbox": 900779, "nexcl": 5190, "n_images": null, "sec": 47.9}
+{"key": "ap12", "kind": "ltube", "kth": 30, "rho0": 0.05, "s0": 3.8306487877701954, "ok": true, "nbox": 2796584, "nexcl": 46310, "n_images": null, "sec": 493.7, "axis": 1}

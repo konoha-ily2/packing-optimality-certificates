@@ -1,0 +1,11 @@
+{"key": "ap6", "kind": "point", "kth": 60, "rho0": 0.05, "s0": 1.931851652578137, "ok": true, "nbox": 22096, "nexcl": 252, "n_images": 72, "sec": 0.4}
+{"key": "ap8", "ok": false, "nbox": 111780, "why": "boxes became too small", "where": [[0.0, 0.0, 0.30334668084025385], [0.0, 0.0, 0.3033466839264333], [0.0, 0.0, -0.0984914034588635]]}
+{"key": "pr6l3", "kind": "tube", "kth": 60, "rho0": 0.05, "s0": 3.1565965239697267, "ok": true, "nbox": 151640, "nexcl": 984, "n_images": null, "sec": 5.4}
+{"key": "pr5l2", "ok": false, "nbox": 519785, "why": "boxes became too small", "where": [[0.0, 0.0, 0.32491969274520877], [0.0, 0.0, -0.32491969274520877], [0.0, 0.0, 0.15838443524718282]]}
+{"key": "pr5l15", "ok": false, "nbox": 1393770, "why": "boxes became too small", "where": [[0.0, 0.0, 0.32491969274520877], [0.0, 0.0, -0.32491969274520877], [0.0, 0.0, 0.15838443524718282]]}
+{"key": "pr8l15", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 3.000000000000001, "ok": true, "nbox": 19566, "nexcl": 862, "n_images": null, "sec": 1.8}
+{"key": "pr12l3", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 6.000000000000002, "ok": true, "nbox": 363562, "nexcl": 8954, "n_images": null, "sec": 21.6}
+{"key": "pr5", "ok": false, "nbox": 1347100, "why": "boxes became too small", "where": [[0.0, 0.0, -0.41422], [0.0, 0.0, -0.3624425], [0.0, 0.0, 0.3624425]]}
+{"key": "ap5", "ok": false, "nbox": 1198775, "why": "boxes became too small", "where": [[0.0, 0.0, -0.41422], [0.0, 0.0, -0.3624425], [0.0, 0.0, 0.3624425]]}
+{"key": "pr8l2", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 4.000000000000002, "ok": true, "nbox": 393956, "nexcl": 11466, "n_images": null, "sec": 16.5}
+{"key": "pr6l15", "kind": "tube", "kth": 0, "rho0": 0.05, "s0": 3.000000000000001, "ok": true, "nbox": 437683, "nexcl": 8840, "n_images": null, "sec": 14.2}

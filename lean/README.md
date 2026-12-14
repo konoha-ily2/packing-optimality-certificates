@@ -1,21 +1,23 @@
-# Lean: formal proofs of the n = 2 cases (v1.0, with the additions of v1.1.0 to v1.3.0) and the re-check of the arithmetic
+# Lean: formal proofs of the n = 2 cases (v1.0, with the additions of v1.1.0 to v1.3.0), of 21 prisms and antiprisms in a cube (v1.4.0), and the re-check of the arithmetic
 
-A Lean 4 project (`leanprover/lean4:v4.36.0-rc2`, see `lean-toolchain`; Mathlib `9d581dfff2e41de989072ea63abf3daf69311520`, see `lake-manifest.json`). It holds two different things:
+A Lean 4 project (`leanprover/lean4:v4.36.0-rc2`, see `lean-toolchain`; Mathlib `9d581dfff2e41de989072ea63abf3daf69311520`, see `lake-manifest.json`). It holds three different things:
 
 1. **Formal proofs of the 19 n = 2 cases (v1.0, `PackLean/Formal/`).** The claims are stated in `PackLean/Formal/Spec.lean` and proved by the last theorem of each case module (`<case>_n02_proof`); `PackLean/Formal/N2All.lean` proves their conjunction `n2_all`. These proofs are checked by the Lean kernel (`decide +kernel` and ordinary proofs): `#assert_std_axioms` (`PackLean/AxiomAudit.lean`, which stops the build otherwise) is applied to each of the 19 main theorems and to `n2_all`, and sixteen of them and `n2_all` are also printed by `#print axioms` (not `dodintet`, `octintet`, `tetintet`); only the three standard axioms `propext`, `Classical.choice`, `Quot.sound` appear (no `Lean.ofReduceBool`, so no `native_decide`). Some imported data modules of the re-check below (27 files) also contain `native_decide` theorems; the main theorems use their definitions only. See [Formal proofs (v1.0)](#formal-proofs-v10) below.
 2. **The re-check of the arithmetic of the certificates (v0.1.0–v0.3.0, and the additions of v1.0.0).** It imports nothing outside Lean core: no Mathlib, Std or Batteries (only the formal proofs use Mathlib). **It checks arithmetic only**; what it does not check is listed in [docs/verification.md §6](../docs/verification.md#what-lean-does-not-check). The $n=2$ certificates are proved with `native_decide`, which trusts the Lean compiler; the $n=3$–$5$ substitutions (`PackLean/Plateau/`) and the v1.0.0 upper bounds of octincub_n09 and dodinico_n13 (`PackLean/D87Oct/`, `PackLean/D87Dod/`) use `decide +kernel` only.
+3. **Formal proofs of the 21 cases of the second paper (v1.4.0, `PackLean/NS5L/`).** The minimal edge of a cube that contains 2 (18 cases), or 3 or 4 (3 cases), copies of a regular prism (base edge 1, height as given by the case) or antiprism (all edges 1). `PackLean/NS5L/All.lean` imports the 21 main theorems and prints their axioms: only `propext`, `Classical.choice`, `Quot.sound`. No `native_decide`. See [Added in v1.4.0](#added-in-v140).
 
 ### Which target builds what
 
-The three main entry points build different things; none of them includes another. All are run as `python build.py <target>` in `lean/`. Every target prints one line per module (`passed` or `FAILED`) and the axiom lines of the theorems it checks, and ends with `== k/k as expected, … s total` and exit code 0 on success (exit code 1 otherwise). The times and memory are those of the authors' machine (64 GB RAM).
+The four main entry points build different things; none of them includes another. The first three are run as `python build.py <target>` in `lean/`, the fourth (v1.4.0) with `lake build`. Every target of `build.py` prints one line per module (`passed` or `FAILED`) and the axiom lines of the theorems it checks, and ends with `== k/k as expected, … s total` and exit code 0 on success (exit code 1 otherwise). The times and memory are those of the authors' machine (64 GB RAM).
 
 | target | what it builds | before it | success | time and memory (authors' runs) |
 |---|---|---|---|---|
 | `all` | the arithmetic re-check of the certificates of the 19 $n=2$ cases and of `tetintet_n05` (`native_decide`; not the formal proofs), then the `#print axioms` summaries | `elan` only (no Mathlib is imported) | `== k/k as expected`, exit code 0 | about 40 s to about 80 min per case, several hours in all (see [Build](#build)) |
 | `formal` | the formal proofs of the 19 $n=2$ claims of `Spec.lean`: 20 explicit targets, the 19 case modules and `N2All` (`Spec` is built as their dependency; the recorded build of `build_log.txt` also ran `Spec` as a target of its own, hence "21 targets" there) | steps 1–5 of [Formal proofs (v1.0)](#formal-proofs-v10): Mathlib cache, then writing the 258 generated dodintet modules (about 9.5 hours, up to about 30 GB) | `== 20/20 as expected`, exit code 0, and only `propext`, `Classical.choice`, `Quot.sound` in every axiom line | 35–292 s per target; peak 15.6–26.3 GB one target at a time |
 | `eqs0` | v1.3.0: for `cubindod`, `icoinico`, `dodindod`, `octinoct`, the minimal edge is a root of the polynomial of the paper in the enclosure (`Formal/Cases/EqS0.lean`, 934 modules of `PackLean` in its closure) | Mathlib cache (`lake exe cache get`); does **not** need the 258 generated modules | `== 424/424 as expected`, exit code 0, and the axiom lines of the four `…_eq_poly_proof` theorems list only the three standard axioms | about 181 hours of CPU time in sum; one far module of `Dodindod` needs about 24 GB (see [Added in v1.3.0](#added-in-v130)) |
+| `lake build PackLean.NS5L.All` (not a target of `build.py`) | v1.4.0: the 21 prism and antiprism cases (765 modules of `PackLean` in the closure, 743 of them in `NS5L/`) | Mathlib cache (`lake exe cache get`); does **not** need the 258 generated modules | exit code 0, and every `depends on axioms` line lists only the three standard axioms | 765 modules, about 14 hours of module time in sum (about 6 hours with three modules at a time); peak 18.9 GB (`NS5L.All`) |
 
-The other targets are smaller: `tets` and `sc1` (second proofs, v1.2.0), `plateau`, `d87`, `inject` (injected errors) and the single cases of the re-check; the equalities of `dodintet` and `tetintet` are built by `tools/a9q/rebuild_x.py` and `tools/a15/rebuild.py` ([Added in v1.1.0](#added-in-v110), [Added in v1.2.0](#added-in-v120)). Building `formal` does not build the Lean additions of v1.1.0 to v1.3.0, and building those does not build `formal`. The authors have built `formal` in their working tree only, not from this copy of the repository ([Source identity](#source-identity)); `eqs0`, `tets` and the `A15` equality were built in a copy of this bundle.
+The other targets are smaller: `tets` and `sc1` (second proofs, v1.2.0), `plateau`, `d87`, `inject` (injected errors) and the single cases of the re-check; the equalities of `dodintet` and `tetintet` are built by `tools/a9q/rebuild_x.py` and `tools/a15/rebuild.py` ([Added in v1.1.0](#added-in-v110), [Added in v1.2.0](#added-in-v120)). Building `formal` does not build the Lean additions of v1.1.0 to v1.3.0, and building those does not build `formal`. The authors have built `formal` in their working tree only, not from this copy of the repository ([Source identity](#source-identity)); `eqs0`, `tets`, the `A15` equality and `NS5L.All` were built in a copy of this bundle.
 
 ## Layout
 
@@ -54,6 +56,7 @@ The other targets are smaller: `tets` and `sc1` (second proofs, v1.2.0), `platea
 | `PackLean/D28/{CoreS.lean,IcoS,CubS}`, `PackLean/Formal/TetFarKDS.lean`, `Formal/Cases/{IcoTetS,CubTetS}.lean` | v1.2.0: the second proofs of icointet and cubintet |
 | `PackLean/Review150/`, `PackLean/D44/*/KR/Far*_q*.lean`, `PackLean/D44/*/KC/`, `Formal/Cases/{CubDodRC,IcoIcoC,DodDodC,OctOctC}.lean`, `PackLean/SC1/` | v1.2.0: the far segments of the four enclosures through chunks (route of the review of platonic-packing#150) |
 | `PackLean/A12/` (except `Poly1*.lean`), `PackLean/Formal/SpecEqS0.lean`, `PackLean/Formal/Cases/EqS0.lean`, `tools/a12/` | v1.3.0: the equalities of cubindod, icoinico, dodindod and octinoct, the minimal edge a root of the polynomial of the paper (see [Added in v1.3.0](#added-in-v130)) |
+| `PackLean/NS5L/` | v1.4.0: the 21 prism and antiprism cases of the second paper (see [Added in v1.4.0](#added-in-v140)) |
 | `SHA256SUMS_sources.txt`, `sources_vs_worktree.tsv` | SHA-256 of every file here, and its relation to the authors' working tree (see [Source identity](#source-identity)) |
 
 ## Build
@@ -290,6 +293,68 @@ Comments of earlier files that v1.3.0 does not change: the opening comment of `R
 
 `python build.py eqs0` builds the 424 modules of `A12/`, `Formal/SpecEqS0.lean` and `Formal/Cases/EqS0.lean` one at a time in import order; their other imports (the far modules of `P1k/` and of `D44/Icoinico/KR/`, `D44/Dodindod/KR/` of v1.0.0, and Mathlib) are built by Lake when first needed. In the authors' working tree the new modules were built one module at a time between 2026-12-06 and 2026-12-09; in the logs kept (333 of the 422 modules) the largest peak was 13.9 GB and the longest time 1,177 s (both `A12/Test/DodDodUpZ`). The last five modules (`Formal.SpecEqS0`, the three `…Paper` modules and `Formal.Cases.EqS0`) were built on 2026-12-09 in 45–143 s each with a peak of 7.9–10.0 GB. The whole closure was then built in a copy of this bundle (lean/ copied without `.lake`, Mathlib `9d581dff…` with Lean 4.36.0-rc2 from the cache), by `lake build <module>` for each module rather than by `build.py`: all 934 modules of `PackLean` (Mathlib not counted) that `Formal.Cases.EqS0` imports (the 422 new modules of `A12/` and `Formal/`, the far modules of `P1k/`, `D44/Icoinico/KR/` and `D44/Dodindod/KR/`, and the rest of the v1.0.0 to v1.2.0 modules they need) were built, in import order, from 2026-12-09 to 2026-12-13, with no failure. The first 47 modules were built one at a time and the rest two or three at a time (the run was stopped and restarted five times; a module already built was not built again). The sum of the module times is about 652,000 s (about 181 hours of CPU time, not the wall-clock time of the build). The longest module was `Dodindod.KR.Far109` (5,170 s); the largest memory peak of one module was that of `Dodindod.KR.Far117` (22.5 GB). So building one far module of `Dodindod` needs about 24 GB of memory, and building several at a time needs that much for each. The four theorems `cubindod_n02_eq_poly_proof`, `icoinico_n02_eq_poly_proof`, `dodindod_n02_eq_poly_proof` and `octinoct_n02_eq_poly_proof` of `Formal/Cases/EqS0.lean`, and `far_eq` of the four `P1k/*Eq` modules, print `depends on axioms: [propext, Classical.choice, Quot.sound]` in that build. The log, one line per module with its time and peak memory and the axiom lines at the end, is [`build_log_eqs0.txt`](build_log_eqs0.txt).
 
+## Added in v1.4.0
+
+v1.4.0 adds the Lean files of the second paper, *Two prisms or antiprisms in a cube: the open cases of the centre argument, and twelve more*. It adds new files only: no `.lean` file of v1.3.1 changes, nor `lean-toolchain`, `lakefile.toml` or `lake-manifest.json`. The targets of `build.py` do not import or build the new files.
+
+### The 21 cases
+
+Every claim has the form `IsMinEdge K cube n s` of `Formal/Spec.lean`: `s` is the least `s ≥ 0` such that `n` copies of `K`, moved by rotations and translations, lie in the cube of edge `s` with pairwise disjoint interiors. Each also has a theorem `…_refl` in which reflections are allowed. Uniqueness of the configuration is not claimed.
+
+`prism m L` is the prism of height `L` over the regular `m`-gon of side 1; `antiprism m` is the regular antiprism with all edges 1, of height `antiH m`; `circR m` is the circumradius `1/(2 sin(π/m))`. They are defined in `NS5L/Spec.lean` as intersections of half-spaces; `NS5L/HullEq.lean` proves that they are the convex hulls of their vertices.
+
+| case | claim, file in `NS5L/` | `K` | `n` | minimal edge | main theorem |
+|---|---|---|---|---|---|
+| pr5incub_n02 | `Spec` | `prism 5 1` | 2 | 2 | `Pr5Main`: `pr5incub_n02_holds` |
+| pr8l15incub_n02 | `Spec` | `prism 8 (3/2)` | 2 | 3 | `Pr8l15Main`: `pr8l15incub_n02_holds` |
+| pr8l2incub_n02 | `Spec` | `prism 8 2` | 2 | 4 | `Pr8l2Main`: `pr8l2incub_n02_holds` |
+| pr12l3incub_n02 | `Spec` | `prism 12 3` | 2 | 6 | `Pr12l3Main`: `pr12l3incub_n02_holds` |
+| pr6l15incub_n02 | `Spec` | `prism 6 (3/2)` | 2 | 3 | `Pr6l15Main`: `pr6l15incub_n02_holds` |
+| ap4incub_n02 | `SpecAp` | `antiprism 4` | 2 | `2 * antiH 4` $=2^{3/4}$ | `Ap4Main`: `ap4incub_n02_holds` |
+| ap5incub_n02 | `SpecAp` | `antiprism 5` | 2 | `2 * antiH 5` $=\sqrt{2+2\sqrt5/5}$ | `Ap5Main`: `ap5incub_n02_holds` |
+| pr3l3incub_n02 | `SpecPr3` | `prism 3 3` | 2 | a root of `p3l3Poly` (degree 16) in $[2.67509,2.67510]$ | `Pr3Main`: `pr3l3incub_n02_holds` |
+| pr3incub_n02 | `SpecS4` | `prism 3 1` | 2 | $\sqrt6/2$ | `Pr3l1Main`: `pr3incub_n02_holds` |
+| pr8l3incub_n02 | `SpecS4` | `prism 8 3` | 2 | $(4+3\sqrt2)/2$ | `Pr8l3Main`: `pr8l3incub_n02_holds` |
+| pr6l3incub_n02 | `SpecS4p6` | `prism 6 3` | 2 | $(\sqrt2+2\sqrt6)/2$ | `Pr6l3Main`: `pr6l3incub_n02_holds` |
+| pr6l2incub_n02 | `Pr6l2Spec` | `prism 6 2` | 2 | $(\sqrt2+2\sqrt6)/2$ | `Pr6l2Main`: `pr6l2incub_n02_holds` |
+| pr5l2incub_n02 | `Pr5l2Spec` | `prism 5 2` | 2 | $(\sqrt{650+290\sqrt5}-15-5\sqrt5)/4$ | `Pr5l2Main`: `pr5l2incub_n02_holds` |
+| pr5l15incub_n02 | `Pr5l15Spec` | `prism 5 (3/2)` | 2 | $(\sqrt{650+290\sqrt5}-15-5\sqrt5)/4$ | `Pr5l15Main`: `pr5l15incub_n02_holds` |
+| pr5l3incub_n02 | `SpecCd` | `prism 5 3` | 2 | 3 | `Pr5l3Main`: `pr5l3incub_n02_holds` |
+| ap6incub_n02 | `SpecApW` | `antiprism 6` | 2 | $(\sqrt2+\sqrt6)/2$ | `Ap6Main`: `ap6incub_n02_holds` |
+| ap8incub_n02 | `SpecApW` | `antiprism 8` | 2 | `2 * circR 8 * cos (π / 16)` | `Ap8Main`: `ap8incub_n02_holds` |
+| ap12incub_n02 | `SpecAp12` | `antiprism 12` | 2 | `2 * circR 12 * cos (π / 24)` | `Ap12Main`: `ap12incub_n02_holds` |
+| pr5l3incub_n03 | `SpecPlateau` | `prism 5 3` | 3 | 3 | `PlateauMain`: `pr5l3incub_n03_holds` |
+| ap12incub_n03 | `SpecPlateau` | `antiprism 12` | 3 | `2 * circR 12 * cos (π / 24)` | `PlateauMain`: `ap12incub_n03_holds` |
+| ap12incub_n04 | `SpecPlateau` | `antiprism 12` | 4 | `2 * circR 12 * cos (π / 24)` | `PlateauMain`: `ap12incub_n04_holds` |
+
+For `pr3l3incub_n02` three more theorems complete the claim: `pr3l3incub_n02_both` (`All.lean`: the same `s` with and without reflections), and, in `Pr3Unique.lean`, `p3l3Poly_root_unique` (the polynomial has only one root in the interval) and `pr3l3incub_n02_unique`. That this root is the largest real root, and that the polynomial is irreducible, is not in Lean; `paper/p2/make_data.py` checks both with sympy.
+
+### What to read, and what the kernel checks
+
+To check what is claimed, read `Fits`, `FitsRefl`, `IsMinEdge`, `IsMinEdgeRefl` and `cube` in `Formal/Spec.lean`, the definitions at the head of `NS5L/Spec.lean`, and the claims in the files of the second column. Everything else is checked by the kernel.
+
+The lower bounds use box trees over the rotations. The trees are lists of integer tokens in generated files (`NS5L/<Case>Side/`, `<Case>Cap/` and similar) and are run inside the kernel (`decide +kernel`). They were written by Python scripts of the authors' working tree (`pp/newsolids/ns5l/`, named in the opening comment of each generated file), which are not included here: nothing they compute is trusted, since a wrong tree would fail the check.
+
+### Files and comments
+
+743 new `.lean` files: 598 generated and 145 written by hand. The other 22 modules of `PackLean` in the closure of `NS5L.All` were already in this repository; 19 of them are byte-identical to the files of the working tree and 3 (`D28/Core`, `D16/Core`, `D16/CoverCore`) are the English copies published earlier, which differ in comments only.
+
+In the 13 files that state the claims (`Spec*.lean`, `Pr5l2Spec`, `Pr5l15Spec`, `Pr6l2Spec`, `All`) the comments were translated into English and brought up to date (for example, where a comment still said that a proof was to follow); these copies are identical to the working tree after removing comments. The comments of the other 730 files are in Japanese, except in `Pr3Unique.lean`, which was written in English; this is as in most of the files of v1.0 (in the generated files, a header and one line per definition). These 730 files are byte-identical to the authors' working tree at commit e838025a0. The Lean code itself contains no Japanese.
+
+Some comments cite the authors' internal notes (paths beginning with `plan/`) and, in a few opening comments, say "before review"; the reviews made since are listed in [review_log.md](../docs/review_log.md#v140).
+
+### Build
+
+In `lean/`, after `lake exe cache get`:
+
+```
+lake build PackLean.NS5L.All
+```
+
+This single command is how a reader reproduces the build. The times and memory figures reported for v1.4.0 (here and in the paper) were measured differently: a driver script started the modules one at a time in dependency order, at most three at once, limited by an estimate of memory. Use them only as a rough guide for your own machine.
+
+The whole closure was built in a copy of this bundle (`lean/` copied without `.lake`; the compiled files of Mathlib `9d581dff…` for Lean 4.36.0-rc2 are those of the cache, copied from another folder of the same machine) from 2026-12-14 04:13 to 2026-12-14 09:51 (JST), by `lake build <module>` for each module after its imports, up to three at a time: all 765 modules, with no failure. The sum of the module times is 50,136 s; the longest module was `NS5L.Pr5l15NearD` (2,563 s) and the largest memory peak that of `NS5L.All` (18.9 GB). The 79 axiom lines of the log (61 printed by `NS5L/All.lean`, 18 by modules it imports; 72 different theorems) list only `propext`, `Classical.choice`, `Quot.sound`. The log, one line per module with its time and peak memory and the axiom lines at the end, is [`build_log_ns5l.txt`](build_log_ns5l.txt). The same closure had been built before, on 13 December 2026, from a clean clone of the authors' working tree (the same code, with the 13 files still in Japanese), also with no failure.
+
 ## Source identity
 
 The import closure of `PackLean.Formal.N2All` has 3,951 modules: 3,693 are stored here and 258 are the generated dodintet modules above. `sources_vs_worktree.tsv` lists every file with its SHA-256 and its relation to the authors' working tree (in its source column, `v040` is the authors' name of a staging directory; no v0.4.0 was released): 3,636 of the 3,693 closure files are byte-identical to the files that were built for the results; the other 57 are the English copies already published in v0.3.0 (53) or made for the four enclosures of v1.0.0 (4, `D44/*/Data.lean`, whose header comment cites the English verifier) and are identical to the working tree after removing comments. The byte-identical files keep the authors' comments, which are partly in Japanese (3,449 files); the Lean code itself contains no Japanese. `build_log.txt` records the build of 2026-11-25 in the authors' working tree, whose sources are those of this directory (byte-identical, or identical apart from comments for the 57 files above). That build was made after the last source edits (comments in `Spec.lean`, an axiom assertion in `CubDodR.lean`), with the Lake artifact cache disabled; Lake rebuilt every module that imports `Spec.lean` (the modules of `PackLean.Formal`, the hand-written `E3i.BunCore` and `E3i.BunCase`, `PackLean.Formal.N2All`, and the generated `E3i.Bun` and `E3i.NT` modules; the 154 `E3i.Bun` modules were built first, two at a time), one target at a time (`lake build` of `Spec`, each of the 19 case modules, then `N2All`); all 21 targets exited with 0 and every axiom report lists only `propext`, `Classical.choice`, `Quot.sound`. An earlier build of the same day, with the compiled files of the 113 hand-written modules deleted beforehand, also passed. The rest of the closure (the generated certificate modules, the checkers and Mathlib) was reused from earlier builds of the same sources; the 258 generated dodintet modules were rebuilt from scratch on 2026-11-24 (`tools/e3i/README.md`). A single `lake build PackLean.Formal.N2All` with everything to rebuild ran out of memory (91.6 GB); one target at a time the peak was 15.6–26.3 GB (in the final build, a single `lake build` of `Cases.DodTet` that had to rebuild the `E3i.Bun` modules in parallel was also stopped, at 114.7 GB, and those modules were then built two at a time). No build of the nineteen main theorems (`N2All`) from this copy of the repository has been made; the v1.2.0 additions `tets` and `A15` were built in a copy of this bundle (see Added in v1.2.0).
@@ -299,3 +364,5 @@ The import closure of `PackLean.Formal.N2All` has 3,951 modules: 3,693 are store
 **v1.2.0.** The files added are listed in both tables with a source beginning with `v1.2.0`; those of the chunked route say `v1.2.0 SC1:` and name their origin (the review's file, the review's script, or ours). Every line of the v1.1.1 `SHA256SUMS_sources.txt` is unchanged, except those of this README and `build.py`. The build logs (`build_log*.txt`) are not in the tables.
 
 **v1.3.0.** The 436 files added (422 `.lean` files and the 14 scripts of `tools/a12/`) are listed in both tables with a source beginning with `v1.3.0`. Of the `.lean` files, 413 are byte-identical to the authors' working tree and 9 are the same after removing comments (four translated lines, and the opening comments of five files corrected); the 14 scripts differ from the working tree in their translated comments and messages only (their Python tokens are the same, apart from the corrected text of the two `gen_nears3_*.py`). Every line of the v1.2.0 `SHA256SUMS_sources.txt` is unchanged, except those of this README and `build.py`.
+
+**v1.4.0.** The 743 files of `NS5L/` are listed in both tables with the source `v1.4.0 new`, the 13 translated ones with `v1.4.0 new (comments translated)`. Every line of the v1.3.1 `SHA256SUMS_sources.txt` is unchanged, except that of this README.

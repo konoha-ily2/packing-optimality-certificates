@@ -1,0 +1,3 @@
+{"key": "pr5l3", "kind": "tube", "kth": 0, "rho0": 0.05, "zw": 1.0, "s0": 3.000000000000001, "ok": true, "nbox": 11832, "nexcl": 92, "sec": 1.0, "tool": "outer_w.py"}
+{"key": "ap12", "kind": "ltube", "axis": 1, "kth": 30, "rho0": 0.05, "zw": 1.0, "s0": 3.8306487877701954, "ok": true, "nbox": 2796584, "nexcl": 46310, "sec": 325.7, "tool": "outer_w.py"}
+{"key": "pr5l3", "kind": "tube", "kth": 0, "rho0": 0.001, "zw": 0.001, "ok": false, "nbox": 314971, "why": "box limit (300,000)", "where": [[0.0, 0.0, -0.41422], [0.0, 0.0, -0.310665]], "tool": "outer_w.py", "note": "control: with a thinner removed tube the circle of turns (x=y=0) is not accepted"}

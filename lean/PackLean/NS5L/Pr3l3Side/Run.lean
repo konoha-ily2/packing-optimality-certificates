@@ -1,0 +1,92 @@
+-- 自動で書き出したもの（pp/newsolids/ns5l/export_pr3l3_global.py）。手で直さない。
+import PackLean.NS5L.Pr3l3Side.Seg0
+import PackLean.NS5L.Pr3l3Side.Seg1
+import PackLean.NS5L.Pr3l3Side.Seg2
+import PackLean.NS5L.Pr3l3Side.Seg3
+import PackLean.NS5L.Pr3l3Side.Seg4
+import PackLean.NS5L.Pr3l3Side.Seg5
+import PackLean.NS5L.Pr3l3Side.Seg6
+import PackLean.NS5L.Pr3l3Side.Seg7
+import PackLean.NS5L.Pr3l3Side.Seg8
+import PackLean.NS5L.Pr3l3Side.Seg9
+import PackLean.NS5L.Pr3l3Side.Seg10
+import PackLean.NS5L.Pr3l3Side.Seg11
+import PackLean.NS5L.Pr3l3Side.Seg12
+import PackLean.NS5L.Pr3l3Side.Seg13
+import PackLean.NS5L.Pr3l3Side.Seg14
+import PackLean.NS5L.Pr3l3Side.Seg15
+import PackLean.NS5L.Pr3l3Side.Seg16
+import PackLean.NS5L.Pr3l3Side.Seg17
+import PackLean.NS5L.Pr3l3Side.Seg18
+import PackLean.NS5L.Pr3l3Side.Seg19
+import PackLean.NS5L.Pr3l3Side.Seg20
+import PackLean.NS5L.Pr3l3Side.Seg21
+import PackLean.NS5L.Pr3l3Side.Seg22
+import PackLean.NS5L.Pr3l3Side.Seg23
+import PackLean.NS5L.Pr3l3Side.Seg24
+import PackLean.NS5L.Pr3l3Side.Seg25
+import PackLean.NS5L.Pr3l3Side.Seg26
+import PackLean.NS5L.Pr3l3Side.Seg27
+import PackLean.NS5L.Pr3l3Side.Seg28
+import PackLean.NS5L.Pr3l3Side.Seg29
+import PackLean.NS5L.Pr3l3Side.Seg30
+import PackLean.NS5L.Pr3l3Side.Seg31
+import PackLean.NS5L.Pr3l3Side.Seg32
+import PackLean.NS5L.Pr3l3Side.Seg33
+import PackLean.NS5L.Pr3l3Side.Seg34
+import PackLean.NS5L.Pr3l3Side.Seg35
+import PackLean.NS5L.Pr3l3Side.Seg36
+import PackLean.NS5L.Pr3l3Side.Seg37
+import PackLean.NS5L.Pr3l3Side.Seg38
+import PackLean.NS5L.Pr3l3Side.Seg39
+import PackLean.NS5L.Pr3l3Side.Seg40
+import PackLean.NS5L.Pr3l3Side.Seg41
+import PackLean.NS5L.Pr3l3Side.Seg42
+import PackLean.NS5L.Pr3l3Side.Seg43
+import PackLean.NS5L.Pr3l3Side.Seg44
+import PackLean.NS5L.Pr3l3Side.Seg45
+import PackLean.NS5L.Pr3l3Side.Seg46
+import PackLean.NS5L.Pr3l3Side.Seg47
+import PackLean.NS5L.Pr3l3Side.Seg48
+import PackLean.NS5L.Pr3l3Side.Seg49
+import PackLean.NS5L.Pr3l3Side.Seg50
+import PackLean.NS5L.Pr3l3Side.Seg51
+import PackLean.NS5L.Pr3l3Side.Seg52
+import PackLean.NS5L.Pr3l3Side.Seg53
+import PackLean.NS5L.Pr3l3Side.Seg54
+import PackLean.NS5L.Pr3l3Side.Seg55
+import PackLean.NS5L.Pr3l3Side.Seg56
+import PackLean.NS5L.Pr3l3Side.Seg57
+import PackLean.NS5L.Pr3l3Side.Seg58
+import PackLean.NS5L.Pr3l3Side.Seg59
+import PackLean.NS5L.Pr3l3Side.Seg60
+import PackLean.NS5L.Pr3l3Side.Seg61
+import PackLean.NS5L.Pr3l3Side.Seg62
+import PackLean.NS5L.Pr3l3Side.Seg63
+import PackLean.NS5L.Pr3l3Side.Seg64
+import PackLean.NS5L.Pr3l3Side.Seg65
+import PackLean.NS5L.Pr3l3Side.Seg66
+import PackLean.NS5L.Pr3l3Side.Seg67
+import PackLean.NS5L.Pr3l3Side.Seg68
+import PackLean.NS5L.Pr3l3Side.Seg69
+import PackLean.NS5L.Pr3l3Side.Seg70
+import PackLean.NS5L.Pr3l3Side.Seg71
+import PackLean.NS5L.Pr3l3Side.Seg72
+import PackLean.NS5L.Pr3l3Side.Seg73
+import PackLean.NS5L.Pr3l3Side.Seg74
+import PackLean.NS5L.Pr3l3Side.Seg75
+import PackLean.NS5L.Pr3l3Side.Seg76
+import PackLean.NS5L.Pr3l3Side.Seg77
+import PackLean.NS5L.Pr3l3Side.Seg78
+import PackLean.NS5L.Pr3l3Side.Seg79
+
+namespace PackLean.NS5L.Pr3l3Side
+open PackLean.NS5L.Core
+
+/-- 字句の並び（127639 個、区切り 80）。 -/
+def toks : List TokW := seg0 ++ seg1 ++ seg2 ++ seg3 ++ seg4 ++ seg5 ++ seg6 ++ seg7 ++ seg8 ++ seg9 ++ seg10 ++ seg11 ++ seg12 ++ seg13 ++ seg14 ++ seg15 ++ seg16 ++ seg17 ++ seg18 ++ seg19 ++ seg20 ++ seg21 ++ seg22 ++ seg23 ++ seg24 ++ seg25 ++ seg26 ++ seg27 ++ seg28 ++ seg29 ++ seg30 ++ seg31 ++ seg32 ++ seg33 ++ seg34 ++ seg35 ++ seg36 ++ seg37 ++ seg38 ++ seg39 ++ seg40 ++ seg41 ++ seg42 ++ seg43 ++ seg44 ++ seg45 ++ seg46 ++ seg47 ++ seg48 ++ seg49 ++ seg50 ++ seg51 ++ seg52 ++ seg53 ++ seg54 ++ seg55 ++ seg56 ++ seg57 ++ seg58 ++ seg59 ++ seg60 ++ seg61 ++ seg62 ++ seg63 ++ seg64 ++ seg65 ++ seg66 ++ seg67 ++ seg68 ++ seg69 ++ seg70 ++ seg71 ++ seg72 ++ seg73 ++ seg74 ++ seg75 ++ seg76 ++ seg77 ++ seg78 ++ seg79
+
+/-- 木の検査（全部受理、山が空）。区切り 80 本をつなぐ。 -/
+theorem run_ok : runOkW cfg toks = true := runOkW_of_segOkW (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append (segOkW_append seg0_ok seg1_ok) seg2_ok) seg3_ok) seg4_ok) seg5_ok) seg6_ok) seg7_ok) seg8_ok) seg9_ok) seg10_ok) seg11_ok) seg12_ok) seg13_ok) seg14_ok) seg15_ok) seg16_ok) seg17_ok) seg18_ok) seg19_ok) seg20_ok) seg21_ok) seg22_ok) seg23_ok) seg24_ok) seg25_ok) seg26_ok) seg27_ok) seg28_ok) seg29_ok) seg30_ok) seg31_ok) seg32_ok) seg33_ok) seg34_ok) seg35_ok) seg36_ok) seg37_ok) seg38_ok) seg39_ok) seg40_ok) seg41_ok) seg42_ok) seg43_ok) seg44_ok) seg45_ok) seg46_ok) seg47_ok) seg48_ok) seg49_ok) seg50_ok) seg51_ok) seg52_ok) seg53_ok) seg54_ok) seg55_ok) seg56_ok) seg57_ok) seg58_ok) seg59_ok) seg60_ok) seg61_ok) seg62_ok) seg63_ok) seg64_ok) seg65_ok) seg66_ok) seg67_ok) seg68_ok) seg69_ok) seg70_ok) seg71_ok) seg72_ok) seg73_ok) seg74_ok) seg75_ok) seg76_ok) seg77_ok) seg78_ok) seg79_ok)
+
+end PackLean.NS5L.Pr3l3Side

@@ -497,10 +497,46 @@ Version 1.3.1 changes texts only (no certificate, checker or `.lean` file). Its 
 | 12-13 | **Reading of the manuscript `paper/p1.pdf` as a referee**: no point that breaks a claim, no error found; 3 points taken, 2 taken in part, 1 not taken (Table 8 marks the later Lean theorems and the Sturm counts; §1.4 says the correspondence of the model is on paper; the degree-0 term in §3; classical facts and `orbOk` in §4.1; Appendix B separates replay from re-running) | ChatGPT |
 | 12-13 | **Reading of `README.md`, `lean/README.md` and `docs/verification.md` as a first-time reader**: no point that breaks a claim, no error found; 4 points taken, 5 taken in part, 1 already covered (item 2 of the README split into three groups, a table of the kinds of checking, a table of the build entry points in `lean/README.md`, a guide to §10–§12 of `verification.md`, how to read the case IDs and internal names, the Python versions) | ChatGPT |
 
+## v1.4.0
+
+The additions of v1.4.0 are the Lean files and the Python computation of the second paper (21 cases of prisms and antiprisms in a cube). As before, the reviews of the Lean theorems and proofs are separate sessions of a Claude model, and some of the discussion of the arguments was with ChatGPT (rows marked ChatGPT below); none is a human review, and a review that finds no gap is not a proof that there is none. The arguments, the Lean files and the scripts were written by Claude, mostly by Opus and in part by Fable.
+
+**The Lean statements and proofs**
+
+| date | what | by |
+|---|---|---|
+| 12-02 | **Review of the first case, `pr5incub_n02`** (statement, box tree and its soundness; the axioms printed again; the generated files written again by the script, byte for byte the same): 0 fatal, 0 to fix, 6 minor | Claude Fable |
+| 12-04 | **Review of the lemma for the facets at the ends of the hexagonal prism** (`pr6l15`; argument on paper, before the Lean proof) | Claude Opus |
+| 12-05 | **Review of the statements of the first seven cases** (`pr5`, `pr8l15`, `pr8l2`, `pr12l3`, `pr6l15`, `ap4`, `ap5`): no error in the statements; 0 fatal, 2 important, 6 to fix, 4 on wording. The two important ones: that the half-space definitions of the pieces are the convex hulls of the vertices was not in Lean (now `NS5L/HullEq.lean`), and the seven theorems could not be imported together because of a repeated name (corrected; `NS5L/All.lean` imports all cases) | Claude Fable |
+| 12-06 | **Review of `pr3l3incub_n02`** (the lower bound, the upper bound and the form of the claim) | Claude Opus |
+| 12-07 | **Comparison of the manuscript with the Lean statements** of the ten cases finished by then: 0 errors, 2 overstatements (both in the manuscript), 11 on wording | Claude Fable |
+| 12-08 | **Review of the statements of the other thirteen cases**, and of `pr3l3incub_n02` again (definitions, value, form of the theorem; thirteen unfolded statements checked against the theorems by Lean): no discrepancy; 1 minor point, answered by the theorem `pr3l3incub_n02_both` | Claude Sonnet |
+
+So the statements of all 21 cases were read by a model other than the one that wrote them. The theorems `p3l3Poly_root_unique` and `pr3l3incub_n02_unique` (`NS5L/Pr3Unique.lean`), written on 12-13, have not been read in this way.
+
+**The Python computation and the manuscript** (no Lean theorem rests on the computation)
+
+| date | what | by |
+|---|---|---|
+| 12-02 | **Review of 17 cases with $n=2$** (`centre_iv`, `local_iv`, `outer_iv`, `local_w`, `outer_w`, `exact_upper`): 0 fatal, 3 to fix, 6 minor; none changes a result. The corrected copies are those with the suffix `_ns5f` | Claude Fable |
+| 12-02 | **Review of `pr3l3` and of the upper bounds for $n=3,4$** (`pr3l3_cert`, `plateau_upper`): 0 fatal, 2 to fix, 6 minor; none changes a result. The corrected copy is `pr3l3_cert_ns5g` | Claude Fable |
+| 12-02 | **Readings of parts of the argument** (symmetry reduction, the images of the optimal rotation, the tubes, `pr3l3`): no gap that breaks a claim; remarks taken into the scripts (`pr3l3_const_ident`, `pr3l3_cert_ns5k`, the rounding of the printed margins in `plateau_upper`) and the paper | ChatGPT |
+| 12-08 | **Review of the parts of the manuscript outside Lean**, with the facts on the polynomial of degree 16 computed again: 3 errors, 5 overstatements, 12 minor, all in the description of the Python computation; a further gap of the initial grid in the far region of `pr3l3` was closed and the region run again (`pr3l3_cert_pa2g`) | Claude Fable |
+| 12-08 | **Second reading of the manuscript and check of the corrections**: no error in a theorem, a value or a Lean statement; 2 errors, 4 overstatements, 9 minor in the text | Claude Fable |
+| 12-13 | **Reading of the PDF of the manuscript alone, as a referee** (without the repository): 0 fatal, a small revision; the table of types had an error in one column (corrected). The corrected text has not been read again by anyone but its writer | Claude Opus |
+| 12-13 | **The English copies of the scripts** in this repository compared with the working files token by token: the code is the same, apart from the file paths and skipped comparisons listed in `pp/newsolids/opt2/README.md`. `make_data.py` run from the copies gives the four tables of the paper byte for byte; the far region and the neighbourhood of `pr3l3` were run again with the same box counts as in the records, and so were one case each of `outer_iv_ns5f`, `outer_w_ns5f`, `local_iv` and `local_w`; `exact_upper` (`ap6`), `plateau_upper`, `pr3l3_const_ident` and `pr3l3_cert_ns5k roots` also gave the recorded results. The other scripts were compared but not run | Claude Opus (made by the same session that wrote the translations) |
+
+**This release**
+
+| date | what | by |
+|---|---|---|
+| 12-14 | **Check of this release before publication** (the v1.4.0 texts; the 21 statements, values and theorem names compared one by one with the table in `lean/README.md` and with the manuscript; the build log counted again; the SHA-256 table; a search of the 765 modules for `sorry`, `native_decide` and axiom declarations; six of the Python commands and `make_data.py` run again; Lean was not run): no error in a statement or a value; 0 fatal, 1 important (the row of 12-13 on the scripts said that more had been run again than was the case), 6 to fix in the texts; all corrected (the corrections themselves were checked only by the session that made them) | Claude Opus (a session other than the one that prepared the release) |
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
 - For the nineteen $n=2$ results (formally verified in Lean): a rebuild by a third party, a build from a fresh copy of this repository, a check of the compiled files by an independent kernel checker, and a stable Lean release instead of the release candidate.
+- For the 21 cases of the second paper (v1.4.0): a build by a third party, a check of the compiled files by an independent kernel checker, and a human reading of the statements.
 - For the four equalities $s^{\ast}=s_0$ of `cubindod`, `icoinico`, `dodindod`, `octinoct` (in Lean since v1.3.0 as a root of the polynomial in the enclosure): a Lean proof that the root is the only one in the interval; and formalisation of the results with $n\ge3$.
 - For the results with $n\ge3$ and the Python certificates in general: formalisation of the reductions and the meaning of the box checks.
 - Running the Lean re-check entirely in the kernel (`decide +kernel`), estimated at many hours per case (for example about 12 hours for the far region of `cubinico_n02`, about 6 hours for `octintet_n02`).

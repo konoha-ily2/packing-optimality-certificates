@@ -1,0 +1,7 @@
+{"key": "pr6l2", "kind": "tube", "kth": 60, "rho0": 0.05, "zw": 0.05, "ok": true, "nbox": 824, "sec": 16.0, "build_sec": 3.8, "n_width": 0, "active_faces": [0, 1], "n_branch": [2, 2], "n_inactive": 6, "fails": []}
+{"key": "pr6l3", "kind": "tube", "kth": 60, "rho0": 0.05, "zw": 0.05, "ok": true, "nbox": 592, "sec": 15.8, "build_sec": 3.6, "n_width": 0, "active_faces": [0, 1], "n_branch": [2, 2], "n_inactive": 6, "fails": []}
+{"key": "pr5l2", "kind": "tube", "kth": 0, "rho0": 0.05, "zw": 0.05, "ok": true, "nbox": 84, "sec": 565.8, "build_sec": 555.1, "n_width": 0, "active_faces": [1, 3], "n_branch": [2, 2], "n_inactive": 5, "fails": []}
+{"key": "pr5l15", "kind": "tube", "kth": 0, "rho0": 0.05, "zw": 0.05, "ok": true, "nbox": 116, "sec": 583.6, "build_sec": 570.1, "n_width": 0, "active_faces": [1, 5], "n_branch": [2, 2], "n_inactive": 5, "fails": []}
+{"key": "ap6", "kind": "point", "kth": 60, "rho0": 0.05, "zw": null, "ok": true, "nbox": 6, "sec": 0.7, "build_sec": 0.6, "n_width": 8, "active_faces": [12, 13], "n_branch": [1, 1], "n_inactive": 12, "fails": []}
+{"key": "ap8", "kind": "point", "kth": 45, "rho0": 0.05, "zw": null, "ok": true, "nbox": 6, "sec": 12.3, "build_sec": 12.2, "n_width": 8, "active_faces": [16, 17], "n_branch": [1, 1], "n_inactive": 16, "fails": []}
+{"key": "pr3", "kind": "tube", "kth": 60, "rho0": 0.05, "zw": 0.05, "ok": true, "nbox": 52, "sec": 2.8, "build_sec": 1.5, "n_width": 0, "active_faces": [3], "n_branch": [2], "n_inactive": 4, "fails": []}
