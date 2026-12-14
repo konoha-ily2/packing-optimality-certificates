@@ -542,6 +542,15 @@ Version 1.4.1 adds only the manuscript `paper/p2.pdf`. None of the readings belo
 | 12-14 | **Check of the final manuscript**: all 32 pages looked at, the cases compared again with the current catalogue (none of the 21 proven there), the build figures compared with the logs | Codex |
 | 12-14 | **Check before publication**: the text read in full; the 21 claims in the Lean files compared with the table of results; the facts on the polynomial of degree 16 (irreducibility, also by the reductions modulo 5 and 83, and the root counts) computed again; the 46 links to Lean files opened; the generated tables compared with their sources: no error found. Lean was not run | Claude Opus (another session) |
 
+## v1.4.2
+
+Version 1.4.2 adds one paragraph and one reference to §1.3 of `paper/p2.pdf`. None of the readings below is a human review.
+
+| date | what | by |
+|---|---|---|
+| 12-14 | **Search for earlier work**: the centre argument for unit squares in a square of side 2 is in Friedman (1998), §4, Lemma 1 and Theorem 1 | ChatGPT |
+| 12-14 | **Check of this reference in the 1998 text** (pages 16 and 17), and the new paragraph written from it. The paragraph was not read by another session | Claude Opus |
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
