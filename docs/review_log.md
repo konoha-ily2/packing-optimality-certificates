@@ -532,6 +532,16 @@ So the statements of all 21 cases were read by a model other than the one that w
 |---|---|---|
 | 12-14 | **Check of this release before publication** (the v1.4.0 texts; the 21 statements, values and theorem names compared one by one with the table in `lean/README.md` and with the manuscript; the build log counted again; the SHA-256 table; a search of the 765 modules for `sorry`, `native_decide` and axiom declarations; six of the Python commands and `make_data.py` run again; Lean was not run): no error in a statement or a value; 0 fatal, 1 important (the row of 12-13 on the scripts said that more had been run again than was the case), 6 to fix in the texts; all corrected (the corrections themselves were checked only by the session that made them) | Claude Opus (a session other than the one that prepared the release) |
 
+## v1.4.1
+
+Version 1.4.1 adds only the manuscript `paper/p2.pdf`. None of the readings below is a human review.
+
+| date | what | by |
+|---|---|---|
+| 12-14 | **Reading of the manuscript after its section on the lower bounds was rearranged**: 0 fatal, 2 important, 9 to fix, all in the text; no error in a formula or a case distinction; all 11 applied | Claude Opus (reading), Codex (corrections) |
+| 12-14 | **Check of the final manuscript**: all 32 pages looked at, the cases compared again with the current catalogue (none of the 21 proven there), the build figures compared with the logs | Codex |
+| 12-14 | **Check before publication**: the text read in full; the 21 claims in the Lean files compared with the table of results; the facts on the polynomial of degree 16 (irreducibility, also by the reductions modulo 5 and 83, and the root counts) computed again; the 46 links to Lean files opened; the generated tables compared with their sources: no error found. Lean was not run | Claude Opus (another session) |
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.
