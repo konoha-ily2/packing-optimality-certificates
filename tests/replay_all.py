@@ -33,6 +33,9 @@ f6_<case>_* go into run/f6/). The chains rewrite some records in run/ (upper bou
 is not touched. About 85 minutes in total (two processes).
 icointet_w4 and cubintet_w4 (v1.2.0) replay the coarser far records d28_<case>_far_w4 with the same checker (d28_far.py replay
 --name); these records are the far trees of the second Lean proofs (lean/README.md, Added in v1.2.0).
+icointet_w4m and cubintet_w4m (v1.5.0) replay the far records with mixed leaves d28_<case>_far_w4m (verifier/d28_tetmix.py replay)
+and run d28_tetmix_tests.py: the n boxes are those of d28_<case>_far_w4, and ten records with one error each are refused. The replay
+alone does not check the cover of the n boxes; icointet_w4 and cubintet_w4 check it for the reference records, so run both.
 "plateau" runs the exact substitutions for n = 2..5 and the n >= 5 lower-bound check.
 Nothing is written to certificates/: tools that write files run in a copy under work/replay/.
 """
@@ -132,6 +135,11 @@ F6_EQ = {
 SELF_CONTAINED.update(F6_EQ)
 for _c, _spec in SELF_CONTAINED.items():
     COMMANDS[_c] = ([_spec[0]], "self")
+# v1.5.0: the far trees with mixed leaves behind the third Lean proofs IcoTetM / CubTetM (two commands per case)
+for _p in ("icointet", "cubintet"):
+    _cmds = [["d28_tetmix.py", "replay", "--prob", _p, "--name", f"d28_{_p}_far_w4m"], ["d28_tetmix_tests.py", "--prob", _p]]
+    SELF_CONTAINED[_p + "_w4m"] = (_cmds[0], [f"d28_{_p}_far_w4"], {})      # the prefix takes _far_w4 and _far_w4m
+    COMMANDS[_p + "_w4m"] = (_cmds, "self")
 
 
 def prepare_self(case):
@@ -144,6 +152,8 @@ def prepare_self(case):
     run.mkdir(parents=True)
     for f in V.glob("*.py"):
         shutil.copy2(f, run / f.name)
+    # read next to d28_common.py, which takes beta = 0 without a message when the file is missing (v1.5.0)
+    shutil.copy2(V / "d28_cubintet_beta.json", run / "d28_cubintet_beta.json")
     for f in CERT.iterdir():
         if f.is_file() and any(f.name.startswith(x) for x in prefixes):
             shutil.copy2(f, run / f.name)

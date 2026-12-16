@@ -551,6 +551,17 @@ Version 1.4.2 adds one paragraph and one reference to §1.3 of `paper/p2.pdf`. N
 | 12-14 | **Search for earlier work**: the centre argument for unit squares in a square of side 2 is in Friedman (1998), §4, Lemma 1 and Theorem 1 | ChatGPT |
 | 12-14 | **Check of this reference in the 1998 text** (pages 16 and 17), and the new paragraph written from it. The paragraph was not read by another session | Claude Opus |
 
+## v1.5.0
+
+Version 1.5.0 adds the third Lean proofs of `icointet_n02` and `cubintet_n02`, their far records and a checker. The argument, the Lean files and the scripts were written by Claude (mostly Opus). None of the readings below is a human review.
+
+| date | what | by |
+|---|---|---|
+| 12-14 | **Types of the six main theorems** (v1.0, v1.2.0, v1.5.0, two cases each) compared in Lean as stored expressions: all are `icointet_n02` and `cubintet_n02` of `Spec.lean`, with the three standard axioms; both records replayed, with ten injected errors each, all refused | Claude Opus (the author session) |
+| 12-15 | **Comparison of the versions**: the four pairs of theorem statements, the list of added files and the sums of the build times counted again. One description of the range of the times was corrected. Lean was not run | Codex |
+| 12-15 | **Review of the nine hand-written Lean files** (`CoreM`, `MixCore`, `TetFarKM`, `TetFarKMCase`, `RD2/TetMix`, `TetMixBox`, `MixFast`, `MixFastSound`, `MixPackSound`) and of the texts: nothing found that changes a claim; corrections to the texts on the weights, the times and the reviewer. The tests of the checker were run again. Lean was not run | Codex |
+| 12-16 | **Documents of v1.5.0 against the build records and the entry points**: 615 modules in the closure, 31,130 s of module time, the standard axioms only. The description of the 492 explicit targets and the 615-module closure, the times of the far parts and the file paths were corrected, and the SHA-256 lines of the README checked again. Lean was not run | a session other than the author |
+
 ## What would strengthen this
 
 - A review by a human, or by a different model family.

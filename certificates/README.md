@@ -12,6 +12,8 @@ The records produced by the development runs, unchanged byte for byte (except si
 | `cubintet_n02` | `d28_cubintet_far.boxes.jsonl.gz` | `d28_cubintet_far.json` | `d28_cubintet_local.json` |
 | `icointet_n02` (v1.2.0, second far tree) | `d28_icointet_far_w4.boxes.jsonl.gz` (forced width 1/4; behind the Lean proof `IcoTetS`) | `d28_icointet_far_w4.json` | the same local record `d28_icointet_local.json` |
 | `cubintet_n02` (v1.2.0, second far tree) | `d28_cubintet_far_w4.boxes.jsonl.gz` (forced width 1/4; behind the Lean proof `CubTetS`) | `d28_cubintet_far_w4.json` | the same local record `d28_cubintet_local.json` |
+| `icointet_n02` (v1.5.0, third far tree) | `d28_icointet_far_w4m.boxes.jsonl.gz` (mixed leaves on the $n$ boxes of `d28_icointet_far_w4`; behind the Lean proof `IcoTetM`; checker `verifier/d28_tetmix.py`) | `d28_icointet_far_w4m.json` | the same local record `d28_icointet_local.json` |
+| `cubintet_n02` (v1.5.0, third far tree) | `d28_cubintet_far_w4m.boxes.jsonl.gz` (mixed leaves on the $n$ boxes of `d28_cubintet_far_w4`; behind the Lean proof `CubTetM`; checker `verifier/d28_tetmix.py`) | `d28_cubintet_far_w4m.json` | the same local record `d28_cubintet_local.json` |
 | `icoindod_n02` | `d16d_icoindod_far.boxes.jsonl.gz` | `d16d_icoindod_far.json` | `d16d_icoindod_local.json` |
 | `octindod_n02` | `d16e_octindod_far.boxes.jsonl.gz` | `d16e_octindod_far.json` | `d16e_octindod_local.json` |
 | `cubinico_n02` | `d30_cubinico_far.boxes.jsonl.gz` | `d30_cubinico_far.json` | **certificate**: `d30_cubinico_local_r16_nolp.json` (leaves in `cert`); combined check: `d30_cubinico_claim_nolp.json` |

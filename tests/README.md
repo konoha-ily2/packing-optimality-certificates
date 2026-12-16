@@ -13,6 +13,8 @@ python -X utf8 tests/replay_all.py icoinoct   # one case; also cubinico, octinte
 
 Added in v1.2.0: `icointet_w4` and `cubintet_w4` replay the second far records `d28_icointet_far_w4` and `d28_cubintet_far_w4` (n boxes split without a test only down to width 1/4) with the same checker, `verifier/d28_far.py replay --name <record>`; 36 s and 135 s (2026-12-06). There are no new test scripts for them: the injected-error tests of `d28_tests.py` (§2) test the checker, and the checker differs from v1.1.1 only by the option `--forced` of `run`, which `replay` does not read.
 
+Added in v1.5.0: `icointet_w4m` and `cubintet_w4m` replay the far records with mixed leaves, `d28_icointet_far_w4m` and `d28_cubintet_far_w4m`, with `verifier/d28_tetmix.py replay`, and then run the new `verifier/d28_tetmix_tests.py`: the $n$ boxes and the numbers `k_N` must be those of `d28_<case>_far_w4`, two unchanged $n$ boxes must pass, and ten records with one error each must be refused. 16 s and 42 s (2026-12-15). `d28_tetmix.py replay` does not check that the $n$ boxes cover the domain; that is checked for the reference records by `icointet_w4` and `cubintet_w4`, so run these as well. The two cases run in a copy under `work/replay/`, which needs `verifier/d28_cubintet_beta.json` next to the code (`replay_all.py` copies it): without that file `d28_common.py` takes β = 0 without a message and the cubintet replay fails.
+
 The cases added in v1.0.0 (names as in `tests/replay_all.py`):
 
 | case | what is replayed | about |

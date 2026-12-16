@@ -445,3 +445,16 @@ v1.4.0 adds the Lean files of the second paper (`lean/PackLean/NS5L/`, 743 files
 **Lean.** `lake build PackLean.NS5L.All` in `lean/` checks the 21 claims and prints the axioms of the main theorems. What to read in order to know what is claimed, and the build, are in [lean/README.md, Added in v1.4.0](../lean/README.md#added-in-v140). The name `NS5L` is that of the authors' working notes. Not in Lean: that the polynomial of degree 16 of `pr3l3incub_n02` is irreducible, and that the value is its largest real root; `paper/p2/make_data.py` checks both with sympy. Case IDs: `pr{n}` is the prism over the regular $n$-gon with unit edges (height 1, or the height after `l`: `l2` is 2, `l15` is 3/2), `ap{n}` the antiprism; `incub_nNN` is as in the table at the beginning.
 
 **Python.** The computation is a second one of the same values, made before the Lean proofs; the Lean theorems do not use it. Its argument, the commands, and which file gives which number of the paper are in [its README](../pp/newsolids/opt2/README.md). From the root of the repository, `python -X utf8 paper/p2/make_data.py` (about one minute, needs sympy; it writes four `gen_*.tex` next to itself) compares the records with one another, with the polynomial and the box trees in the Lean files, and with the exact values; the last line is `everything agrees` and the exit code is 0. `tests/replay_all.py` does not run this part.
+
+## 14. Additions in v1.5.0
+
+v1.5.0 adds a third Lean proof of `icointet_n02` and `cubintet_n02`, the two far records behind it and their checker; no record, checker or `.lean` file of v1.4.2 changes. `tests/replay_all.py` gets two cases and `lean/build.py` one target (`tetm`).
+
+**Mixed leaves.** The far records `d28_<case>_far_w4m` use the $n$ boxes of `d28_<case>_far_w4` (§11) with new trees in $R$. Where the test of v1.0 bounds $h_{RK}(u)=\max_v u\cdot Rv$ from below by one vertex $v$ per direction, a mixed leaf uses $u\cdot R(\sum_v\beta_v v)$ with five vertices per direction and weights $\beta_v$ that are affine in the five box coordinates. The weights are integer polynomials divided by $2^{40}$; the checker verifies in integers that they are nonnegative and sum to 1 on the whole box, so the bound holds at each point of it. A floating-point LP only proposed the weights; the records store integers and `replay` uses no floating point in a decision. The rules for discarding a box and for handing it to the local lemma are those of §11.
+
+| record | $n$ boxes | $R$-leaves (one vertex, mixed, discarded, to local) | replay and tests (2026-12-15) |
+|---|---|---|---|
+| `d28_icointet_far_w4m` | 100 | 5,753 (108, 1,894, 3,735, 16) | OK, 13 s and 3 s |
+| `d28_cubintet_far_w4m` | 120 | 13,109 (278, 6,996, 5,815, 20) | OK, 38 s and 4 s |
+
+`d28_tetmix.py replay` checks every leaf and that the leaves cover the rotation boxes; it does not check that the $n$ boxes of the record cover the domain. That follows from two further checks: `d28_tetmix_tests.py` compares the $n$ boxes with those of `d28_<case>_far_w4`, and `d28_far.py replay` checks the cover of those. The commands are `python -X utf8 tests/replay_all.py icointet_w4 cubintet_w4 icointet_w4m cubintet_w4m`. The Lean proofs do not use the records; they check their own copy of the trees ([lean/README.md, Added in v1.5.0](../lean/README.md#added-in-v150)).

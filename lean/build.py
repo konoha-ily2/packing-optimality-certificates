@@ -21,6 +21,10 @@ Usage (from this lean/ directory, with elan installed; lean-toolchain pins the v
   python build.py tets                     # v1.2.0: the second proofs of icointet_n02 and cubintet_n02 (coarser n tree,
                                            #       shared D leaves; D28/IcoS, D28/CubS, Formal/Cases/IcoTetS, CubTetS),
                                            #       kernel only, Mathlib; about 830 far modules, one at a time
+  python build.py tetm                     # v1.5.0: the third proofs of icointet_n02 and cubintet_n02 (mixed leaves;
+                                           #       D28/IcoM, D28/CubM, Formal/Cases/IcoTetM, CubTetM), kernel only,
+                                           #       Mathlib; 487 far modules, one at a time; pair modules up to 8.5 GB,
+                                           #       K/Far up to 9.6 GB
   python build.py sc1                      # v1.2.0: the far segments of cubindod, icoinico, dodindod, octinoct through
                                            #       chunks (route of the review of platonic-packing#150): chunk
                                            #       modules, 668 part files, chains, case files, SC1/Check; one at a time.
@@ -201,6 +205,22 @@ def tets_modules():
     return out
 
 
+def tetm_modules():
+    """v1.5.0: the bridge of the mixed leaves, then the far modules of D28/IcoM and D28/CubM in dependency order (data,
+    the table of D leaves and its check, the keys, the segments, the pairs, the far theorem), each followed by its case module."""
+    order = [r"DTab", r"DTabOk", r"FarKey\d+", r"FarS\d+_\d+", r"Far\d+", r"Far"]
+
+    def key(s):
+        i = next(i for i, pat in enumerate(order) if re.fullmatch(pat, s))
+        return (i, [int(x) for x in re.findall(r"\d+", s)])
+    out = ["PackLean.Formal.TetFarKMCase"]
+    for d, case in (("IcoM", "IcoTetM"), ("CubM", "CubTetM")):
+        stems = [p.stem for p in (PL / "D28" / d / "K").glob("*.lean") if any(re.fullmatch(q, p.stem) for q in order)]
+        out += [f"PackLean.D28.{d}.Data"] + [f"PackLean.D28.{d}.K.{s}" for s in sorted(stems, key=key)]
+        out.append(f"PackLean.Formal.Cases.{case}")
+    return out
+
+
 def sc1_modules():
     """v1.2.0: per case the chunk module, the part files of the far segments, the chains, KC/Far, the case module and
     SC1/<case>; then SC1/Check.  The other imports (data, local, constants) are built by Lake when first needed."""
@@ -329,6 +349,8 @@ def main(argv):
         return 0 if run(KERNEL) else 1
     if what == "tets":
         return 0 if run(tets_modules()) else 1
+    if what == "tetm":
+        return 0 if run(tetm_modules()) else 1
     if what == "sc1":
         return 0 if run(sc1_modules()) else 1
     if what == "eqs0":
