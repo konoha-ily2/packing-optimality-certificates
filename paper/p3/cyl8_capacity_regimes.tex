@@ -1,0 +1,150 @@
+\section{Capacity at the two-piece optimum}\label{sec:capacity-regimes}
+
+For circular cylinders and regular prisms with \(8\mid m\), let
+\(N(L)\) be the largest number of copies that fit in a cube of side
+\(\smin2(L)\). The four height intervals for \(\smin2\) give the following
+capacity profile. The choice of rotations only or rotations and reflections
+does not change the entries.
+\begin{inlinetable}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Height \(L\) & Side \(\smin2(L)\) & Capacity \(N(L)\)\\
+\midrule
+\(r_0\rho\le L\le 2\rho/3\) & \(2\rho\) & \(3\)\\
+\(2\rho/3<L\le\rho\) & \(2\rho\) & \(2\)\\
+\(\rho<L<H\) & \(2L\) & \(2\)\\
+\(L=H\) & \(2H\) & \(4\)\\
+\(H<L\le 2H\) & \(2H\) & \(2\)\\
+\(2H<L\le T\) & \(L\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\caption{Capacity at the two-piece optimum for circular cylinders and
+regular \(m\)-gonal prisms with \(8\mid m\): \(3\to2\to4\to2\).
+The peak at \(H\) is a single height. The adjacent side formulas agree
+at \(L=\rho\) and \(L=2H\).}
+\label{tab:capacity-regimes}
+\end{inlinetable}
+In the first two rows the capacity is \(\lfloor 2\rho/L\rfloor\);
+this is also the capacity for regular prisms with \(4\mid m\). Those
+prisms likewise have capacity two on \(\rho\le L<H\); at \(H\), the
+capacity for every regular polygon order is given by
+Theorem~\ref{thm:e}. These additional orders are not covered by the
+entire table. All six rows have Lean results
+(Section~\ref{sec:scope}). The paper gives proofs or reductions to
+earlier theorems below. The upper bounds apply to any piece containing
+the indicated coaxial cylinder, since an interior point of the
+cylinder is also interior to the piece.
+
+\paragraph{Short heights: the first two rows.}
+Scale to \(\rho=1\) and write \(\ell=L/\rho\). For an axis component with
+absolute value \(t\), the half-width
+\(w(t)=\sqrt{1-t^2}+\ell t/2\) must be at most one. Since
+\(1-\ell t/2>0\), squaring shows \(t=0\) or
+\[
+ t\ge a(\ell)=\frac{4\ell}{4+\ell^2}.
+\]
+Here \(a\) increases, \(a(r_0)=1/\sqrt3\), and \(a(2/3)=3/5\).
+If all three components are nonzero, the unit axis has components of
+absolute value \(1/\sqrt3\), \(\ell=r_0\), and all three half-widths
+equal one. The centre is then the cube's centre. If there are exactly
+two nonzero components, the third coordinate of the centre is zero;
+the other two components of the axis lie in \([a,b]\), where
+\(b=\sqrt{1-a^2}\). For \(r_0\le\ell\le2/3\), \(w\) decreases on this
+interval, so
+\(w(t)\ge w(b)=a+\ell b/2>0.57+0.30(0.8)=0.81\).
+Thus the centre has norm less than \(0.19\sqrt2<\ell/2\).
+For \(2/3\le\ell\le1\), the radial term in \(w(t)\) is at least \(a\ge3/5\)
+and the axial term at least \(1/5\), so the centre has norm at most
+\(\sqrt2/5<\ell/2\). In both cases the tilted cylinder contains the
+origin strictly in its inscribed ball. Hence at most one of the
+cylinders is tilted.
+
+A cylinder with coordinate axis has both transverse centre coordinates
+zero. If two such cylinders have perpendicular axes, choose a
+longitudinal coordinate in the interior of each cylinder's interval
+and let the third coordinate be zero. This gives a point in both
+interiors. Thus all coordinate axes in a packing are parallel.
+When at least one coordinate-aligned cylinder is present, take a line
+parallel to their axes through the tilted cylinder's centre, if there
+is one, or through the cube's centre otherwise. Its transverse
+coordinates have norm less than one, so each coordinate-aligned
+cylinder contributes an open interval of length \(\ell\) on the line.
+The tilted cylinder contributes an interval of the same length through
+its inscribed ball. These disjoint intervals lie on a segment of
+length two. A packing without a coordinate-aligned cylinder has at
+most one copy. In either case \(n\ell\le2\), and vertical stacking
+attains the stated integer bound for the circle and \(4\mid m\).
+
+\paragraph{Between \(\rho\) and \(H\): the third row.}
+In fact, for every \(0<L<H\), at most two pieces containing the
+radius-\(\rho\), height-\(L\) cylinder fit at side \(2L\). Scale the
+cube and each installed cylinder about the cube centre by \(H/L\).
+The enlarged cylinder has height \(H\) and radius \(\rho H/L\).
+Restrict it to the coaxial cylinder of height \(H\) and radius \(\rho\),
+and apply the closed critical-centre estimate of
+Appendix~\ref{app:centre}. In original coordinates the origin is at
+axial distance at most \(L/2\) and radial distance at most
+\(\rho L/H<\rho\) from the cylinder centre and axis, respectively.
+Each original cylinder therefore admits an open hemisphere of inward
+directions (or all directions if the axial inequality is strict).
+The open-half-sphere argument from the proof of Theorem~\ref{thm:e}
+rules out three. Vertical stacking gives equality when \(\rho\le L<H\)
+for the circle and \(4\mid m\). At \(H\) the radial inequality from
+scaling is no longer strict, and Theorem~\ref{thm:e} applies instead.
+The next row above \(H\), up to and including \(2H\), follows from
+the equality theorem and its no-three conclusion in
+Section~\ref{sec:rigid}.
+
+\paragraph{The fourth side regime: the last row.}
+Again scale to \(\rho=1\) and write \(L\) for the normalized height.
+At side \(L\), a component \(t<1\) of an axis satisfies
+\(2\sqrt{1-t^2}\le L(1-t)\), hence
+\[
+ t\le \frac{L^2-4}{L^2+4}\le\frac1{\sqrt3}.
+\]
+If none of its components has absolute value one, all three must be
+\(1/\sqrt3\), which occurs only at \(L=T\). All coordinate widths then
+equal \(L\), so the centre is the origin. Its open inscribed unit ball
+overlaps the open inscribed unit ball of any other cylinder: a
+coordinate-aligned cylinder has longitudinal centre coordinate zero
+and transverse centre norm at most
+\(\sqrt2(L/2-1)<2\). Two diagonally aligned cylinders share the
+origin. Two coordinate-aligned cylinders with perpendicular axes also
+intersect: for axes \(x\) and \(y\) with centres
+\((0,c_y,c_z)\) and \((d_x,0,d_z)\), use
+\((d_x,c_y,(c_z+d_z)/2)\). It is strict in both longitudinal intervals
+and within radial distance \(|c_z-d_z|/2\le L/2-1<1\) of both axes.
+
+In a packing of two or more, all cylinders are therefore parallel
+and coordinate-aligned. Their disk centres lie in a transverse
+square of side \(L-2<15/8\), with pairwise distance at least two.
+In any such pair, each coordinate difference must exceed \(2/3\),
+because \((15/8)^2+(2/3)^2<4\). If there were three centres, order
+them by \(x\). Each consecutive \(x\)-gap is less than \(29/24\)
+since the other exceeds \(2/3\). Each consecutive \(y\)-difference
+has absolute value greater than \(3/2\), as
+\((29/24)^2+(3/2)^2<4\). The two \(y\)-differences cannot have the
+same sign, and with opposite signs the first and last \(y\)-values
+differ by less than \(3/8\). This contradicts the pairwise lower
+bound \(2/3\). The two-column construction from
+Section~\ref{sec:height} attains two.
+
+\paragraph{A sufficient interval for additional prism orders.}
+Returning to the original scale, let \(R=\rho\sec(\pi/m)\) be its
+circumradius. If \(2\kappa R\le L\le T\), two circumscribed cylinders
+of radius \(R\) fit side by side in the cube of side \(L\). The
+inscribed-cylinder width bound rules out side \(s<L\): the preceding
+component inequality becomes strict for \(t<1\), even at \(T\), and
+\(t=1\) is excluded by the longitudinal width. The three squared
+components would then sum to less than one. Thus \(s_2=L\) and the
+capacity there is two. This interval is nonempty for \(m\ge7\);
+indeed \(\cos(\pi/m)\ge1-(22/49)^2/2>0.89\) and
+\(\kappa/\sqrt{2+\sqrt3}<0.89\). Its left endpoint is sufficient,
+without an optimality assertion about the first height at which
+this side or capacity is attained. For \(m\geq8\), the exact regime in
+Section~\ref{sec:wk-extension} includes this interval, since
+\(K\leq\kappa\sec(\pi/m)\) in units of the inradius by packing two
+circumscribed discs. Thus \(m=7\) is the additional order covered
+by this sufficient-interval argument but not by the transfer theorem.
+

@@ -1,0 +1,3 @@
+'TetraSixStrict.minimum_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixStrict.strict_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixStrict.strict_minimum_edge_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+{
+  "normalized": {
+    "prior_project_oleans": 114,
+    "new": 40,
+    "audits": 13,
+    "manifest_sha256": "7e81d0596684a99b0b4014318aba60c03350a14b022a07cb1dadc1ffe8eb8158"
+  },
+  "even_and_nine": {
+    "prior_project_oleans": 154,
+    "new": 17,
+    "audits": 4,
+    "manifest_sha256": "25c421d7b5f7679bad7464e47462ad265feede19ccb95d439ec6b3ab2ae42c5f"
+  },
+  "closed_all": {
+    "prior_project_oleans": 171,
+    "new": 10,
+    "audits": 3,
+    "manifest_sha256": "c0a97fdb0a5a03619c1f74bd8b158f89865cf2a63b2025313b7d5aa57bc956a1"
+  },
+  "pdf_sha256": "7a809450dfc6d21b4d00f4dc77b79d70dd41d5cfae211d0b01571cdbd7d9f00e"
+}

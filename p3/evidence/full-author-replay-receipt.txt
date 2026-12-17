@@ -1,0 +1,4 @@
+2026-12-17 19:05 JST, author-side replay, observed exit code 0.
+Terminal final line:
+== CYL8N REVIEW LEAN PASS: 181 new project oleans, 34 audited declarations, pinned external caches reused
+The revised prose and source table do not change any Lean source.

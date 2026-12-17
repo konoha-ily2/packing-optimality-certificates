@@ -1,0 +1,15 @@
+'P4SimplexWalls.sum_vertices_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.weight_nonneg_iff_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.weight_reconstruct_on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.mem_convexHull_iff_walls_on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.tail_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.euclidean_span_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.euclidean_mem_convexHull_iff_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.weight_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.euclidean_coordinates_of_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.euclidean_mem_scaled_convexHull_iff_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.wall_scale_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexWalls.euclidean_mem_nonneg_scaled_convexHull_iff_walls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

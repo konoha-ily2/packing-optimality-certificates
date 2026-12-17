@@ -1,0 +1,7 @@
+'P4HadamardCore.gram_augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.augment_isHadamard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.hadamard_to_sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.exists_hadamard_iff_simplex_sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.simplex_sign_rows_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.strict_gap_recovers_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardCore.exists_hadamard_of_approx_dots' depends on axioms: [propext, Classical.choice, Quot.sound]

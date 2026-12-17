@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small,>=stealth]
+  \pgfmathsetmacro{\a}{1/sqrt(2)}
+  \pgfmathsetmacro{\Hh}{1+\a}
+  \pgfmathsetmacro{\b}{sqrt(2)-1}
+  \pgfmathsetmacro{\halfH}{\Hh/2}
+  \tikzset{wall/.style={black,semithick},oct/.style={black,semithick},
+    disk/.style={black,dotted,semithick},
+    normal/.style={black,very thick,->}}
+  % Horizontal slice, 0<|z|<H. The same drawing occurs in each tier.
+  \begin{scope}
+    \draw[wall] (-\Hh,-\Hh) rectangle (\Hh,\Hh);
+    \draw[thin,densely dashed] (-\Hh,\Hh)--(\Hh,-\Hh);
+    \foreach \sgn in {-1,1} {
+       \begin{scope}[shift={(\sgn*\a,\sgn*\a)}]
+         \draw[oct] (1,\b)--(\b,1)--(-\b,1)--(-1,\b)--(-1,-\b)
+           --(-\b,-1)--(\b,-1)--(1,-\b)--cycle;
+         \draw[disk] (0,0) circle[radius=1];
+         \fill (0,0) circle[radius=0.025];
+       \end{scope}
+    }
+    \coordinate (C) at (\a,\a);
+    \draw[normal] (C)--++(1,0) node[pos=.78,above] {$e$};
+    \draw[normal] (C)--(0,0) node[pos=.58,above left,inner sep=0.2ex] {$w$};
+    \draw[thin] ([shift={(0.24,0)}]C)
+      arc[start angle=0,end angle=-135,radius=0.24]
+      node[pos=.62,below right,inner sep=0.3ex] {\scriptsize \(135^\circ\)};
+    \fill (0,0) circle[radius=0.026] node[below left,inner sep=0.3ex] {$O$};
+    \node[below] at (0,-\Hh-0.12) {(a) Horizontal slice};
+  \end{scope}
+  % Longitudinal slice in the plane x=y, not an orthographic projection.
+  \begin{scope}[shift={(4.95,0)}]
+    \pgfmathsetmacro{\hdiag}{sqrt(2)*\Hh}
+    \fill[black!10] (-2,-\Hh) rectangle (2,\Hh);
+    \draw[wall] (-\hdiag,-\Hh) rectangle (\hdiag,\Hh);
+    \draw[oct] (-2,-\Hh) rectangle (2,\Hh);
+    \draw[oct] (-2,0)--(2,0);
+    \draw[oct] (0,-\Hh)--(0,\Hh);
+    \foreach \t in {-1,1} {
+      \foreach \z in {-\halfH,\halfH} {
+        \fill (\t,\z) circle[radius=0.025];
+      }
+    }
+    \fill (0,0) circle[radius=0.027];
+    \node[below left,inner sep=0.3ex] at (0,0) {$O$};
+    \draw[->] (-2.08,-\Hh-0.16)--(-1.52,-\Hh-0.16) node[right] {$t$};
+    \draw[->] (-2.08,-\Hh-0.16)--(-2.08,-\Hh+0.40) node[above] {$z$};
+    \node[below] at (0,-\Hh-0.44) {(b) Slice \(x=y\)};
+  \end{scope}
+\end{tikzpicture}

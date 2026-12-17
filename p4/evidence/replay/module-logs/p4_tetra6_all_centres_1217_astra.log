@@ -1,0 +1,1 @@
+'TetraSixEquality.all_critical_centres' depends on axioms: [propext, Classical.choice, Quot.sound]

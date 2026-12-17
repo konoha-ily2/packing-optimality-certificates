@@ -1,0 +1,4 @@
+'PackLean.P4.normalized_direction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.P4.displaced_center_direction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.P4.near_contact_sign_of_displaced_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.P4.hadamard_of_near_center_system' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,501 @@
+\subsection{Statement and normalization}\label{sec:wk-statement}
+Let \(\mathbb D\) be the closed unit disc in \(\mathbb R^2\). For a compact
+convex planar base \(P\supseteq \mathbb D\), let \(2W\) and \(2K\) be the least
+square sides for, respectively, one and two copies of \(P\). Put
+\[
+ B_L=P\times[-L/2,L/2],\qquad
+ Q_s=[-s/2,s/2]^3,\qquad
+ \eta=1/\sqrt2,\quad \kappa=1+\eta,\quad T=2\sqrt{2+\sqrt3}.
+\]
+Disjoint interiors are required; contact is allowed. Let \(s_2(L)\)
+be the least side of a cube for two copies of \(B_L\), and \(N(L)\) the
+maximum count at that side. For inradius \(\rho\), multiply all
+lengths \(W,K,T,L,s_2\) in the unit-disc formulas by \(\rho\).
+
+Under the disc-sandwich assumption below,
+\(1\le W\le1.09<\kappa\le K\); see Section~\ref{sec:wk-planar}.
+
+\begin{stated}[Planar-to-spatial transfer]\label{thm:wk-transfer}
+If \(\mathbb D\subseteq P\subseteq1.09 \mathbb D\) and \(K\leq1.74\), then
+\[
+ s_2(L)=
+ \begin{cases}
+  2L & (W\leq L\leq K),\\
+  2K & (K\leq L\leq2K),\\
+  L  & (2K\leq L\leq T).
+ \end{cases}
+ \qquad
+ N(L)=
+ \begin{cases}
+  4 & (L=K),\\
+  2 & (W\leq L\leq T,\ L\ne K).
+ \end{cases}
+\]
+The lower bounds allow arbitrary orientations, including reflections.
+All asserted attainments use proper motions.
+\end{stated}
+
+\begin{stated}[Regular polygonal bases]\label{thm:wk-regular}
+For a regular \(m\)-gon of inradius one, every \(m\geq8\) has the
+formulas in Theorem~\ref{thm:wk-transfer}. Sections~\ref{sec:wk-explicit}
+and~\ref{sec:wk-nonagon} give \(W\) and \(K\) explicitly.
+\end{stated}
+
+The interval \(L<W\) is not claimed here. For \(4\mid m\) the earlier
+short-height profile still applies on
+\(2(\sqrt3-\sqrt2)\leq L\leq1=W\). Results for \(L>T\) are not claimed.
+The height \(K\) in these theorems concerns capacity at the two-copy
+optimum; it equals the original critical height \(\kappa\) when \(8\mid m\),
+but need not equal \(\kappa\) for other orders.
+
+\subsection{The planar parameter}\label{sec:wk-planar}
+Write \(h(v)=\max_{q\in P} v\cdot q\) for the support function of a
+chosen orthogonal image of \(P\) in the plane, and let \(\mathbf e_1,\mathbf e_2\) be
+the planar coordinate vectors. If \(\sigma_j=\operatorname{sign}(v_j)\)
+(with either choice when \(v_j=0\)), then
+\begin{equation}\label{eq:wk-kformula}
+ K=\min_{\substack{\text{orthogonal images of }P\\\norm{v}=1}}
+ \frac{h(v)+\sum_{j=1}^2 |v_j|h(-\sigma_j \mathbf e_j)}{|v_1|+|v_2|}.
+\end{equation}
+This holds under \(\mathbb D\subseteq P\subseteq1.09\mathbb D\), without assuming any
+symmetry of \(P\). To prove it, consider a copy \(c+P\) inside a
+square of half-side \(k\) with the origin not in its interior.
+A separating direction satisfies \(v\cdot c+h(v)\leq0\), and the
+wall inequalities give
+\[
+ -v\cdot c\leq\sum_j |v_j|\bigl(k-h(-\sigma_j \mathbf e_j)\bigr).
+\]
+In any pair at least one copy does not have the origin in its
+interior, so the minimum on the right of \eqref{eq:wk-kformula} is a
+lower bound for \(K\). That minimum, say \(k\), exists by compactness
+and is at least \(\kappa\), because \(h\geq1\) on the unit circle.
+For a minimizing image and direction, set
+\(c_j=-\sigma_j(k-h(-\sigma_j \mathbf e_j))\).
+The near walls are met and the far walls are respected:
+\(h(\mathbf e_j)+h(-\mathbf e_j)\leq2.18<2k\).
+Then \(v\cdot c+h(v)=0\). The footprints \(c+P\) and \(-c-P\)
+fit and are separated by \(v^\perp\). The second is obtained by a
+half-turn. If the minimizing image was reflected, reflect the entire
+square and both copies to obtain proper planar motions. This proves
+\eqref{eq:wk-kformula}. Likewise a least one-copy square exists by
+compactness and need not use a reflection. In particular
+\(1\leq W\leq1.09<\kappa\leq K\).
+
+For a polygon, one may restrict \eqref{eq:wk-kformula} to its side
+normals in each fixed image. Indeed, at the minimizing wall
+translation the origin is not in the interior, so it violates or
+saturates a facet inequality. That facet supplies a direction giving
+a quotient no larger than the attained minimum. This argument does not
+require that the optimal separating line meet only one side.
+
+\subsection{The critical centre bound}\label{sec:wk-centre}
+\begin{auxiliary}\label{lem:wk-centre}
+Under the assumptions of Theorem~\ref{thm:wk-transfer}, every
+placement of \(B_K\) in \(Q_{2K}\) contains the origin. It contains
+the origin in its interior if its axis is not parallel to a cube
+coordinate axis, or if it fits in a strictly smaller concentric cube.
+\end{auxiliary}
+\begin{proof}
+A signed permutation of the cube coordinates makes the unit axis
+\(a=(x,y,z)\) satisfy \(x\geq y\geq z\geq0\).
+Let \(p=\sqrt{y^2+z^2}\), \(\delta=1-x\), and, for \(p>0\), let
+\(e=(y,z)/p\); for \(p=0\) take \(e=(1,0)\).
+Put \(M=I-\delta ee^{\mathsf T}\) and
+\(Jw=(-p\,e\cdot w,Mw)\). The identity
+\(M^2=I-p^2ee^{\mathsf T}\) makes \(J\) an isometry onto \(a^\perp\).
+Pulling the installed base back by \(J\) gives one of the orthogonal
+images in \eqref{eq:wk-kformula}, with support \(h\). Write
+\(r_1=-pe,\ r_{j+1}=M\mathbf e_j\). If \(c\) is the image of the reference
+centre at midheight, then for each \(\tau=\pm1\)
+\begin{equation}\label{eq:wk-wall}
+ \tau c_i\leq K-Ka_i/2-h(\tau r_i).
+\end{equation}
+This uses the support on the indicated wall, not the average of
+the supports on opposite walls. Also \(h(\tau r_i)\geq
+\sqrt{1-a_i^2}\), by the inscribed unit disc.
+
+\paragraph{Caps.}
+Write \(A=x+y+z\). To show \(a\cdot c\leq K/2\), it suffices to
+bound \(D_a=\sum_i a_i h(r_i)\) below by \(K(A-1)\).
+For \(p\leq0.57\) use \(\lambda=e_1+e_2\) and
+\(h(M\mathbf e_j)\geq h(\mathbf e_j)-1.09\,\delta e_j\). At the direction \(-e\),
+\eqref{eq:wk-kformula} gives \(h(-e)+\sum_j e_j h(\mathbf e_j)\geq K\lambda\).
+Substituting gives
+\[
+ D_a-K(A-1)\ \geq\ \delta\bigl(K-p(h(-e)+1.09)\bigr),
+\]
+strictly positive if \(p>0\).
+For \(p\geq0.57\) the disc gives two bounds:
+\[
+ D_a\geq\eta(A^2-1),\qquad D_a\geq\kappa x(y+z).
+\]
+These follow respectively from
+\(\sqrt{u^2+v^2}\geq\eta(u+v)\) in all three terms and from using
+it on the first term only, bounding the other roots below by \(x\).
+For \(A\geq1.47\) the first bound is strictly greater than \(K(A-1)\).
+Otherwise \(0.57<x<0.83,\ y+z<0.90\), and the excess from the second
+is at least
+\(\kappa(1-x)(1-y-z)-(K-\kappa)(A-1)>1.7(0.17)(0.10)-0.033(0.47)>0\).
+For the opposite cap replace the image of \(P\) by \(-P\) and use the
+other signs in \eqref{eq:wk-wall}.
+
+\paragraph{Sides.}
+For any planar unit vector \(v\), write \(u_i=|(Jv)_i|\) and
+\(\tau_i=-\operatorname{sign}((Jv)_i)\). To prove
+\(-(Jv)\cdot c\leq h(v)\) it suffices by \eqref{eq:wk-wall} to show
+\[
+ F:=\sum_i u_i\bigl(K(1-a_i/2)-h(\tau_i r_i)\bigr)\leq h(v).
+\]
+The disc gives \(F\leq\sum_i u_i f(a_i)\), where
+\(f(t)=K(1-t/2)-\sqrt{1-t^2}\) is positive and convex on \([0,1]\).
+Positivity follows from \(\sqrt{1+K^2/4}<K\).
+If \(p\geq0.57\), then \(0.403<y\leq x<0.83\).
+At the two endpoints \(0.403,0.83\) one checks \(f<0.475\)
+by squaring at \(K=1.74\). Also \(f(z)\leq0.74\), by convexity
+between 0 and 0.83. Cauchy--Schwarz gives
+\(F\leq\sqrt{2(0.475)^2+(0.74)^2}<1\leq h(v)\).
+If \(p\leq0.57\), then orthogonality gives \(xu_1\leq yu_2+zu_3\).
+For \(t=y,z\), rationalizing the square root and using \(t\leq p\)
+and \(\sqrt{1-t^2}\geq x\) gives
+\[
+ f(t)+(t/x)f(x)
+ \leq K-1-\frac{tp(1-Kp)}{x(1+x)}
+ \leq K-1.
+\]
+If \(\min(u_2,u_3)\leq1/3\), it follows that
+\(F\leq0.74(1+1/3)<1\leq h(v)\).
+
+In the remaining case \(p\leq0.57\) and \(u_2,u_3\geq1/3\).
+We can assume \(d=e\cdot v\geq0\): replacing \((P,v)\) by
+\((-P,-v)\) preserves all the signed supports in \(F\) and \(h(v)\).
+Set \(b=Mv,\ \sigma_j=\operatorname{sign}(b_j),\
+E=\sum_j e_j|b_j|,\ Q=\sum_{\sigma_j<0}e_j\).
+Both components of \(b\) are nonzero. If both were negative,
+\(e\cdot b\) would be negative, since \(e\) is a nonnegative unit vector.
+This contradicts \(e\cdot b=xd\geq0\). Thus at most one sign is
+negative, so \(Q\leq1\). Let \(k_j=K-h(-\sigma_j \mathbf e_j)\); thus
+\(0.61<k_j\leq0.74\). Formula \eqref{eq:wk-kformula} yields
+\[
+ \begin{split}
+ \sum_j k_j|b_j|
+ &=\sum_j k_j\sigma_j v_j-\delta d\sum_j k_j\sigma_j e_j\\
+ &\leq h(v)+\delta d(-0.61+1.48Q).
+ \end{split}
+\]
+To bound the first sum, any sign differing from \(\operatorname{sign}(v_j)\)
+gives a nonpositive term; the corresponding term using
+\(\operatorname{sign}(v_j)\) and its correct support is nonnegative.
+The second sum uses \(\sum_j e_j\geq1\). For the transverse wall supports,
+\(h(-\sigma_j M\mathbf e_j)\geq h(-\sigma_j \mathbf e_j)-1.09\delta e_j\).
+For the first wall support use \(h(-pe)\geq p\) if \(d>0\); if
+\(d=0\) its weight is zero. Substitution gives
+\begin{align*}
+ F-h(v)
+ &\leq pd\bigl(K(1-x/2)-p\bigr)+\delta d(-0.61+1.48Q)
+                  +(1.09\delta-Kp/2)E\\
+ &=\delta d(Kp-1+0.09x-0.61+1.48Q)
+                  +(1.09\delta-Kp/2)(E-xd).
+\end{align*}
+Now \(Kp<1\), \(\delta\leq0.32p\), and
+\(E-xd=2\sum_{\sigma_j<0}e_j|b_j|\geq 2Q/3\).
+The last line is bounded above by
+\(pQ[0.32(0.96)-(2/3)(0.85-1.09\cdot0.32)]\leq0\).
+For \(p>0\) this is strict if \(Q>0\); if \(Q=0\) the bracket
+multiplying \(\delta d\) is strictly negative, and \(d>0\)
+because \(b_j>0\) whenever \(e_j>0\).
+These estimates prove all the cap and side inequalities, strictly
+for a tilted axis. If the cube side is less than \(2K\), replacing
+the initial \(K\) in \eqref{eq:wk-wall} by its smaller half-side
+makes all the inequalities strict, since each sum of weights is
+positive. Strict supporting inequalities in every unit direction
+imply interior membership.
+\end{proof}
+
+\subsection{From the centre bound to the regimes}\label{sec:wk-regimes}
+For \(L<K\), dilate a fitted copy in \(Q_{2L}\) by \(K/L\) about
+the cube centre and restrict its base concentrically back to \(P\).
+The new height-\(K\) copy fits in \(Q_{2K}\). In the original copy
+the side inequalities at the origin are therefore strict, with
+supports reducible by a factor \(L/K<1\); the cap inequalities are weak.
+For cube side less than \(2L\), the scaled copy sits in a strictly
+smaller cube and the cap inequalities are also strict. For \(L>K\),
+truncate every copy concentrically to height \(K\). At side \(2K\)
+the original caps are strict and the sides weak; both are strict at
+a smaller side. Consequently two copies require at least
+\(\min(2L,2K)\) for any height. A stack using a least one-copy square
+fits at \(2L\) for \(L\geq W\). Two columns using a least two-copy
+square fit at \(2K\) for \(L\leq2K\) and at \(L\) for \(L\geq2K\).
+At \(L=K\) two levels of those columns give four copies.
+
+For the count at the optimum for \(W\leq L<K\), strict side
+inequalities mean that every piece admits at least a hemisphere of
+strictly inward directions at the origin (only one cap can be
+active). For \(K\leq L\leq2K\), in any packing of two or more the
+individual axes are coordinate-parallel: the height-\(K\) cores all
+contain the origin, so none can contain it in its interior, and
+Lemma~\ref{lem:wk-centre} applies. Indeed, an arbitrarily small
+neighbourhood of a boundary point of a convex body with interior
+contains an interior point of that body. In the transverse plane,
+the origin is within distance \(\sqrt2(K-1)\) of the inscribed-disc
+centre, since each of its transverse coordinates lies within
+\(K-1\) of zero. The directions from that point into the open disc
+occupy a sector of angle at least
+\(2\arcsin(1/(0.74\sqrt2))>4\pi/5\) when the point is outside the disc.
+The comparison follows from
+\(\sin^2(2\pi/5)=(5+\sqrt5)/8\); at a disc boundary point the angle
+is \(\pi\), and at an interior point all directions qualify.
+These directions also enter the base. Their spherical fraction is
+greater than \(1/5\) if a cap is active, or \(2/5\) if no cap is
+active: the azimuthal fraction is angle divided by \(2\pi\), and
+one active cap halves it. Two pieces with disjoint interiors have
+disjoint sets of strictly inward directions. This excludes five
+pieces at \(L=K\) and three for \(K<L\leq2K\). At \(L<K\), the same
+argument with hemispheres excludes three.
+
+For completeness the final interval uses only the inscribed cylinders.
+A cylinder of height \(L\) in a cube of side at most \(L\) must have
+\(2\sqrt{1-t^2}\leq L(1-t)\) for each absolute axis component \(t\).
+If \(t<1\), then
+\[
+ t\leq\frac{L^2-4}{L^2+4}\leq1/\sqrt3\qquad (L\leq T).
+\]
+Thus its axis is coordinate-parallel or has all three absolute
+components \(1/\sqrt3\). The latter is possible only at \(L=T\)
+and forces every coordinate width equal to \(L\) and the centre
+zero. At a strictly smaller side no orientation satisfies the
+width conditions. At side \(L\), the diagonal placement's open
+inscribed unit ball intersects the ball of any other cylinder:
+a coordinate-parallel one has centre of norm at most
+\(\sqrt2(L/2-1)<2\).
+Perpendicular coordinate axes also cannot occur. For axes \(x,y\)
+and centres \((0,c_y,c_z),(d_x,0,d_z)\), the point
+\((d_x,c_y,(c_z+d_z)/2)\) lies in both interiors by
+\(|c_z-d_z|/2\leq L/2-1<1\) and the strict longitudinal bounds.
+Thus all axes in a pair are parallel along some coordinate axis.
+Their projected disc centres lie in a square of side
+\(L-2<15/8\) and have pairwise distance at least two.
+Each pair then differs by more than \(2/3\) in both coordinates,
+since \((15/8)^2+(2/3)^2<4\). If there were three centres, sort
+them in the \(x\)-coordinate. Each consecutive \(x\)-gap is below
+\(29/24\) since the other exceeds \(2/3\). This forces consecutive
+\(y\)-gaps greater than \(3/2\) in absolute value, using
+\((29/24)^2+(3/2)^2<4\). These gaps have opposite signs and absolute
+values below \(15/8\), so the first and last \(y\)-coordinates
+differ by less than \(3/8\), a contradiction. This proves the
+remaining lower bound and capacity and completes
+Theorem~\ref{thm:wk-transfer}.
+
+\subsection{Explicit parameters for regular polygons}\label{sec:wk-explicit}
+Set \(\beta=\pi/m\) and \(R=\sec\beta\).
+The one-copy half-side is
+\begin{equation}\label{eq:wk-wclosed}
+ W=
+ \begin{cases}
+  1 & (4\mid m),\\
+  R\cos(\beta/2) & (m\equiv2\pmod4),\\
+  R\cos(\beta/2)\cos(\beta/4) & (m\text{ odd}).
+ \end{cases}
+\end{equation}
+For each orientation the smallest containing square has half-side
+the larger of the perpendicular half-widths: the two midranges
+can be translated independently. If \(m\) is even, a half-width
+is \(R\cos d\) with \(d\) the angular distance to the nearest
+vertex ray. The two perpendicular distances can both reach \(\beta\)
+when \(4\mid m\); when \(m\equiv2\pmod4\) they sum to \(\beta\), and
+are optimally equal. If \(m\) is odd, the opposite ray has distance
+\(\beta-d\); its contribution makes the half-width
+\(R\cos(\beta/2)\cos(d-\beta/2)\).
+The two absolute deviations \(|d-\beta/2|\) then sum to \(\beta/2\):
+they are distances to the nearest member of an angular grid of
+spacing \(\beta\), and perpendicular rays shift by half a spacing.
+They are optimally equal to \(\beta/4\).
+
+For \(8\mid m\), \(K=\kappa\); for \(m\equiv4\pmod8,\ m\geq12\),
+\(K=1+\eta R\). In the other six residue classes let
+\[
+\begin{array}{c|rrrrrr}
+ m\bmod 8 &1&2&3&5&6&7\\\hline
+ \alpha/\beta &1/4&-1/2&3/4&-3/4&1/2&-1/4\\
+ t_0/\beta &3/4&1/2&1/4&1/4&1/2&3/4
+\end{array}
+\]
+and set \(t_*=t_0\) except that \(t_*=0\) for \(m=11\). Then
+\begin{equation}\label{eq:wk-kclosed}
+ K=\eta\sec t_*+
+ R\bigl(\cos t_*\cos\alpha+\tan t_*\sin t_*\sin\alpha\bigr).
+\end{equation}
+In particular \(K=\sqrt3\) for \(m=12\), giving the global
+two-copy plateau \(s_2=2\sqrt3\) for \(\sqrt3\leq L\leq2\sqrt3\).
+
+\paragraph{Orders divisible by four.}
+For \(8\mid m\) orient the polygon with wall and diagonal normals
+all side normals, and use \eqref{eq:wk-kformula}, together with
+its lower bound \(\kappa\). For \(m=8\), this is the known
+two-octagon square optimum~\cite[\S5.3, Corollary~2]{morr};
+the diagonal placement is shown in~\cite[Fig.~3(1)]{becker}.
+If \(m\equiv4\pmod8\), the perpendicular wall supports have a
+common value \(h_0=Rc\), where \(c=\cos(\beta-q)\) and \(q\) is the
+wall angle's distance to the nearest side normal.
+A signed diagonal's distance to the nearest side normal is
+\(\beta-q\); its radial length in the polygon is \(1/c\).
+Therefore \(h(v)\geq\eta\norm{v}_1/c\), taking the signed diagonal
+matched to \(v\). The quotient in \eqref{eq:wk-kformula} is at least
+\(Rc+\eta/c\geq1+\eta R\); the last function is increasing on
+\([\cos\beta,1]\) since \(R-\eta/c^2\geq R(1-\eta R)>0\).
+For equality take both walls to be side normals and \(v\) a side
+normal at angle \(\pi/4-\beta\) to the first wall.
+\(\norm v_1=\sqrt2\cos\beta\) then gives the claimed value.
+
+\paragraph{Other orders: the minimum over the angle.}
+By the side-normal reduction following \eqref{eq:wk-kformula}
+and square symmetries, the chosen normal makes an angle
+\(\pi/4-t\) with the first coordinate axis, \(t\in[0,\pi/4]\).
+Let \(h_x,h_y\) be the opposite-wall supports. The exact quantity
+to minimize is
+\[
+ k(t)=\eta\sec t+\tfrac12(h_x+h_y)+\tfrac12\tan t(h_x-h_y).
+\]
+Relative to the normal the wall ray angles are \(3\pi/4+t\) and
+\(5\pi/4+t\). Measured from the same normal, vertex rays are the odd multiples of \(\beta\);
+the offset from the first wall ray at \(t=0\) to its nearest
+vertex ray is \(\alpha\) in the table, while the second offset is \(-\alpha\).
+The first break is \(t_0=\beta-|\alpha|\).
+On \([0,t_0]\) the supports are \(R\cos(t-\alpha),R\cos(t+\alpha)\).
+The sign of \(k'(t)\) for \(t>0\) is the sign of
+\[
+ G(t)=\eta\cos\beta+\sin\alpha-(\cos\alpha-\sin\alpha)\cos^2 t.
+\]
+For \(m\geq10\), if \(\alpha<0\), then \(|\alpha|<0.24\) and \(t_0<0.16\),
+so \(G(t)\leq\eta-\cos(0.24)\cos^2(0.16)<0\).
+For \(\alpha>0\) excluding \(m=11\), one has \(\alpha<0.125\), \(t_0<0.14\)
+(the first orders in classes \(1,3,6\) are \(17,19,14\)).
+Then
+\(G(t)\leq0.708+0.25-(1-0.125^2/2)+0.14^2<0\).
+For \(m=11\), \(G(0)>0\) by
+\(\cos\beta>0.95,\ \sin(3\beta/4)>0.21\), and \(G\) increases.
+This gives the first-interval minimizer.
+
+On \([t_0,t_1]\), \(t_1=2\beta-t_0\), the nearer vertex changes
+for one wall. With \(u=t-\beta\), the supports are
+\(R\cos(u+t_0),R\cos(u-t_0)\) in some order, so
+\[
+ k(t)=\eta\sec t+R\cos u\cos t_0
+                     \ \pm R\sin t_0\tan t\sin u.
+\]
+The middle term is no smaller than at \(t_0\), and the sum of the
+other two terms increases: its derivative after multiplication
+by \(\cos^2 t\) is at least
+\[
+ \eta\sin t-R\sin t_0(|\sin u|+\sin t\cos t)
+ \ \geq\ (0.90\eta-R\beta)t>0 .
+\]
+Indeed, \(|u|\leq\beta-t_0\) and \(t\geq t_0\) give
+\[
+ \sin t_0\bigl(|\sin u|+\sin t\cos t\bigr)
+ \leq t_0(\beta-t_0)+t_0t\leq\beta t.
+\]
+We also use \(\sin t\geq0.90t\) on this range.
+Finally, for \(t\geq t_1\),
+\(k(t)\geq1+\eta\sec t_1\).
+At \(t=t_0\) the larger wall support differs from 1 by
+\[
+ R\cos(\beta-2t_0)-1
+   =2R\sin t_0\sin(\beta-t_0)\leq2Rt_0(\beta-t_0).
+\]
+Since \(\sec t_1-\sec t_0\geq(t_1^2-t_0^2)/2=2\beta(\beta-t_0)\)
+and \(t_0\leq3\beta/4,\ t_0<0.16,\ R<1.06\) for \(m\geq10\),
+we have
+\[
+ (1+\tan t_0)Rt_0
+ <(1+0.163)(1.06)(3\beta/4)<0.93\beta<2\eta\beta.
+\]
+Here \(\tan(0.16)\leq0.16/(1-0.16^2/2)<0.163\).
+Thus the lower bound for \(t\geq t_1\) exceeds \(k(t_0)\).
+This proves that \(t_0\) is the unique minimizer except when
+\(m=11\), where \(t=0\) is the unique minimizer. Substitution
+gives \eqref{eq:wk-kclosed}.
+
+\paragraph{Applicability of the transfer theorem.}
+For \(m\geq10\), \(R<1.09\).
+For \(m\geq17\), \(K\leq\kappa R<1.74\) by packing two
+circumscribed discs. For \(10\leq m\leq16\) the following rational
+upper bounds, in order, are already obtained by substituting
+the indicated angles in the quotient (one does not need to use
+their optimality):
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrrrrr}
+ m&10&11&12&13&14&15&16\\\hline
+ 4m(\pi/4-t)/\pi&8&11&8&12&12&12&16\\
+ \text{upper bound}&1.738&1.726&1.733&1.719&1.726&1.724&1.708
+\end{array}
+\]
+One rational check uses
+\[
+ 3.141592653589793<\pi<3.141592653589794
+\]
+and brackets each sine and cosine by eight and nine terms of its
+alternating series.
+
+For \(m=8\), the width, centre and capacity results also follow
+from Theorems~\ref{thm:a}, \ref{thm:d}, and \ref{thm:e} and the
+fourth-regime argument in Section~\ref{sec:capacity-regimes}. The transfer theorem also applies directly:
+\(\sec(\pi/8)<1.09\) and \(K=\kappa<1.74\).
+
+\subsection{The nonagon}\label{sec:wk-nonagon}
+For \(m=9\), \(R<1.065\), \(\alpha=\beta/4\) and \(t_0=3\beta/4=\pi/12\).
+The same planar derivation gives \eqref{eq:wk-kclosed}, with
+\(t_*=t_0\). In the first interval use \(\alpha<0.088,\ t_0<0.262\),
+so \(G(t)\leq0.708+0.176-(1-0.088^2/2)+0.262^2<0\).
+The second interval still has \(R\beta<0.90\eta\).
+In the third use \(\tan t_0<0.27,\ R<1.065\) to verify
+\((1+\tan t_0)Rt_0<2\eta\beta\).
+Thus the folded minimizer is again unique, with chosen side normal
+at \(\pi/4-t_*=\pi/6\).
+The value \(K\) is less than \(1.763\) (approximately \(1.762488\));
+the alternating-series bounds above at this angle give that
+rational inequality.
+
+For \(K\leq1.763\) the proof of Lemma~\ref{lem:wk-centre} needs
+the following adjustments. Split at \(p=0.566\), ensuring \(Kp<1\)
+in the small branch. In the large-\(p\) cap argument the disc
+bound works immediately for \(A\geq1.50\), since \(\eta(A+1)>1.763\).
+For smaller \(A\), one has \(0.57<x<0.825\) and
+\((1-x)(1-y-z)>(1-x)(x-0.50)\geq0.0301\), by concavity
+and the endpoint values, so the cap excess is positive by
+\(1.7(0.0301)-0.056(0.50)>0\).
+The small-\(p\) cap estimate is unchanged.
+
+For the large-\(p\) side estimate,
+\(x\in[0.577,0.825]\), \(y\in[0.4,0.708]\).
+Convexity and endpoint checks give \(f(x)<0.471,\ f(y)<0.494\).
+If \(z\leq0.05\), then \(y>0.56\) and \(f(y)<0.441\).
+Otherwise \(f(z)<0.721\) by evaluating at \(0.05,0.708\).
+The two Cauchy--Schwarz tests are
+\(0.471^2+0.441^2+0.763^2<1\) and
+\(0.471^2+0.494^2+0.721^2<1\).
+In the small-\(p\) side estimate with \(\min(u_2,u_3)\leq1/3\)
+use the unit norm to bound \(F\leq
+0.763(1/3+\sqrt{8/9})<1\).
+In the remaining small-\(p\) side estimate replace
+\(0.74,1.48,0.96\) by \(0.763,1.526,1.006\), respectively.
+The final coefficient remains strictly negative:
+\(0.32(1.006)-(2/3)(0.85-1.09\cdot0.32)<0\).
+This proves the same centre estimate, including strictness.
+
+For \(K\leq L\leq2K\), any packing of two or more in \(Q_{2K}\)
+has coordinate-parallel axes individually by the new centre
+estimate. If the origin lies on a base side, using that side
+normal in the planar wall inequalities gives equality in
+\eqref{eq:wk-kformula}; otherwise its side cannot pass through
+the origin. Thus every active side normal has folded angle
+\(\pi/6\), so its angle is a multiple of \(\pi/6\).
+Two active side normals would be adjacent polygon normals differing
+by \(2\pi/9\), which is not a multiple of \(\pi/6\).
+The origin cannot be at a base vertex. The inward planar directions
+therefore occupy at least a half-circle; the spherical fractions
+are at least \(1/4\) at \(L=K\) and at least \(1/2\) at \(L>K\).
+The capacity and all constructions now follow as before.
+This verifies the exceptional transfer to \(m=9\) and completes
+Theorem~\ref{thm:wk-regular}.
+ 

@@ -1,0 +1,7 @@
+'P4SimplexFlagCover.subsetMean_mem_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.convex_coordinateCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.nonnegative_multiple_of_flag_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.coordinateCell_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.simplex_eq_iUnion_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.barycentricMap_subsetMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexFlagCover.image_coordinateCell_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]

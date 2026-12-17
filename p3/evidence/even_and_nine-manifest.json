@@ -1,0 +1,194 @@
+{
+  "baseline_count": 154,
+  "baseline_bundle_sha256": "b76923db3c57bfc8ef4a93de3149250c1a138ec19907aefdbec8309bd583dd49",
+  "baseline_cache": "14V and 40-file stage15 integration reused; not from scratch",
+  "external_pins": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "packages": {
+      "mathlib": {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+        "cached_oleans": true
+      },
+      "plausible": {
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+        "cached_oleans": true
+      },
+      "LeanSearchClient": {
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+        "cached_oleans": true
+      },
+      "importGraph": {
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+        "cached_oleans": true
+      },
+      "proofwidgets": {
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+        "cached_oleans": true
+      },
+      "aesop": {
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+        "cached_oleans": true
+      },
+      "Qq": {
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+        "cached_oleans": true
+      },
+      "batteries": {
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+        "cached_oleans": true
+      },
+      "Cli": {
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+        "cached_oleans": false
+      }
+    },
+    "project_cache": false,
+    "external_cache": true
+  },
+  "roots": [
+    [
+      "p3_cyl8n_even_K_closed_stage15t_1217_astra",
+      "P3Cyl8NEvenClosed15t.even_planar_closed"
+    ],
+    [
+      "p3_cyl8n_even_K_closed_stage15t_1217_astra",
+      "P3Cyl8NEvenClosed15t.physical_even_closed_minimum_and_capacity"
+    ],
+    [
+      "p3_cyl8n_facet_fold_stage15t_1217_astra",
+      "P3Cyl8NFacetFold15t.nonagon_planar_minimum_closed"
+    ],
+    [
+      "p3_cyl8n_facet_fold_stage15t_1217_astra",
+      "P3Cyl8NFacetFold15t.physical_nonagon_closed_minimum_and_capacity"
+    ]
+  ],
+  "graph": {
+    "p3_cyl8n_even_minimax_1217_astra": [],
+    "p3_cyl8n_even_wall_arcs_1217_astra": [],
+    "p3_cyl8n_even_folded_score_1217_astra": [
+      "p3_cyl8n_even_minimax_1217_astra",
+      "p3_cyl8n_even_wall_arcs_1217_astra"
+    ],
+    "p3_cyl8n_even_score_transport_1217_astra": [
+      "p3_cyl8n_even_folded_score_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_physical_stage15v_1217_astra": [],
+    "p3_cyl8n_nonagon_capacity_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_physical_stage15v_1217_astra"
+    ],
+    "p3_cyl8n_regular_large_stage15z_1217_astra": [
+      "p3_cyl8n_nonagon_capacity_stage15v_1217_astra"
+    ],
+    "cyl8n_planar_support_facets_stage15d_1217_astra": [],
+    "p3_cyl8n_facet_reduction_stage15t_1217_astra": [
+      "p3_cyl8n_regular_large_stage15z_1217_astra",
+      "cyl8n_planar_support_facets_stage15d_1217_astra"
+    ],
+    "p3_cyl8n_odd_scalar_stage15t_1217_astra": [],
+    "p3_cyl8n_nonagon_angles_stage15t_1217_astra": [
+      "p3_cyl8n_odd_scalar_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_facet_fold_stage15t_1217_astra": [
+      "p3_cyl8n_facet_reduction_stage15t_1217_astra",
+      "p3_cyl8n_nonagon_angles_stage15t_1217_astra",
+      "p3_cyl8n_nonagon_capacity_stage15v_1217_astra"
+    ],
+    "p3_cyl8n_small_scalar_stage15z_1217_astra": [],
+    "p3_cyl8n_small_geometric_stage15z_1217_astra": [
+      "p3_cyl8n_small_scalar_stage15z_1217_astra",
+      "p3_cyl8n_regular_large_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_regular_physical_stage15z_1217_astra": [
+      "p3_cyl8n_regular_large_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_regular_transfer_stage15z_1217_astra": [
+      "p3_cyl8n_regular_physical_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_even_K_closed_stage15t_1217_astra": [
+      "p3_cyl8n_even_score_transport_1217_astra",
+      "p3_cyl8n_facet_fold_stage15t_1217_astra",
+      "p3_cyl8n_small_geometric_stage15z_1217_astra",
+      "p3_cyl8n_regular_transfer_stage15z_1217_astra"
+    ]
+  },
+  "sources": {
+    "p3_cyl8n_even_minimax_1217_astra": {
+      "sha256": "766c4f472f5e4a9b408825a427f88f96a6c9a4e70cfc6b599461af6e7e14f85a",
+      "path": "plan/codex_batch/p3_cyl8n_even_minimax_1217_astra.lean"
+    },
+    "p3_cyl8n_even_wall_arcs_1217_astra": {
+      "sha256": "f8d67a992d53f62995d26012cdbecb67d06e1a2216b02941daeef3601ca0de48",
+      "path": "plan/codex_batch/p3_cyl8n_even_wall_arcs_1217_astra.lean"
+    },
+    "p3_cyl8n_even_folded_score_1217_astra": {
+      "sha256": "86649f823522bace085340eddc6c4c506fc87a382fc0f19ac954a675af8b1ce4",
+      "path": "plan/codex_batch/p3_cyl8n_even_folded_score_1217_astra.lean"
+    },
+    "p3_cyl8n_even_score_transport_1217_astra": {
+      "sha256": "155c70575c81d7853c7cb4f21c5d755b426c16bd96d4e79bc30926a18ff8e320",
+      "path": "plan/codex_batch/p3_cyl8n_even_score_transport_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_physical_stage15v_1217_astra": {
+      "sha256": "92d75ca2797a6c6964ad32c6319344872f1c1837ffad50eaee0a00bd3cb180e8",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_physical_stage15v_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_capacity_stage15v_1217_astra": {
+      "sha256": "3c74c83bf40edab563fc5d6b3fb3416c58cef0a003ff88b8f3228e3df39a059f",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_capacity_stage15v_1217_astra.lean"
+    },
+    "p3_cyl8n_regular_large_stage15z_1217_astra": {
+      "sha256": "80646adb2046ed885137f29080c1c01197dc60157586b3066d7fde47bb3ba9aa",
+      "path": "plan/codex_batch/p3_cyl8n_regular_large_stage15z_1217_astra.lean"
+    },
+    "cyl8n_planar_support_facets_stage15d_1217_astra": {
+      "sha256": "8614c654213a19fa88e958a18073121a143164fb9df0672ce60fc4b99f1c2e52",
+      "path": "plan/codex_batch/cyl8n_planar_support_facets_stage15d_1217_astra.lean"
+    },
+    "p3_cyl8n_facet_reduction_stage15t_1217_astra": {
+      "sha256": "183f85e8b92e174d881d7a84023d0a7bf3662e0be6cb040e3fbeecadafd2f605",
+      "path": "plan/codex_batch/p3_cyl8n_facet_reduction_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_odd_scalar_stage15t_1217_astra": {
+      "sha256": "2bf18079991515f4425b7508a0d5b22cdd0557736849d9a084abab3a335645fd",
+      "path": "plan/codex_batch/p3_cyl8n_odd_scalar_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_angles_stage15t_1217_astra": {
+      "sha256": "f111491fe0114dd50a839d4b5d0d51467a991faa4e151f0bc8104ffac74300e1",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_angles_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_facet_fold_stage15t_1217_astra": {
+      "sha256": "d55c57c75f0c795c9b59afe0777d72e5a1b897dad9024e45a2707162d5e83584",
+      "path": "plan/codex_batch/p3_cyl8n_facet_fold_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_small_scalar_stage15z_1217_astra": {
+      "sha256": "1b53714a9f0122303155ee21039c089505aca91c8466d85a84a93fa1181c2574",
+      "path": "plan/codex_batch/p3_cyl8n_small_scalar_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_small_geometric_stage15z_1217_astra": {
+      "sha256": "11436d668c15976f21e2c618e066524be00b33c155400f19658b0193ff29454d",
+      "path": "plan/codex_batch/p3_cyl8n_small_geometric_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_regular_physical_stage15z_1217_astra": {
+      "sha256": "3d51225654a2f5290d937088e3128e1dfcb3ae12d915b4ec458bcd1da56b4a62",
+      "path": "plan/codex_batch/p3_cyl8n_regular_physical_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_regular_transfer_stage15z_1217_astra": {
+      "sha256": "aa83ee83a73e7315b0fc6b7be97c27868fcdc8fc2d15b7d4933713c3e16e6be0",
+      "path": "plan/codex_batch/p3_cyl8n_regular_transfer_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_even_K_closed_stage15t_1217_astra": {
+      "sha256": "78652721c85e5a563471c0d270f2a082f921930b72a09b5edfc3723defa3c313",
+      "path": "plan/codex_batch/p3_cyl8n_even_K_closed_stage15t_1217_astra.lean"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+'P4SimplexCentre.full_hull_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCentre.cell_hull_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCentre.hull_point_has_cell_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCentre.regular_simplex_normalized_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCentre.regular_simplex_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCentre.regular_simplex_inball_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

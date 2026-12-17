@@ -1,0 +1,232 @@
+MANIFEST PASS 133 files
+START PackLean.TS1.CylTree
+PASS PackLean.TS1.CylTree 1.31 peak_GiB 0.25
+START PackLean.TS1.CylTreeK
+PASS PackLean.TS1.CylTreeK 119.7 peak_GiB 1.12
+START PackLean.TS1.CylTreeSound
+PASS PackLean.TS1.CylTreeSound 24.2 peak_GiB 1.79
+START PackLean.TS1.CylTree2K
+PASS PackLean.TS1.CylTree2K 84.84 peak_GiB 1.04
+START PackLean.TS1.CylEnd
+PASS PackLean.TS1.CylEnd 20.28 peak_GiB 1.82
+START PackLean.TS1.CylTree3K
+PASS PackLean.TS1.CylTree3K 7.27 peak_GiB 1.01
+START PackLean.TS1.CylKappa
+PASS PackLean.TS1.CylKappa 41.88 peak_GiB 1.91
+START PackLean.TS1.CapKappa
+PASS PackLean.TS1.CapKappa 32.78 peak_GiB 3.11
+START PackLean.Formal.Spec
+PASS PackLean.Formal.Spec 20.84 peak_GiB 3.08
+START PackLean.NS5L.Spec
+PASS PackLean.NS5L.Spec 23.03 peak_GiB 3.1
+START PackLean.NS5L.CapIneq
+PASS PackLean.NS5L.CapIneq 32.17 peak_GiB 3.12
+START PackLean.Formal.Proper
+PASS PackLean.Formal.Proper 21.2 peak_GiB 3.08
+START PackLean.Formal.CubinoctLP
+PASS PackLean.Formal.CubinoctLP 24.77 peak_GiB 3.12
+START PackLean.NS5L.Centre
+PASS PackLean.NS5L.Centre 32.73 peak_GiB 3.13
+START PackLean.D28.Core
+PASS PackLean.D28.Core 2.62 peak_GiB 0.31
+START PackLean.AxiomAudit
+PASS PackLean.AxiomAudit 3.14 peak_GiB 0.83
+START PackLean.Formal.FieldSem
+PASS PackLean.Formal.FieldSem 24.08 peak_GiB 3.24
+START PackLean.Formal.Polytope
+PASS PackLean.Formal.Polytope 27.39 peak_GiB 3.28
+START PackLean.Formal.PolyLP
+PASS PackLean.Formal.PolyLP 24.14 peak_GiB 3.23
+START PackLean.D16.Core
+PASS PackLean.D16.Core 2.08 peak_GiB 0.28
+START PackLean.D16.CoverCore
+PASS PackLean.D16.CoverCore 1.81 peak_GiB 0.28
+START PackLean.Formal.PolySem
+PASS PackLean.Formal.PolySem 25.36 peak_GiB 3.11
+START PackLean.Formal.PolySemG
+PASS PackLean.Formal.PolySemG 34.58 peak_GiB 3.31
+START PackLean.Formal.QuadSem
+PASS PackLean.Formal.QuadSem 29.7 peak_GiB 3.27
+START PackLean.Formal.FarAccept
+PASS PackLean.Formal.FarAccept 40.62 peak_GiB 3.31
+START PackLean.Formal.CoverTreeG
+PASS PackLean.Formal.CoverTreeG 23.47 peak_GiB 3.22
+START PackLean.Formal.Orbit
+PASS PackLean.Formal.Orbit 24.77 peak_GiB 3.23
+START PackLean.Formal.Charts
+PASS PackLean.Formal.Charts 32.53 peak_GiB 3.36
+START PackLean.Formal.FarG
+PASS PackLean.Formal.FarG 36.11 peak_GiB 3.3
+START PackLean.Formal.LocalG
+PASS PackLean.Formal.LocalG 40.12 peak_GiB 3.34
+START PackLean.Formal.UpperG
+PASS PackLean.Formal.UpperG 25.09 peak_GiB 3.26
+START PackLean.NS5L.Orbit
+PASS PackLean.NS5L.Orbit 24.0 peak_GiB 3.24
+START PackLean.NS5L.Core
+PASS PackLean.NS5L.Core 1.28 peak_GiB 0.27
+START PackLean.NS5L.FaceSound
+PASS PackLean.NS5L.FaceSound 27.94 peak_GiB 3.26
+START PackLean.NS5L.Tree
+PASS PackLean.NS5L.Tree 1.33 peak_GiB 0.26
+START PackLean.Formal.BoxTree
+PASS PackLean.Formal.BoxTree 20.66 peak_GiB 3.08
+START PackLean.NS5L.TreeSound
+PASS PackLean.NS5L.TreeSound 22.8 peak_GiB 3.23
+START PackLean.NS5L.Sym
+PASS PackLean.NS5L.Sym 27.44 peak_GiB 3.25
+START PackLean.NS5L.TreeGen
+PASS PackLean.NS5L.TreeGen 21.55 peak_GiB 3.22
+START PackLean.Formal.Refl
+PASS PackLean.Formal.Refl 23.56 peak_GiB 3.1
+START PackLean.NS5L.Mirror
+PASS PackLean.NS5L.Mirror 23.91 peak_GiB 3.24
+START PackLean.NS5L.Pent
+PASS PackLean.NS5L.Pent 27.69 peak_GiB 3.12
+START PackLean.NS5L.PtOk
+PASS PackLean.NS5L.PtOk 22.31 peak_GiB 3.09
+START PackLean.NS5L.TypeM
+PASS PackLean.NS5L.TypeM 20.75 peak_GiB 3.2
+START PackLean.NS5L.Anti
+PASS PackLean.NS5L.Anti 30.92 peak_GiB 3.31
+START PackLean.TS1.CapDisc
+PASS PackLean.TS1.CapDisc 27.58 peak_GiB 3.25
+START PackLean.NS5L.Pr5Upper
+PASS PackLean.NS5L.Pr5Upper 26.34 peak_GiB 3.25
+START PackLean.NS5L.StackUpper
+PASS PackLean.NS5L.StackUpper 23.05 peak_GiB 3.23
+START PackLean.TS1.CylSide
+PASS PackLean.TS1.CylSide 40.62 peak_GiB 3.33
+START PackLean.TS1.Cyl8Lower
+PASS PackLean.TS1.Cyl8Lower 28.12 peak_GiB 3.24
+START PackLean.TS1.Cyl8Upper
+PASS PackLean.TS1.Cyl8Upper 22.98 peak_GiB 3.24
+START PackLean.TS1.Cyl8Main
+PASS PackLean.TS1.Cyl8Main 22.98 peak_GiB 3.23
+START PackLean.TS1.Cyl8Plateau
+PASS PackLean.TS1.Cyl8Plateau 22.83 peak_GiB 3.25
+START PackLean.TS1.Cyl8ShortPlateau
+PASS PackLean.TS1.Cyl8ShortPlateau 22.69 peak_GiB 3.24
+START PackLean.TS1.Cyl8Audit
+PASS PackLean.TS1.Cyl8Audit 22.83 peak_GiB 3.22
+START PackLean.TS1.Cyl8FreeBox
+PASS PackLean.TS1.Cyl8FreeBox 23.05 peak_GiB 3.23
+START PackLean.TS1.Cyl8Fourth
+PASS PackLean.TS1.Cyl8Fourth 24.77 peak_GiB 3.24
+START PackLean.TS1.Cyl8Corner
+PASS PackLean.TS1.Cyl8Corner 16.62 peak_GiB 1.76
+START PackLean.TS1.Cyl8Upright
+PASS PackLean.TS1.Cyl8Upright 26.77 peak_GiB 3.25
+START PackLean.TS1.Cyl8UprightContact
+PASS PackLean.TS1.Cyl8UprightContact 27.34 peak_GiB 3.25
+START PackLean.TS1.Cyl8AngleIndex
+PASS PackLean.TS1.Cyl8AngleIndex 13.91 peak_GiB 1.75
+START PackLean.TS1.Cyl8UprightMain
+PASS PackLean.TS1.Cyl8UprightMain 21.23 peak_GiB 3.22
+START PackLean.TS1.Cyl8FreeEndpoint
+PASS PackLean.TS1.Cyl8FreeEndpoint 32.11 peak_GiB 3.25
+START PackLean.TS1.Cyl8FreeRigidity
+PASS PackLean.TS1.Cyl8FreeRigidity 23.27 peak_GiB 3.25
+START PackLean.TS1.Cyl8FreePair
+PASS PackLean.TS1.Cyl8FreePair 24.03 peak_GiB 3.24
+START PackLean.TS1.Cyl8FreeRay
+PASS PackLean.TS1.Cyl8FreeRay 22.08 peak_GiB 3.23
+START PackLean.TS1.Cyl8TwoInward
+PASS PackLean.TS1.Cyl8TwoInward 14.64 peak_GiB 1.75
+START PackLean.TS1.Cyl8FreeSameAxis
+PASS PackLean.TS1.Cyl8FreeSameAxis 22.47 peak_GiB 3.23
+START PackLean.TS1.Cyl8AxisSupport
+PASS PackLean.TS1.Cyl8AxisSupport 22.47 peak_GiB 3.23
+START PackLean.TS1.Cyl8EqualityClass
+PASS PackLean.TS1.Cyl8EqualityClass 21.98 peak_GiB 3.22
+START PackLean.NS5L.AntiVert
+PASS PackLean.NS5L.AntiVert 27.97 peak_GiB 3.24
+START PackLean.TS1.Cyl8Support
+PASS PackLean.TS1.Cyl8Support 23.49 peak_GiB 3.23
+START PackLean.TS1.Cyl8FreePolygon
+PASS PackLean.TS1.Cyl8FreePolygon 27.05 peak_GiB 3.26
+START PackLean.TS1.Cyl8Capacity
+PASS PackLean.TS1.Cyl8Capacity 20.66 peak_GiB 3.07
+START PackLean.TS1.Cyl8QuarterVolume
+PASS PackLean.TS1.Cyl8QuarterVolume 22.5 peak_GiB 3.09
+START PackLean.TS1.Cyl8CriticalClosed
+PASS PackLean.TS1.Cyl8CriticalClosed 24.59 peak_GiB 3.24
+START PackLean.TS1.Cyl8InwardQuarter
+PASS PackLean.TS1.Cyl8InwardQuarter 23.27 peak_GiB 3.23
+START PackLean.TS1.Cyl8CriticalCapacity
+PASS PackLean.TS1.Cyl8CriticalCapacity 22.84 peak_GiB 3.23
+START PackLean.TS1.Cyl8CapEquality
+PASS PackLean.TS1.Cyl8CapEquality 27.77 peak_GiB 3.11
+START PackLean.TS1.Cyl8CapContact
+PASS PackLean.TS1.Cyl8CapContact 23.8 peak_GiB 3.23
+START PackLean.TS1.Cyl8CriticalRim
+PASS PackLean.TS1.Cyl8CriticalRim 28.38 peak_GiB 3.26
+START PackLean.TS1.Cyl8CriticalNon8
+PASS PackLean.TS1.Cyl8CriticalNon8 25.89 peak_GiB 3.25
+START PackLean.NS5L.HullEq
+PASS PackLean.NS5L.HullEq 31.81 peak_GiB 3.29
+START PackLean.TS1.Cyl8CriticalStack
+PASS PackLean.TS1.Cyl8CriticalStack 22.52 peak_GiB 3.23
+START PackLean.NS5L.IvPoly
+PASS PackLean.NS5L.IvPoly 1.05 peak_GiB 0.25
+START PackLean.NS5L.LocCore
+PASS PackLean.NS5L.LocCore 1.03 peak_GiB 0.24
+START PackLean.NS5L.IvPolySound
+PASS PackLean.NS5L.IvPolySound 22.59 peak_GiB 3.23
+START PackLean.NS5L.LocSound
+PASS PackLean.NS5L.LocSound 23.05 peak_GiB 3.23
+START PackLean.NS5L.SpecPr3
+PASS PackLean.NS5L.SpecPr3 20.44 peak_GiB 3.07
+START PackLean.NS5L.PolyBound
+PASS PackLean.NS5L.PolyBound 21.42 peak_GiB 3.08
+START PackLean.NS5L.Pr3Root
+PASS PackLean.NS5L.Pr3Root 143.0 peak_GiB 6.78
+START PackLean.NS5L.Pr3LocD.Poly
+PASS PackLean.NS5L.Pr3LocD.Poly 22.17 peak_GiB 0.69
+START PackLean.NS5L.Pr3LocD.Cfg
+PASS PackLean.NS5L.Pr3LocD.Cfg 1.58 peak_GiB 0.28
+START PackLean.NS5L.Pr3LocD.Toks
+PASS PackLean.NS5L.Pr3LocD.Toks 1.05 peak_GiB 0.24
+START PackLean.NS5L.Pr3LocD.Run
+PASS PackLean.NS5L.Pr3LocD.Run 48.55 peak_GiB 1.52
+START PackLean.NS5L.Pr3Loc
+PASS PackLean.NS5L.Pr3Loc 31.88 peak_GiB 3.29
+START PackLean.NS5L.Pr3NearD.Zero
+PASS PackLean.NS5L.Pr3NearD.Zero 23.23 peak_GiB 3.14
+START PackLean.NS5L.Pr3UpperD
+PASS PackLean.NS5L.Pr3UpperD 1.28 peak_GiB 0.26
+START PackLean.NS5L.Pt3
+PASS PackLean.NS5L.Pt3 24.09 peak_GiB 3.1
+START PackLean.NS5L.Pr3Upper
+PASS PackLean.NS5L.Pr3Upper 47.69 peak_GiB 3.38
+START PackLean.NS5L.Ap12PlateauUpper
+PASS PackLean.NS5L.Ap12PlateauUpper 27.84 peak_GiB 3.27
+START PackLean.NS5L.Pr5l3PlateauUpper
+PASS PackLean.NS5L.Pr5l3PlateauUpper 51.78 peak_GiB 3.4
+START PackLean.TS1.Cyl8CriticalTriangle
+PASS PackLean.TS1.Cyl8CriticalTriangle 26.5 peak_GiB 3.27
+START PackLean.TS1.Cyl8CriticalRegular
+PASS PackLean.TS1.Cyl8CriticalRegular 21.28 peak_GiB 3.21
+START PackLean.TS1.Cyl8MediumCapacity
+PASS PackLean.TS1.Cyl8MediumCapacity 27.14 peak_GiB 3.28
+START PackLean.TS1.Cyl8FourthOrientation
+PASS PackLean.TS1.Cyl8FourthOrientation 23.06 peak_GiB 3.23
+START PackLean.TS1.Cyl8FourthSpan
+PASS PackLean.TS1.Cyl8FourthSpan 22.05 peak_GiB 3.22
+START PackLean.TS1.Cyl8FourthGeometry
+PASS PackLean.TS1.Cyl8FourthGeometry 29.12 peak_GiB 3.3
+START PackLean.TS1.Cyl8ShortTilt
+PASS PackLean.TS1.Cyl8ShortTilt 23.72 peak_GiB 3.24
+START PackLean.TS1.Cyl8ShortLineGeometry
+PASS PackLean.TS1.Cyl8ShortLineGeometry 23.94 peak_GiB 3.24
+START PackLean.TS1.Cyl8ShortIntervals
+PASS PackLean.TS1.Cyl8ShortIntervals 8.98 peak_GiB 0.96
+START PackLean.TS1.Cyl8ShortCapacity
+PASS PackLean.TS1.Cyl8ShortCapacity 22.42 peak_GiB 3.23
+START PackLean.TS1.Cyl8FourthPlanar
+PASS PackLean.TS1.Cyl8FourthPlanar 23.64 peak_GiB 3.23
+START PackLean.TS1.Cyl8FourthCapacity
+PASS PackLean.TS1.Cyl8FourthCapacity 23.23 peak_GiB 3.26
+START P3ReleaseAudit
+PASS P3ReleaseAudit 20.49 peak_GiB 3.19
+== CYL8N14V LEAN PASS: 114 new project oleans, 14 audited declarations, pinned external caches reused

@@ -1,0 +1,3 @@
+'P4SharpExtra.paperRadical_scaled_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SharpExtra.paperRadical_lt_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SharpExtra.regular_simplex_paper_radical_inball_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

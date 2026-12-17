@@ -1,0 +1,3 @@
+'PackLean.P4.weak_separator_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.P4.weak_separator_unit_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.P4.weak_separator_unit_dot' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+Try this:
+  [apply] abel_nf
+'P4HadamardReverse.copyAt_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.pose_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.pose_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.hadamard_affine_witness_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.hadamard_pack_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.threshold_walls_eq_scaled_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardReverse.hadamard_pack_in_specified_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]

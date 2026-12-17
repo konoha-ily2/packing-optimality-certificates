@@ -1,0 +1,83 @@
+% Requires \usepackage{tikz}; no TikZ libraries beyond the base package.
+% Standalone manuscript input: \input{p4_contact_fig_1217_astra.tex}
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{.47\linewidth}
+  \centering
+  {\small\bfseries (a) Largest-coordinate cell\par}
+  \vspace{2pt}%
+  \begin{tikzpicture}[font=\small,line join=round]
+    \path[use as bounding box] (-.48,-.36) rectangle (4.08,3.55);
+    % Equilateral simplex: the three median intersection is the origin.
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.6,0);
+    \coordinate (I) at (1.8,3.11769);
+    \coordinate (O) at (1.8,1.03923);
+    \coordinate (AB) at (1.8,0);
+    \coordinate (AI) at (.9,1.558845);
+    \coordinate (BI) at (2.7,1.558845);
+    \fill[black!3] (A)--(B)--(I)--cycle;
+    \fill[cyan!15!white] (I)--(BI)--(O)--(AI)--cycle;
+    \draw[black!45,densely dashed] (AB)--(O)--(AI) (O)--(BI);
+    \draw[black!75,line width=.65pt] (A)--(B)--(I)--cycle;
+    \draw[orange!70!black,line width=1.3pt] (O)--(I);
+    \fill[orange!70!black] (O) circle (1.75pt) (I) circle (1.75pt);
+    \fill[black!75] (A) circle (1.3pt) (B) circle (1.3pt);
+    \node[above=2pt] at (I) {$v_i$};
+    \node[below left=1pt] at (A) {$v_j$};
+    \node[below right=1pt] at (B) {$v_k$};
+    \node[below right=1pt] at (O) {$0$};
+    \node[text=cyan!35!black] at (2.12,2.00) {$C_i$};
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+  \centering
+  {\small\bfseries (b) Forced normals in \(d=3\)\par}
+  \vspace{2pt}%
+  \begin{tikzpicture}[font=\small,line join=round]
+    \path[use as bounding box] (-2.55,-1.9) rectangle (2.55,2.35);
+    % Orthographic projection onto a plane normal to (4,2,3).
+    % The axes use rows (-1,2,0)/sqrt(5) and (-6,-3,10)/sqrt(145).
+    \begin{scope}[x={(-.447214cm,-.498273cm)},
+                  y={(.894427cm,-.249136cm)},
+                  z={(0cm,.830455cm)}]
+      \coordinate (X) at (1,0,0);
+      \coordinate (mX) at (-1,0,0);
+      \coordinate (Y) at (0,1,0);
+      \coordinate (mY) at (0,-1,0);
+      \coordinate (Z) at (0,0,1);
+      \coordinate (mZ) at (0,0,-1);
+      \coordinate (O) at (0,0,0);
+      \fill[cyan!14!white] (X)--(Y)--(Z)--cycle;
+      \fill[cyan!7!white] (X)--(Y)--(mZ)--cycle
+                          (X)--(mY)--(Z)--cycle
+                          (mX)--(Y)--(Z)--cycle;
+      \draw[black!28,densely dashed] (mX)--(mY)--(mZ)--cycle;
+      \draw[black!60,line width=.55pt]
+        (X)--(Y)--(Z)--cycle
+        (X)--(mY)--(Z) (Y)--(mX)--(Z) (X)--(mZ)--(Y);
+      % The four rays are the sign triples of product +1.
+      % Arrow lengths in the picture were chosen for legibility.
+      \draw[->,orange!70!black,line width=1.12pt]
+        (O)--(2.24,2.24,2.24) node[right,font=\scriptsize] {$({+},{+},{+})$};
+      \draw[->,orange!70!black,line width=1.12pt]
+        (O)--(1.36,-1.36,-1.36) node[below left,font=\scriptsize] {$({+},{-},{-})$};
+      \draw[->,orange!70!black,line width=1.12pt]
+        (O)--(-1.36,1.36,-1.36) node[below right,font=\scriptsize] {$({-},{+},{-})$};
+      \draw[->,orange!70!black,line width=1.12pt]
+        (O)--(-1.36,-1.36,1.36) node[above left,font=\scriptsize] {$({-},{-},{+})$};
+      \fill[orange!70!black] (O) circle (1.55pt);
+    \end{scope}
+  \end{tikzpicture}
+\end{minipage}
+\caption{Two geometric steps in the critical-packing argument.
+(a) A two-dimensional simplex illustrates the largest-barycentric-coordinate
+partition. In the highlighted cell \(C_i\), the unique diameter pair is
+the centroid \(0\) and vertex \(v_i\). This is a cell sketch, not a
+two-dimensional packing construction.
+(b) In three dimensions, the four simplex directions at criticality force
+four face-normal directions of the central octahedron. In its own
+coordinates they can be represented by the indicated sign triples,
+each divided by \(\sqrt3\). The projection shows directions, not distances.}
+\label{fig:p4-simplex-cell-contact}
+\end{figure}

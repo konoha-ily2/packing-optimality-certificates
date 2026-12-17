@@ -1,0 +1,5 @@
+'TetraSixEquality.outer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixEquality.inner_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixEquality.inner_pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixEquality.inner_pair_not_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TetraSixEquality.inner_pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]

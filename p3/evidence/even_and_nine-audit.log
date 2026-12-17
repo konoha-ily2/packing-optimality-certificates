@@ -1,0 +1,8 @@
+'P3Cyl8NEvenClosed15t.even_planar_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Cyl8NEvenClosed15t.physical_even_closed_minimum_and_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'P3Cyl8NFacetFold15t.nonagon_planar_minimum_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Cyl8NFacetFold15t.physical_nonagon_closed_minimum_and_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

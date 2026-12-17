@@ -1,0 +1,12 @@
+'P4CrosspolyProper.flip_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.flip_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.flip_body_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.det_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.det_iso_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.exists_proper_iso_same_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.exists_proper_affine_same_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.hadamard_proper_pack_in_specified_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.hadamard_proper_pack_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyProper.simplex_crosspoly_proper_threshold_iff_hadamard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,198 @@
+% Include with amsmath, amssymb, amsthm, and lemma/theorem environments.
+\subsection{A quantitative gap in the absence of a Hadamard matrix}
+\label{sec:p4-stability}
+
+For this section we measure all lengths in units of the piece
+inradius, so the crosspolytope is \(K=\sqrt d B_1^d\) with
+inradius \(1\), and the container is \(d\lambda P\).
+The inball-centre reduction from Section~\ref{p4:centres} gives
+pairwise distances at least \(2\) and centre region \(SP\) with
+\(S=d(\lambda-1)>0\).
+
+\begin{lemma}[Quantitative form of the vertex-cell bound]
+\label{lem:p4-stability-flag}
+In a vertex cell \(C_i\), all generating-point pairs except
+\((0,v_i)\) and \((v_i,0)\) are at distance at most
+\(D=1-1/(2d^2)\). Each generating point other than \(v_i\)
+has norm at most \(3/4\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{p4:eq:generator-gap}, the squared distance of a
+nonexceptional pair is at most \(1-1/d^2\le D^2\), and \(D\ge 0\).
+For \(k=|A|\), the vertex Gram identities give
+\(\|c_A\|^2=(d+1-k)/(dk)\). If \(k\ge 2\), this is at most
+\((d-1)/(2d)<9/16\).
+\end{proof}
+
+\begin{theorem}[Pointwise cutoff and strict infimum gap]
+\label{thm:p4-stability-gap}
+Let \(d\ge2\), and suppose that \(d+2\) or more congruent copies of
+the regular \(d\)-dimensional crosspolytope are packed in a regular
+\(d\)-simplex, allowing arbitrary orthogonal orientations and
+boundary contact. If the ratio of the inradii satisfies
+\[
+                 \lambda\le 1+\frac2d+\frac{1}{450d^5},
+\]
+then there is a Hadamard matrix of order \(d+1\).
+Consequently, in a dimension with no such matrix, the infimum
+\(\lambda_*\) of the feasible ratios satisfies
+\[
+                 \lambda_*>1+\frac2d+\frac{1}{500d^5}.
+\]
+\end{theorem}
+
+\begin{proof}
+Assign each normalised centre \(X/S\in P\) to one of its vertex
+cells \(C_i\), breaking ties arbitrarily.
+With at least \(d+2\) centres, some two distinct centres have the same
+cell. Its diameter is \(1\) by Lemma~\ref{p4:cell-diameter},
+so the separation of at least \(2\) gives \(S\ge2\).
+Write \(S=2+e\), where under the pointwise cutoff
+\(0\le e\le 1/(450d^4)\).
+
+\paragraph{A centre near the origin.}
+Let \(Sx,Sy\) be a pair in the same cell with distinguished label \(i\).
+In their convex combinations let \(x_0,x_v\) and \(y_0,y_v\)
+be the weights on \(0\) and \(v_i\), respectively.
+The total weight of the two exceptional ordered pairs in the double
+convex combination for \(x-y\) is
+\(\pi=x_0y_v+x_vy_0\). The distance bounds from the lemma give
+\[
+ \frac{2}{S}\le\|x-y\|
+     \le D(1-\pi)+\pi,\qquad
+ \pi\ge1-q,\qquad q=\frac{2d^2e}{S}.
+\]
+Since \(\pi\le\max(x_0,x_v)\), either \(x_0\ge1-q\), or
+\(x_v\ge1-q\). In the latter case \(x_0\le q\), and
+\(\pi\le x_0+y_0\) gives \(y_0\ge1-2q\).
+Every candidate has norm at most \(1\), so a mixture with weight
+\(w\) on the origin has norm at most \(1-w\). In either case one of
+the two actual centres, denoted \(c\), satisfies
+\[
+               \|c\|\le 2qS=4d^2e.
+\]
+Put \(\delta=e+\|c\|\). Then \(0\le\|c\|\le\delta\), and
+\[
+ \delta\le(1+4d^2)e
+      \le\frac{1+4d^2}{450d^4}
+      <\frac{1}{100d^2},
+\]
+where strictness follows from \(1<d^2/2\) for \(d\ge2\).
+
+\paragraph{All vertex directions are represented.}
+For any other centre \(X\), the separation from \(c\) gives
+\(\|X\|\ge 2-\|c\|=S-\delta\).
+If its assigned cell has label \(i\), write \(\alpha\) for its
+coefficient of \(v_i\) in the convex combination of the generating
+points \(c_A\) of \(C_i\) from Lemma~\ref{p4:cell-diameter}. The other
+generators have norm at most
+\(3/4\), so
+\[
+ 1-\frac{\delta}{S}\le\frac{\|X\|}{S}
+       \le\alpha+\frac34(1-\alpha),\qquad
+ 1-\alpha\le\frac{4\delta}{S}.
+\]
+All the generators of that cell are within distance \(1\) of
+\(v_i\); taking the same convex combination gives
+\(\|X-Sv_i\|\le S(1-\alpha)\le4\delta\).
+Two other centres assigned to one cell would then have distance
+at most \(8\delta<2\), a contradiction. Since at least \(d+1\) centres
+other than \(c\) use distinct labels, there are exactly \(d+1\) of
+them, one for each label. In particular the packing has exactly
+\(d+2\) pieces in this range. Denote the centre with label \(i\) by \(X_i\).
+Also \(\|X_i\|\le S\), since \(P\) is a convex hull of unit vectors.
+
+\paragraph{Near-tangency and coordinate rounding.}
+Translate the packing by \(-c\). The central piece becomes \(OK\)
+for some orthogonal map \(O\), and the outer piece with label \(i\)
+has centre \(z=X_i-c\). Put \(p=z/\|z\|\). The separation and
+the bounds above give \(2\le\|z\|\le S+\|c\|=2+\delta\).
+To bound the change in direction, use
+\[
+ S(p-v_i)=(S-\|z\|)p+(z-Sv_i),\qquad
+ |S-\|z\||\le\|z-Sv_i\|.
+\]
+Since \(\|z-Sv_i\|\le\|X_i-Sv_i\|+\|c\|\le5\delta\)
+and \(S\ge2\), we obtain
+\[
+              \|p-v_i\|\le\frac{2\|z-Sv_i\|}{S}\le 5\delta.
+\]
+
+The two pieces are convex, full-dimensional and have disjoint
+interiors. Weak hyperplane separation of the interiors, extended
+to their closures, gives a unit normal \(u\) and an offset \(t\)
+such that \(u\cdot y\le t\) on \(OK\) and \(u\cdot y\ge t\)
+on the outer piece. Passing to closures loses no points: in
+a convex body, the points on a segment from any boundary point
+toward an interior point, other than the boundary endpoint, are
+interior. Testing the two contained unit balls at \(u\) and
+\(z-u\), respectively, gives
+\[
+               1\le t\le u\cdot z-1\le 1+\delta,\qquad
+               u\cdot z\ge2.
+\]
+In particular
+\[
+ \|u-p\|^2=2-\frac{2u\cdot z}{\|z\|}
+          \le\frac{2(\|z\|-2)}{\|z\|}\le\delta.
+\]
+The two central axis points \(\pm\sqrt d\,Oe_\ell\) belong to
+\(OK\) for every coordinate unit vector \(e_\ell\).
+Writing \(w=O^{\mathsf T}u\), their separator inequalities give
+\(\sqrt d\,|w_\ell|\le t\le 1+\delta\).
+Choose the sign vector \(s_i\in\{-1,1\}^d\) coordinatewise by the
+sign of \(w_\ell\) (either sign at zero), and let \(f_i=s_i/\sqrt d\).
+Both \(f_i\) and \(w\) are unit vectors, and
+\[
+ 1=\sum_\ell w_\ell^2
+   \le\frac{1+\delta}{\sqrt d}\sum_\ell |w_\ell|
+   =(1+\delta)(f_i\cdot w).
+\]
+Therefore
+\(\|f_i-w\|^2=2-2f_i\cdot w\le 2\delta/(1+\delta)\le2\delta\).
+Applying the triangle inequality, and using that \(O\) is orthogonal,
+gives
+\[
+ \|f_i-O^{\mathsf T}v_i\|
+ \le\sqrt{2\delta}+\sqrt{\delta}+5\delta
+ \le3\sqrt{\delta}+5\delta .
+\]
+
+\paragraph{Exact recovery on an integer grid.}
+For \(i\ne j\), comparing inner products of unit vectors yields
+\[
+ \left|f_i\cdot f_j+\frac1d\right|
+     \le 2(3\sqrt{\delta}+5\delta)
+     < \frac{3}{5d}+\frac{1}{10d^2}
+     <\frac1d.
+\]
+Here the first estimate follows by subtracting the two inner
+products and expanding the difference in one argument at a time.
+The strict estimates use
+\(\delta<1/(100d^2)\) and \(d\ge2\).
+But \(f_i\cdot f_j=s_i\cdot s_j/d\), so
+\(|s_i\cdot s_j+1|<1\) forces \(s_i\cdot s_j=-1\) by integrality.
+Adjoining a leading \(1\) to each row \(s_i\) gives a square
+sign matrix with mutually orthogonal rows, each of squared
+norm \(d+1\). This is the desired Hadamard matrix.
+
+\paragraph{Passage to the infimum.}
+The feasible set of ratios is nonempty: every point in \(K\) has
+norm at most \(\sqrt d\), since \(\|x\|\le\|x\|_1\).
+For any finite number \(N\) of pieces, pure translations along
+one axis with spacing \(2\sqrt d+1\) therefore give disjoint
+copies and fit for all sufficiently large \(\lambda\): the union is
+bounded, and hence each of its projections on the unit wall
+normals is bounded above. If there is no Hadamard matrix, every
+feasible ratio is strictly greater than \(1+2/d+1/(450d^5)\)
+by the pointwise cutoff just proved. This cutoff is a lower bound
+for the entire nonempty feasible set, and
+\[
+  \lambda_*
+      \;\ge\;1+\frac2d+\frac{1}{450d^5}
+      \;>\;1+\frac2d+\frac{1}{500d^5}.
+\]
+The strict conclusion does not require the infimum to be attained.
+\end{proof}
+

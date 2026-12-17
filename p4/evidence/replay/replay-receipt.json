@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "pinned_modules_rebuilt": 57,
+  "p4_modules": 52,
+  "prerequisite_project_modules": 5,
+  "generated_audit_invocations": 1,
+  "audited_declarations": 26,
+  "audit_log_sha256": "249dfc79aefdd3e20b47195d98d93086e80dd7ec6bd715291e1cd37e5278cc09",
+  "manifest_sha256": "4d3c66f9d5be093c946f197dffa7317e83293b0227fb46dd1fbb6bddb8564673"
+}

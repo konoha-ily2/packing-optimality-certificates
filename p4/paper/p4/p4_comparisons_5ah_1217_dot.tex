@@ -1,0 +1,88 @@
+\section{Low-dimensional checks and scope}
+\label{sec:p4-comparisons}
+
+Write \(\lambda=a/r\) for the ratio of the container inradius \(a\)
+to the piece inradius \(r\). If the regular crosspolytope has unit edge
+and the regular simplex has edge \(s\), then
+\[
+  r=\frac{1}{\sqrt{2d}},\qquad
+  a=\frac{s}{\sqrt{2d(d+1)}},\qquad
+  s=\sqrt{d+1}\,\lambda .
+\]
+The results below are for \(d+2\) pieces. The last column uses inradii,
+not edge lengths.
+
+\begin{center}
+\begin{tabular}{rll}
+\hline
+\(d\) & Pieces & Minimum or lower bound for \(\lambda\) \\
+\hline
+\(2\) & four squares & \( \sqrt{3}+2/3\) (known exact value)\\
+\(3\) & five octahedra & \(5/3\) (known exact value)\\
+\(4\) & six crosspolytopes & \(>3/2+1/512000\) (lower bound only)\\
+\(7\) & nine crosspolytopes & \(9/7\) (exact, by construction)\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Dimensions two and three.}
+Hosono \cite{hosono2026} gives the exact edge \(s=3+2/\sqrt{3}\)
+for four unit squares in an equilateral triangle, with the
+orientations free. The reference reports a Lean verification of
+that problem; we do not reproduce it here. Since \(s/\sqrt{3}
+=\sqrt{3}+2/3\), our lower bound in dimension two does not improve
+that exact value.
+In dimension three, a Hadamard matrix of order four yields
+\(\lambda=5/3\), hence \(s=10/3\) for five unit regular octahedra in
+a regular tetrahedron. This case was already proved in
+Nakano's submission \cite{zar131}, following a numerical packing
+recorded in the coordinate supplement of Berthold et al.\ 
+\cite{berthold26}. Nakano's proof also used the
+inscribed-ball reduction and vertex cells, so we credit both the
+exact value and the three-dimensional antecedent of the lower bound.
+
+\paragraph{Dimensions four and seven.}
+A Hadamard matrix of order five does not exist, since an order
+greater than two must be divisible by four. Thus dimension four
+cannot attain the inscribed-ball value \(3/2\). The pointwise cutoff
+of Theorem~\ref{thm:p4-stability-gap} excludes every ratio up to
+\(3/2+1/(450\cdot4^5)=3/2+1/460800\), so the infimum satisfies
+\(\lambda_*>3/2+1/(500\cdot4^5)=3/2+1/512000\). This does not
+determine the infimum. In dimension seven, starting at \(H_1=(1)\), the rule
+\[
+ H_{2m}=
+ \begin{pmatrix}H_m&H_m\\H_m&-H_m\end{pmatrix}
+\]
+gives a Hadamard matrix of order eight by direct block
+multiplication. Its packing therefore attains \(9/7\), or
+\(s=18\sqrt{2}/7\) for unit-edge pieces. This argument does not
+assert attainment in every dimension congruent to \(3\) modulo \(4\).
+
+\paragraph{What transfers.}
+The correspondence between regular simplices with vertices at
+cube vertices and Hadamard matrices is classical; see
+\cite{maehara09,hudelson96}. The direction of the packing problem
+here is different: the regular simplex is the \emph{container}.
+The additional steps are the localization of inball centres,
+the use of supports of the original pieces, and the quantitative
+recovery of exact integer inner products. Lower bounds pass to a
+larger number of pieces by deletion, and to a larger piece
+containing the original one by inclusion (in the same physical
+scale). The equality configurations and the corresponding upper
+bounds do not pass by either operation. A crosspolytope container
+has a different set of diameter pairs in its centre cells, so the
+simplex argument does not directly give a crosspolytope-in-crosspolytope theorem. Such bounds and numerical catalogue
+comparisons are not used in the main proof.
+
+For comparison, with all orientations fixed to agree with the
+container, four translates of a regular tetrahedron have minimum
+edge ratio \(2\), attained at the four corners. Indeed an affine
+change to \(T=\{x\geq 0:\sum_i x_i\leq1\}\) leaves a translated
+copy's displacement in \((s-1)T\). The difference body \(T-T\) is
+given by \(\sum_i z_i^+\leq 1\) and \(\sum_i z_i^-\leq 1\), where
+\(z_i^\pm=\max(\pm z_i,0)\). At \(s=2\) this says that two copies
+are interior-disjoint exactly when the barycentric support sets
+of their displacements are disjoint. Four copies must therefore
+use four singleton supports. At \(s<2\) both difference inequalities
+are strict and even two copies overlap. This is a fixed-orientation
+control, not an optimum for freely rotating tetrahedra.

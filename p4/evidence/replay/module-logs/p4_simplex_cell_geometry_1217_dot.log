@@ -1,0 +1,20 @@
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\p4_simplex_cell_geometry_1217_dot.lean:28:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\p4_simplex_cell_geometry_1217_dot.lean:28:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\p4_simplex_cell_geometry_1217_dot.lean:44:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\p4_simplex_cell_geometry_1217_dot.lean:44:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\p4_simplex_cell_geometry_1217_dot.lean:44:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'P4SimplexCell.gram_regular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCell.generator_univ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCell.generator_normsq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCell.generator_cell_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexCell.generator_cell_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'P4MixedCentres.mixed_simplex_inball_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,87 @@
+\section{The six-ball threshold in dimension three}\label{sec:p4-six}
+\begin{theorem}[Six balls and all equality centres]
+\label{thm:p4-six-balls}
+Suppose at least six bodies with pairwise disjoint interiors, each
+containing a ball of the same radius \(r>0\), fit in a regular tetrahedron
+of inradius \(a\). Then \(a/r\ge 1+7/\sqrt{78}\), and the bound is attained
+by six balls. At equality there are exactly six centres. In barycentric
+coordinates on the eroded tetrahedron, normalized to sum \(7\), they
+are its four vertices together with
+\((3,3,1,0)\) and \((0,1,3,3)\), up to a simultaneous permutation
+of coordinates.
+\end{theorem}
+
+\begin{proof}
+Normalize \(r=1\), and let \(v_i\) be the four unit tetrahedral vertex
+vectors, with distinct inner products \(-1/3\). Eroding the tetrahedron
+by one leaves \(S\operatorname{conv}\{v_i\}\), where \(S=3(\lambda-1)\).
+Write each centre as \((S/7)\sum_i x_i v_i\), with \(x_i\geq0\) and
+\(\sum_i x_i=7\). Squared distances are \(4S^2/147\) times
+\(D(x,y)=\sum_i(x_i-y_i)^2\).
+
+Divide the coordinate simplex into \(H=\{x:\max_i x_i\leq3\}\) and
+four outer groups for points with \(\max_i x_i>3\), according to a
+largest coordinate \(i\) (ties may be broken arbitrarily). The closure
+of each outer group is used only to bound its diameter. The vertices of \(H\) are the permutations
+of \((3,3,1,0)\): two coordinates strictly between their limits can
+be varied in opposite directions. Reverse pairing gives maximum
+\(D=26\). In group \(i\) the closed domain \(x_i\geq3,\ x_i\geq x_j\)
+has vertices of types \(A=(7,0,0,0)\), \(B=(7/2,7/2,0,0)\),
+and \(C=(3,3,1,0)\), permuting the last three coordinates after placing
+\(i\) first. On \(x_i=3\) this is a face of \(H\); elsewhere all
+positive coordinates of a vertex must tie at the maximum, since an
+untied positive coordinate can be varied against the tied group.
+Three or more positive coordinates tied at the maximum would force
+that maximum to be at most \(7/3<3\).
+For pairs of these types, the maximum \(D\) is \(26\), attained only
+by \(A,C\): the \(A,B\) and \(B,B\) values are bounded by \(49/2\),
+\(B,C\) by \(45/2\), and \(C,C\) by \(18\). Strict convexity of
+squared distance in either variable implies that maximizing pairs
+in these polytopes consist of vertices.
+
+Among six centres two belong to one of the five groups, so
+\(S\geq7\sqrt{3/26}\). At equality the four \(A\) vertices and the
+pair \((3,3,1,0),(0,1,3,3)\) give six centres whose fifteen pair
+values \(D\) are \(26,54,68,98\) with multiplicities \(5,2,2,6\).
+All distances are at least two, which gives the ball packing.
+
+Now suppose a packing attains equality. Each outer
+group contains at most one point, since a maximum \(A,C\) pair is
+not wholly outside \(H\). There can be no three in \(H\): for
+\(D=26\), the two coordinates at \(3\) on one member of the pair
+must be the \(0,1\) coordinates on the other. The sets of two
+coordinates at \(3\) cannot be pairwise disjoint for three points.
+Thus there are exactly six centres, one in each outer group and
+two in \(H\). For each \(i\), one inner point has \(x_i=3\).
+Pairing it with the point in outer group \(i\) forces the outer
+point to be \(A\) and makes the two inballs tangent.
+The two sets of coordinates equal to \(3\) are complementary. On the
+remaining coordinates the entries are \(0,1\), so a simultaneous
+permutation gives the pair stated in the theorem.
+\end{proof}
+
+\begin{corollary}[A strict bound for regular octahedra]
+\label{cor:p4-six-octahedra}
+Any regular tetrahedron containing at least six unit-edge regular
+octahedra has edge strictly greater than \(2+14/\sqrt{78}\)
+(approximately \(3.585188\)). The infimum is also strictly greater.
+\end{corollary}
+\begin{proof}
+Suppose an octahedral packing attains the threshold of
+Theorem~\ref{thm:p4-six-balls}. The octahedron at \(A\) touches the three walls of the tetrahedron
+through its inball. The corresponding wall normals \(-v_j\),
+\(j\ne i\), must be among its facet normals. The eight facet normals
+are therefore \(\{\pm v_1,\ldots,\pm v_4\}\): in the octahedron's
+sign coordinates the sum of these three normals is also a sign
+normal, because its norm is one and a unanimous coordinate would
+give squared norm at least three. The tangent inballs force the
+two pieces' separating plane to be their common tangent plane,
+so the direction from \(A\) to \(C\) must be a facet normal of the
+octahedron at \(A\). But the squared inner product of this direction
+with \(v_i\), computed from \((-4,3,1,0)\), is \(32/39\), not \(1\)
+or \(1/9\). This rules out equality. A minimizing sequence with bounded
+container edge has a convergent subsequence of translations and
+orthogonal motions; containment and disjoint interiors persist.
+The minimum thus exists, and the edge bound is strict. In unit-edge
+octahedral units \(s=2\lambda\), as asserted.
+\end{proof}

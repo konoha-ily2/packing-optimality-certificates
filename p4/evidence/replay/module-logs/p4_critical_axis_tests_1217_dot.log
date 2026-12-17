@@ -1,0 +1,2 @@
+'P4CriticalSigns.critical_axis_tests_force_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CriticalSigns.critical_axis_tests_force_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

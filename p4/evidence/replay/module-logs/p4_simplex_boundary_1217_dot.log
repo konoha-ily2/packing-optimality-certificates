@@ -1,0 +1,4 @@
+'P4SimplexBoundary.critical_unit_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexBoundary.norm_barycenter_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexBoundary.unit_barycenter_eq_positive_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4SimplexBoundary.unit_barycenter_is_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]

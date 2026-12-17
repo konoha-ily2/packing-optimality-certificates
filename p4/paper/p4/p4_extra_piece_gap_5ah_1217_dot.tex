@@ -1,0 +1,76 @@
+% Candidate P4 addition, after Lemma~\ref{lem:p4-stability-flag}.
+% Uses only the ball-centre reduction and the flag-cell generator bounds.
+\section{A strict gap for \texorpdfstring{\(d+3\)}{d+3} or more pieces}
+
+\begin{theorem}[An explicit gap when one more piece is present]
+\label{thm:p4-more-pieces}
+Let \(d\ge 2\). If a regular \(d\)-simplex contains at least \(d+3\)
+pieces with disjoint interiors, each containing a ball of the same radius,
+the ratio \(\lambda\) of the container inradius to that radius satisfies
+\[
+ \lambda\ \ge\ 1+\frac2d+
+ \frac{2(1-u_d)}{d(1+1/(1-D_d))},\qquad
+ u_d=\sqrt{\frac{d-1}{2d}},\qquad D_d=\sqrt{1-\frac1{d^2}}.
+\]
+In particular, \(\lambda>1+2/d+1/[2d(1+2d^2)]\).
+\end{theorem}
+\begin{proof}
+Use the normalisation, centre region \(SP\), and vertex cells \(C_i\)
+above. Applying the vertex cell bound to two centres with the same
+label gives \(S\ge2\). Put \(e=S-2\), \(D=D_d\), and \(u=u_d\).
+Suppose that \(e<2(1-u)/(1+1/(1-D))\).
+For the same-cell pair \(Sx,Sy\), let
+\(\pi=x_0y_v+x_vy_0\) denote the total coefficient of its exceptional
+generator pairs. By \eqref{p4:eq:generator-gap}, all nonexceptional generator pairs have distance at most \(D\); the exceptional pairs have distance \(1\). Thus
+\(2/S\le D+(1-D)\pi\). Hence \(\pi\ge1-q\), where
+\(q=e/[S(1-D)]<(1-u)/(2-D)\le1/2\).
+Since \(\pi\le\max(x_0,x_v)\), either \(x_0\ge1-q\), or \(x_v\ge1-q\).
+In the first case \(\|Sx\|\le qS\).
+Otherwise \(b=x_0\le q\) and
+\(\pi\le b+(1-2b)y_0\), so
+\(y_0\ge (1-q-b)/(1-2b)\ge1-q\) and \(\|Sy\|\le qS\).
+Thus some centre \(c\) satisfies \(\|c\|\le e/(1-D)\).
+
+Put \(\delta=e+\|c\|<2(1-u)\). Any other centre \(X\) satisfies
+\(\|X\|\ge 2-\|c\|=S-\delta\).
+For \(X/S\in C_i\), let \(\alpha\) be its generator coefficient at \(v_i\).
+Every other generator has norm at most \(u\), by
+\(\|c_A\|^2=(d+1-|A|)/(d|A|)\). Therefore
+\[
+ 1-\delta/S\le \|X\|/S\le\alpha+(1-\alpha)u,\qquad
+ 1-\alpha\le\sigma:=\frac{\delta}{S(1-u)}<\frac2S\le1.
+\]
+Consequently \(X/S\in v_i+\sigma(C_i-v_i)\): if \(\sigma>0\), divide
+the non-\(v_i\) coefficients by \(\sigma\) and give the remaining weight
+to \(v_i\); if \(\sigma=0\) then \(X/S=v_i\).
+Two other centres with the same label have distance at most
+\(S\sigma\,\operatorname{diam}(C_i)=S\sigma<2\).
+There are at least \(d+2\) other centres and just \(d+1\) labels,
+a contradiction. The rational consequence follows from
+\(u<3/4\) and \(1/(1-D)=(1+D)d^2<2d^2\).
+\end{proof}
+
+\begin{remark}[Scope and a three-dimensional comparison]
+Both bounds apply to different bodies. In Lean the paper's radical
+consequence is the declaration in the formal coverage table.
+Lean proves the radical bound with strict inequality, as a consequence
+of the stronger bound below. A second declaration gives the stronger strict inequality
+\(\lambda>1+2/d+E_d/d\), with
+\[
+ k=\frac{d+1}{2d},\qquad B(k)=\frac{k^2}{\sqrt{4-3k^2}+2-k^2},
+ \qquad E_d=\min\bigl(B(k),\sqrt{8/(1+k)}-2\bigr).
+\]
+Theorem~\ref{thm:p4-sharp-gap} in Appendix~\ref{app:p4-sharp-gap}
+proves this sharper bound, including
+\(E_d=B(k)\) for \(d\ge3\) and \(E_3=2/(7+3\sqrt6)\). For six or more unit-edge regular octahedra in a
+regular tetrahedron, the tetrahedron edge is \(2\lambda\). Thus the
+rational bound gives an edge strictly greater than \(10/3+1/57\),
+approximately \(3.35088\); the radical bound gives an edge at least
+\(3.3638188294\ldots\). The five-piece optimum \(10/3\) from
+\cite{zar131} is not attained by six pieces. These bounds do not
+determine the six-piece optimum. In dimension two, Melissen's exact
+five-disk result in an equilateral triangle gives
+\(\lambda=1+2/\sqrt{3}\) for that disk instance
+\cite[Table 1]{melissen93}, stronger than this dimension-uniform bound.
+\end{remark}
+

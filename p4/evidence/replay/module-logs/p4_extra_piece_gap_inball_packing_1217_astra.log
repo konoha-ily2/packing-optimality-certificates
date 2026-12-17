@@ -1,0 +1,1 @@
+'P4ExtraPieceGap.regular_simplex_extra_piece_inball_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

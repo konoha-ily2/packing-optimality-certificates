@@ -1,0 +1,3 @@
+'P4QuantitativeHadamard.exact_integer_dots_of_approx_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativeHadamard.hadamard_of_approx_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativeHadamard.hadamard_of_approx_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

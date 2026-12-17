@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\newenvironment{inlinetable}
+ {\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}}
+ {\end{minipage}\par\medskip}
+\makeatother
+\newtheorem{stated}{Theorem}
+\newtheorem{auxiliary}{Lemma}
+\newtheorem{consequence}{Corollary}
+\newcommand{\rhoh}{H}
+\newcommand{\rk}{\kappa}
+\newcommand{\smin}[1]{s_{#1}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Q}[1]{Q_{#1}}
+\newcommand{\module}[1]{\texttt{#1}}
+\title{Cylinders and regular prisms in a cube:\\ height regimes, equality configurations, and critical capacity}
+\author{Hirotaka Nakano}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine two-piece minima for right circular cylinders and right
+prisms in a cube, together with the capacity of the minimizing cube.
+For circular bases and regular bases with \(8\mid m\), we obtain four
+height regimes on \(r_0\rho\le L\le T\), where
+\(r_0=2(\sqrt3-\sqrt2)\), \(T=2\sqrt{2+\sqrt3}\,\rho\), and \(\rho\)
+is the base inradius. Capacity four occurs at exactly one height in
+this range. At that original critical height, the capacity for every
+regular order \(m\ge3\) is four if \(8\mid m\), and two otherwise.
+A planar transfer theorem extends the classification for every
+\(m\ge8\) on \(W\le L\le T\): the minimum sides are \(2L,2K,L\),
+where \(2W\) and \(2K\) are the least square sides for one and two
+bases; both parameters are explicit for regular bases. The minimizing
+cube has capacity four at \(L=K\) and two at other heights in this
+interval. The transfer also covers a stated class of asymmetric convex
+bases. All lower bounds allow reflections, and all attaining
+constructions use proper motions. Section~\ref{sec:scope} records the Lean verification, including the
+exact planar \(W,K\) formulas (with the \(m=11\) exceptional angle)
+and the resulting minimum side and capacity for unit-edge regular prisms
+of every order \(m\ge8\) in the stated height range.
+Some accompanying arguments, including the classification of minimizing
+angles, remain paper proofs.
+\end{abstract}
+
+\section{Setting and earlier results}\label{sec:setting}
+Let \(\rho>0\) be the base radius of a right circular cylinder or the base
+inradius of a right regular \(m\)-gonal prism, \(m\ge3\). The height is
+\(L>0\). Each piece is closed. Contact at the boundary is permitted; the
+interiors of distinct pieces must be disjoint. Placements are rigid motions,
+and for lower bounds we also permit orientation-reversing isometries. We write
+\(Q_s=[-s/2,s/2]^3\) and use \(\smin n\) for the least feasible edge for \(n\)
+copies. Each prism contains the coaxial circular cylinder with the same
+\(\rho,L\). Set
+\[
+ \rk=1+\frac1{\sqrt2},\qquad \rhoh=\rk\rho,\qquad
+ r_0=\frac2{\sqrt3+\sqrt2},\qquad T=2\sqrt{2+\sqrt3}\,\rho .
+\]
+For a regular \(m\)-gon with physical base edge \(e>0\), the inradius is
+\(\rho=e/(2\tan(\pi/m))\). The formal definition fixes \(e=1\) and uses
+\texttt{inr} for \(1/(2\tan(\pi/m))\). Dividing all lengths by \(e\)
+takes \((\rho,L,s)\) to \((\rho/e,L/e,s/e)\), preserving containment
+and interior disjointness. Dilation reverses the normalization.
+
+Paper~II~\cite{paperii} gives a width threshold and a centre criterion
+for prisms. In the range \(r_0\rho\le L\le\rho\), the width threshold
+already yields the one-piece lower bound \(2\rho\). Its centre
+criterion, whose hypotheses are \(L\sqrt3\le2\rho\) and
+\(L\le7\rho/5\), gives the two-piece lower bound \(2L\) up to
+\(L/\rho=2/\sqrt3\). Together with the vertical stacking construction in
+Paper~II, these estimates give the corresponding first interval and
+the overlap \(\rho\le L\le2\rho/\sqrt3\) of the second interval for
+\(4\mid m\). The short three-piece stack when \(3L\le2\rho\) also
+follows from those ingredients.
+
+For base edge one, Paper~II proves the two-piece values for the octagonal
+prism at \(L=1\) and the dodecagonal prism at \(L=1,3/2,2\); in the
+dodecagonal case \(L=1\) it also proves the three-piece value \(2+\sqrt3\).
+That case lies below \(r_0\rho\). P2~\cite[Table~3]{ptwo} proves the
+two-piece values at octagonal heights \(3/2,2,3\) and dodecagonal
+height \(3\). Its other plateau results concern three pentagonal prisms
+of height \(3\), and three or four dodecagonal antiprisms. They do not give
+the capacity at the critical height studied here. Friedman records two-cylinder
+constructions at aspect ratios \(L/\rho=1,2\)~\cite{friedman}; those
+entries are cited as constructions rather than lower bounds over all
+orientations. Morr~\cite[\S5.3, Corollary~2]{morr} already gives
+the exact planar optimum for two congruent regular octagons;
+Becker et al.~\cite[Fig.~3(1)]{becker} illustrate the same diagonal
+pair. Section~\ref{sec:wk-explicit} recovers this case of the planar
+parameter and uses it in the three-dimensional classification.
+
+Jerrard et al.~\cite{jerrard} study a single cylinder fitting diagonally
+in a rectangular box and pose the unrestricted-orientation problem.
+Stoyan et al.~\cite{stoyan} give an exact geometric model and a
+numerical optimization method for freely oriented cylinders in a
+minimum-volume cuboid. Our problem fixes the container shape to a
+cube and seeks exact minima and capacities on stated height intervals.
+We make no priority claim.
+
+\paragraph{Attainment.}
+For fixed finite \(n\), a vertical stack gives a finite upper bound.
+Along a sequence of feasible edges converging to the infimum, the
+orientations belong to a compact group and the centres remain in a
+bounded cube. Take a convergent subsequence of the full configuration.
+Containment passes to the limit because both the moves and the edges
+converge. If a point belonged to two interiors in the limiting
+configuration, its two inverse images would remain interior for all
+sufficiently late members of the sequence, by openness and continuity
+of the inverse motions. This contradicts feasibility. The same argument
+works with or without reflections. This compactness argument is not
+part of the Lean results cited below.
+
+\section{Width and a single cylinder}\label{sec:width}
+In a coordinate direction whose absolute axis component is \(t\),
+the inscribed cylinder has full width
+\[
+ w(t)=2\rho\sqrt{1-t^2}+Lt .
+\]
+Let \(w_{\mathrm{diag}}=2\rho\sqrt{2/3}+L/\sqrt3\). The least and greatest absolute
+components satisfy \(t_-\le1/\sqrt3\le t_+\).
+Concavity of \(w\) bounds \(w(t_-)\) below by \(\min(2\rho,w_{\mathrm{diag}})\) and
+\(w(t_+)\) below by \(\min(L,w_{\mathrm{diag}})\). Thus each containing cube has edge at
+least \(\min(\max(2\rho,L),w_{\mathrm{diag}})\). For one circular cylinder an axis
+parallel to a cube axis makes all widths at most \(\max(2\rho,L)\);
+an axis parallel to a body diagonal makes them all \(w_{\mathrm{diag}}\).
+Centring gives
+\[
+ \smin1=\min\bigl(\max(2\rho,L),w_{\mathrm{diag}}\bigr)
+ \quad\text{for a circular cylinder}.
+\]
+For prisms this argument gives a lower bound, not an upper bound for
+an arbitrary base. Lean also checks the full-height one-cylinder equality; see
+Section~\ref{sec:scope}.
+
+\section{Two-piece regimes and the short plateau}\label{sec:height}
+\begin{stated}[A]\label{thm:a}
+For a circular cylinder and a regular prism with \(8\mid m\),
+\[
+ \smin2=
+ \begin{cases}
+  2\rho,& r_0\rho\le L\le\rho,\\
+  2L,& \rho\le L\le\rhoh,\\
+  2\rhoh,& \rhoh\le L\le2\rhoh,\\
+  L,& 2\rhoh\le L\le T .
+ \end{cases}
+\]
+The first two intervals also hold when \(4\mid m\). Adjacent formulas
+agree at their endpoints.
+\end{stated}
+
+\begin{figure}[tbp]
+\centering\input{cyl8_fig_height_regimes.tex}
+\caption{The analytic two-piece regimes in Theorem~\ref{thm:a}, with
+\(x=L/\rho\) and \(y=s_2/\rho\). The solid curve gives the exact value
+for a circular cylinder or \(8\mid m\). The bracket adds the first
+two intervals for \(4\mid m\). The ring marks \(x=\kappa\), where all regular prisms
+satisfy \(y=2\kappa\) (Corollary~\ref{cor:critical}); this isolated
+conclusion does not extend the prism regimes to other heights.
+Earlier discrete examples cited in Section~\ref{sec:setting} are not
+plotted. This is a two-piece size graph, not a capacity graph.}
+\label{fig:height-regimes}
+\end{figure}
+
+\begin{stated}[B]\label{thm:b}
+For a circular cylinder and a regular prism with \(4\mid m\), if
+\(r_0\rho\le L\le2\rho/3\), then \(\smin1=\smin2=\smin3=2\rho\).
+The distinct plateau at \(L=\rhoh\) is given in
+Corollary~\ref{cor:critical}.
+\end{stated}
+\begin{proof}[Proof of Theorems~\ref{thm:a} and \ref{thm:b}]
+In the first interval, the lower bound \(2\rho\) already holds for
+one inscribed cylinder by Section~\ref{sec:width}. For the middle
+interval we use the centre estimate proved in Appendix~\ref{app:centre}: if
+\(\rho\le L\le\rhoh\) and \(s<2L\), every fitting inscribed cylinder
+contains the cube centre in its interior. Two cannot satisfy this
+condition simultaneously. Appendix~\ref{app:centre} spells out the
+reduction to the scalar cap and side bounds. For \(L\ge\rhoh\) truncate each cylinder
+to height \(\rhoh\) to obtain the lower bound \(2\rhoh\).
+For \(2\rhoh\le L\le T\), the lower bound \(L\) follows from
+Section~\ref{sec:width}, since \(w_{\mathrm{diag}}\ge L\).
+
+For the upper bounds, a circular base or regular \(4j\)-gonal base
+can be placed with horizontal half-width \(\rho\) along each
+coordinate axis. Then two fit in a vertical stack when \(2L\le s\);
+three fit in the short interval of Theorem~\ref{thm:b}.
+For a circle or regular \(8j\)-gon, choose the base so that the
+half-widths are also \(\rho\) along the diagonal direction
+\(d=(1,1)/\sqrt2\). The horizontal centres
+\(\pm(\rho/\sqrt2,\rho/\sqrt2)\) give horizontal half-width of the union
+\(\rhoh\), and \(d\cdot x=0\) separates the two columns.
+These two columns fit when \(s\ge2\rhoh\) and \(s\ge L\), proving the
+remaining upper bounds. These witnesses are proper rigid motions.
+\end{proof}
+
+\section{Equality above the critical height}\label{sec:rigid}
+\begin{auxiliary}[C: upright geometry]\label{lem:c}
+Suppose \(L>\rhoh\), \(s=2\rhoh\), and two pieces are upright along
+the same coordinate axis. The two inscribed-disc centres are at
+opposite corners of the square
+\[[-\rho/\sqrt2,\rho/\sqrt2]^2.\]
+If the pieces are regular \(m\)-gonal prisms, then \(8\mid m\).
+\end{auxiliary}
+\begin{proof}
+The open height intervals overlap because \(2L>s\). In this overlap
+the disc centres lie in the indicated square; their distance is at
+least \(2\rho\), its diameter. Equality identifies opposite corners.
+The mutual contact point of the discs is on both polygon boundaries:
+if it were interior to one polygon, nearby interior points of the
+other disc would lie in both polygon interiors. Any edge of either
+polygon through this point is tangent to its disc, so the unique disc
+tangent gives the supporting line. The same reasoning applies where
+a disc touches a near wall. The angle from a near-wall normal to the
+centreward contact normal is
+\(3\pi/4\). It must be an integer multiple of \(2\pi/m\);
+\(8\mid m\) follows since \(3\) and \(8\) are coprime.
+\end{proof}
+\begin{stated}[D]\label{thm:d}
+If \(L>\rhoh\) and two pieces fit in \(Q_{2\rhoh}\), the axes of their
+inscribed cylinders are parallel to the same coordinate axis.
+For regular \(m\)-gonal prisms and \(\rhoh<L\le2\rhoh\), two fit in
+\(Q_{2\rhoh}\) if and only if \(8\mid m\). For \(L>\rhoh\),
+three or more pieces do not fit in \(Q_{2\rhoh}\).
+\end{stated}
+\begin{proof}[Proof using the verified endpoint estimates]
+Write \(c,a\) for the centre and unit axis of one inscribed
+cylinder, and \(W_i(L)=\rho\sqrt{1-a_i^2}+(L/2)|a_i|\)
+for its coordinate half-width. Containment gives
+\(|c_i|\le\rhoh-W_i(L)\). The cap estimate gives
+\(|a\cdot c|\le\rhoh-L/2<L/2\).
+If \(L>2H\), the bound \(H-L/2\) is negative, ruling out even one
+fitting cylinder. The remaining equality argument thus concerns
+\(H<L\le2H\).
+If the perpendicular projection of \(c\) is nonzero, write \(b\)
+for its unit direction. The endpoint side estimate bounds the
+perpendicular distance by
+\[
+ \norm{c-(a\cdot c)a}
+ \le \rho-\frac{L-\rhoh}{2}\sum_i|a_i b_i|.
+\]
+These follow from Appendix~\ref{app:centre} and are used in
+\module{Cyl8FreeRigidity}, including the weak estimate at the edge
+\(2\rhoh\). Thus the origin lies in every closed inscribed cylinder,
+with strict axial inequality. For a pair of cylinders it must lie
+on both lateral boundaries, since the interior of each cylinder
+accumulates at each of its boundary points.
+At lateral equality \(a_i b_i=0\) for all \(i\). If just one component of
+\(a\) vanished, \(b\) would be a coordinate unit vector and the bound in
+that coordinate would be \(\rhoh-\rho<\rho\). Therefore \(a\) is a
+coordinate direction and the two remaining centre coordinates have
+absolute value \(\rho/\sqrt2\).
+If the two outward normals at the origin are not opposite,
+the negative of their sum points strictly into both cylinders for
+small positive displacements. Consequently the normals are opposite
+and determine the same pair of transverse coordinates. This gives the
+common axis. The two-piece polygon statement follows from
+Lemma~\ref{lem:c} and the two-column witness. Three centres cannot be
+pairwise opposite corners, giving the last claim.
+\end{proof}
+
+\section{Capacity at the critical height}\label{sec:critical}
+\begin{stated}[E]\label{thm:e}
+Let \(L=\rhoh\) and \(s=2\rhoh\). The capacity of \(Q_s\) is four for
+circular cylinders. For regular \(m\)-gonal prisms it is four if
+\(8\mid m\) and two otherwise. This is an if-and-only-if statement
+for all numbers of copies at this one height and edge.
+\end{stated}
+\begin{proof}[Proof using the verified contact estimates]
+At this height every contained inscribed cylinder includes the
+origin in its closure. Consider the unit directions \(u\) for which
+\(tu\) is in the interior of a piece for all sufficiently small \(t>0\).
+Two different pieces cannot have a common such direction.
+For a cylinder at the origin, active axial and radial outward
+normals are orthogonal. With both constraints active, the intersection
+of the two strict inward half-spaces supplies one quarter of
+the sphere; with fewer active constraints, at least as much is supplied.
+Comparing the disjoint direction sets gives the common upper bound four.
+The same bound follows from the volumes obtained by intersecting the
+inward cones with the open unit ball, as in the Lean proof.
+
+For a regular prism, suppose the origin is on a cap of its
+inscribed cylinder. Equality in the cap estimate forces a coordinate
+axis. If it is also on a side of the prism, equality in the
+transverse bound forces the horizontal centre to the corner of the
+admissible square. If \(e,f\) are the two near-wall outward normals,
+the centreward outward edge normal is \(-(e+f)/\sqrt2\). Its angle
+with \(e\) is \(3\pi/4\) (Figure~\ref{fig:critical}); this forces
+\(8\mid m\), including odd \(m\) in the exclusion.
+If \(8\nmid m\), then a prism touching a cap has all side
+constraints strict, so it supplies the open inward cap hemisphere.
+If it does not touch a cap, its inscribed cylinder supplies at least
+an open hemisphere. Two open hemispheres can be disjoint only if
+their outward unit normals \(u,v\) are antipodal: otherwise
+\(-(u+v)\) points into both. Three pairwise disjoint open hemispheres
+are impossible.
+
+For the four-piece witness use the two columns of
+Section~\ref{sec:height} at vertical centres \(\pm\rhoh/2\).
+For \(m\ge4\), the circumradius is
+\(\rho/\cos(\pi/m)\le\sqrt2\rho\le\rhoh\), so two prisms can be
+stacked at the same horizontal centre. For \(m=3\), choose the
+canonical horizontal coordinates with a vertical side \(x=\rho\).
+The three side inequalities give
+\(-2\rho\le x\pm y\le11\rho/4\).
+For example the sides \(-x/2\pm \sqrt3\,y/2\le\rho\) imply
+\(x\ge-2\rho\) and \(|y|\le\sqrt3\rho\), which gives the upper
+bounds with \(x\le\rho\) and \(\sqrt3\le7/4\). For the lower bound
+on \(x\pm y\), use \(x\ge-2\rho\) when \(\pm y\ge0\), and use
+\(x\pm\sqrt3\,y\ge-2\rho\) when \(\pm y<0\).
+After rotation by \(-45^\circ\) and translation by
+\((-\rho/4,\rho/4)\), the transformed horizontal coordinates have
+absolute values bounded by \(17\rho/10\le\rhoh\):
+use \(7/10\le\sqrt2/2\le17/24\) in the two bounds on \(x\pm y\).
+The prisms then stack at vertical centres \(\pm\rhoh/2\).
+\end{proof}
+\begin{figure}[tbp]
+\centering\input{cyl8_fig_critical_capacity.tex}
+\caption{The four-piece construction at \(\rho=1\).
+(a) Horizontal slice \(0<|z|<\rhoh\), with octagons in solid lines
+and inscribed circles dotted. The dashed diagonal separates the
+columns. At the upper-right centre, \(e=(1,0)\) and
+\(w=-(1,1)/\sqrt2\) show the signed wall and centreward normals.
+(b) The slice \(x=y\), in coordinates \(t=(x+y)/\sqrt2,z\).
+The four dots are piece centres. The figure shows the witness and
+normal directions; the upper bound uses the direction argument.}
+\label{fig:critical}
+\end{figure}
+
+\begin{consequence}\label{cor:critical}
+At \(L=\rhoh\), every regular \(m\)-gonal prism and the cylinder satisfy
+\(\smin2=2\rhoh\). For the cylinder and \(8\mid m\) the same edge is
+optimal for three and four copies.
+\end{consequence}
+The lower bound is the two-piece inscribed-cylinder bound from
+Section~\ref{sec:height}; the constructions follow from
+Theorem~\ref{thm:e}. There is no extension of the critical two-piece
+classification to other heights implicit in this corollary.
+
+\input{cyl8_capacity_regimes.tex}
+
+\section{A two-piece bound for orders divisible by four but not eight}
+\label{sec:non-eight}
+The dichotomy at \(L=H\) concerns capacity. For the two-piece size
+above that height, a related upright construction gives bounds for
+orders not divisible by eight. Write
+\[
+ s_{\rm col}=\rho\bigl(2+\sqrt{2}\sec(\pi/m)\bigr).
+\]
+For a regular \(m\)-gonal prism with \(m\equiv4\pmod 8\) and
+\(H\le L\le s_{\rm col}\), one has
+\[
+ 2H\ \le\ s_2(L)\ \le\ \min\{2L,s_{\rm col}\}.
+\]
+Indeed, the lower bound is the inscribed-cylinder truncation used in
+Section~\ref{sec:height}. Orient the prism upright with horizontal
+side normals along both coordinate axes. Because \(m/4\) is odd,
+one of the side normals makes the angle \(\theta=\pi/4-\pi/m\)
+with the positive \(x\)-axis. For two identically oriented prisms
+take horizontal centres \(\pm(c,c)\), where
+\(c=\rho/(\cos\theta+\sin\theta)\), and take both vertical centres
+at zero. In the direction of this side normal each prism has
+support radius \(\rho\) by central symmetry, and the centre
+projections are \(\pm\rho\). The plane through the origin with
+this normal separates their interiors. The horizontal extent
+of their union in each coordinate is \(2(\rho+c)=s_{\rm col}\),
+and the vertical extent is \(L\). The alternative vertical stack
+fits in a cube of side \(2L\) since \(L\ge H>\rho\).
+
+The gap between the bounds is at most
+\(s_{\rm col}-2H=\sqrt{2}\rho\bigl(\sec(\pi/m)-1\bigr)
+=O(\rho/m^2)\). In particular, on the common height interval
+\([H,2H]\) this bounds the difference from the circular-cylinder
+two-piece optimum. The construction and estimate are proved here
+on paper; this comparison alone does not assert equality.
+Section~\ref{sec:wk-extension} proves exact formulas in its stated
+regimes, which cover the orders \(m\equiv4\pmod8\) with \(m\ge12\).
+
+
+
+\section{Transfer from the planar square problem}\label{sec:wk-extension}
+The cylinder comparison above uses the original height
+\(H=(1+1/\sqrt2)\rho\). Here the base itself determines a possibly
+different height \(K\) at the two-piece optimum. The two heights agree
+for \(8\mid m\); the conclusion at the fixed height \(H\) in
+Theorem~\ref{thm:e} remains a separate statement for all \(m\ge3\).
+Likewise, the previous explicit upper bound for \(m\equiv4\pmod8\)
+was derived without the planar transfer; the exact results below
+decide its range of equality when their stated hypotheses apply.
+We use normalized lengths with \(\rho=1\) throughout this section.
+
+\input{cyl8_wk_integrated_body.tex}
+
+\section{Scope of the Lean verification}\label{sec:scope}
+{\raggedright
+The two-piece regimes and short plateau are checked in
+\module{Cyl8Main}, \module{Cyl8ShortPlateau}, and \module{Cyl8Fourth}.
+The upright bound and longer-height equality use
+\module{Cyl8UprightMain}, \module{Cyl8EqualityClass}, and
+\module{Cyl8FreePolygon}. For capacity,
+\module{Cyl8CriticalCapacity} treats the circular and divisible-by-eight
+cases; \module{Cyl8CriticalNon8} covers the other upper bounds.
+The compiled union theorem, in \module{Cyl8CriticalRegular}, is\par}
+\begin{center}\texttt{cyl8\_critical\_regular\_capacity}.\end{center}
+It includes explicit equivalences for both kinds of motion. The cylinder existence witnesses use rotations
+and translations. The module
+\module{Cyl8MediumCapacity} gives the general upper bound at \(2L\)
+for \(0<L<H\), and the cylinder and \(4\mid m\) equivalences for
+\(\rho\le L<H\), using rotation-reflection placements. The two-piece
+constructions in those equivalences require only proper motions.
+The bound of two at \(2H\) for \(L>H\) is the existing
+\module{Cyl8EqualityClass} result, not a claim about the optimum
+\(s=L\) in the fourth regime. The short-regime capacities at the two-piece optimum are
+checked in \module{Cyl8ShortCapacity}. The criterion for circles
+and regular prisms with \(4\mid m\) is \(nL\le 2\rho\), with or
+without reflections. The declarations are \texttt{cyl8\_short\_capacity\_upper},
+\texttt{cyl8\_short\_cylinder\_capacity}, and
+\texttt{cyl8\_short\_prism4\_capacity}.
+
+\paragraph{Fourth regime.}
+The axis classification is checked by \module{Cyl8FourthOrientation}. The
+fourth-regime capacity is checked in \module{Cyl8FourthCapacity}.
+It combines the common-axis and projected-separation results with
+the planar three-point exclusion. It proves capacity two on the closed interval \(2H\le L\le T\)
+for the circular cylinder and the \(8\mid m\) prisms, with or
+without reflections. The final row of Table~\ref{tab:capacity-regimes}
+lists \(2H<L\) so that the rows do not overlap. The upper-bound
+declaration \texttt{cyl8\_fourth\_capacity\_upper} and its specializations
+\texttt{cyl8\_fourth\_cylinder\_capacity} and
+\texttt{cyl8\_fourth\_prism\_capacity} are included in the audit.
+The additional-order sufficient interval in
+\S\ref{sec:capacity-regimes} is checked by \module{Cyl8AdditionalOrders}. The two-piece bound in
+Section~\ref{sec:non-eight} is proved on paper. The full-height one-cylinder formula
+is checked by \texttt{cyl8\_cylinder\_single\_all\_heights}.
+
+\paragraph{Planar formulas and spatial transfer.}
+For Section~\ref{sec:wk-extension}, the formal checks include
+the planar support formula and attainment of \(K\), the complete
+regular-polygon formula for \(W\), and the normalized transfer
+of the minimum side and capacity. The corresponding final theorem,
+\texttt{P3Cyl8NProfile15y.transfer\_minimum\_and\_capacity}, uses
+the actual planar minima, a closed convex base between the concentric
+unit and radius-\(1.09\) discs, and \(K\le1.763\).
+This is wider than the \(K\le1.74\) range of the general paper
+statement (Theorem~\ref{thm:wk-transfer}); the paper treats the
+regular nonagon separately in Section~\ref{sec:wk-nonagon}.
+The physical theorem \module{P3Cyl8NRegularAll15z} specializes the
+transfer to unit-edge regular prisms at every \(m\ge8\), for
+\(W(m)\le L/\rho\le 2\sqrt{2+\sqrt3}\). It gives the optimum and
+capacity for proper motions and for motions allowing reflections.
+It uses the attained planar \(K\) and proves \(K<1.763\) throughout.
+The explicit table and its physical consequence are combined in
+\module{P3Cyl8NAllClosed15t}. Its planar statements certify the
+closed formulas for \(W\) and \(K\) and their attainment at every
+\(m\ge8\). The physical statement uses those formulas directly.
+It establishes the minimum side and capacity for both motion
+classes, but does not classify all minimizing orientations.
+
+\begin{inlinetable}
+\centering\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.74\linewidth}@{}}
+\toprule
+Result & Lean entry points and paper proof \\
+\midrule
+A: side regimes &
+\module{Cyl8Main}, \module{Cyl8Fourth}, and
+\module{Cyl8ShortPlateau} for the additional \(4\mid m\) cases.
+The paper proves the bounds using Sections~\ref{sec:width},
+\ref{sec:height}, and Appendix~\ref{app:centre}. \\
+B: short plateau &
+\module{Cyl8ShortPlateau}; the stack and the one-cylinder
+lower bound are given in Sections~\ref{sec:height} and~\ref{sec:width}. \\
+C: upright geometry &
+Direct paper proof in Section~\ref{sec:rigid};
+\module{Cyl8UprightMain} checks the upright divisibility condition. \\
+D: \(L>H\) rigidity &
+\module{Cyl8EqualityClass}, \module{Cyl8FreePolygon};
+the paper uses the centre bounds in the appendix. \\
+E: critical capacity &
+\module{Cyl8CriticalCapacity}, \module{Cyl8CriticalRegular};
+the paper uses the closed centre bounds and the rim argument. \\
+Capacity rows 1--6 &
+\module{Cyl8ShortCapacity} (1--2), \module{Cyl8MediumCapacity} (3),
+E and D (4--5), \module{Cyl8FourthCapacity} (6). \\
+Section~\ref{sec:wk-extension}: transfer &
+The planar \(K\) minimum and the regular-polygon \(W\) formula
+are formally checked. The normalized Lean transfer for \(K\le1.763\)
+proves the side and capacity profile (including equality at \(L=K\)) for both classes of
+motion. Module \module{P3Cyl8NAllClosed15t} verifies the exact \(W,K\) table
+and specializes the profile to unit-edge prisms at every \(m\ge8\).
+Uniqueness of the minimizing angle in individual planar arguments
+is not part of the verification. \\
+Paper only &
+The general attainment argument beyond the named formalizations,
+Section~\ref{sec:non-eight}, and the individual planar uniqueness arguments.
+Section~\ref{sec:setting} identifies overlap with earlier results. \\
+\bottomrule
+\end{tabular}
+\caption{Scope of the Lean and paper arguments.}
+\label{tab:formal-scope}
+\end{inlinetable}
+
+The declaration names and the development-machine verification record
+are documented in the accompanying source files.
+Noncritical heights outside the stated regimes,
+including exact two-cylinder sizes for \(L>T\), are not resolved here.
+Appendix~\ref{app:centre} derives the centre and contact statements
+and proves the two scalar inequalities used there. Source anchors are recorded separately
+in the repository:
+\begin{center}\texttt{cyl8\_formal\_sources.tsv}.\end{center}
+Figure~\ref{fig:height-regimes} shows the regime diagram. The bibliography identifies the
+primary sources compared here and does not constitute a comprehensive
+literature search. The author-side replay on the same computer rebuilt
+all 181 project modules into an empty output directory, reusing only
+the pinned external dependency outputs. The integrated audit found
+only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} in each of the 34 declarations, with no
+\texttt{sorryAx}. The accompanying source table and replay evidence
+give the exact source checksums and declaration names. This was not a
+third-party build or a rebuild of the external libraries.
+
+\appendix
+\input{cyl8_appendix_centre.tex}
+
+\begin{thebibliography}{9}
+\bibitem{paperii}
+A.~Zarzuelo Urdiales,
+\emph{Width, facet and ball bounds: thirty optimal packings of prisms,
+tetrahedra, octahedra and four-dimensional polytopes, with proofs checked
+in Lean}. Paper II, 8 November 2026; revised 10 November 2026.
+\href{https://github.com/alejandrozu/platonic-packing/blob/72b5630ca95026f60afc569935fd732c0fdb9a9e/docs/papers/II-width-ball/width-ball.tex#L511-L658}
+{section on prisms in the fixed source revision}.
+\bibitem{ptwo}
+H.~Nakano, \emph{Two prisms or antiprisms in a cube: the open cases of
+the centre argument, and twelve more}. Preprint, revised 14 December
+2026.
+\href{https://raw.githubusercontent.com/konoha-ily2/packing-optimality-certificates/v1.4.2/paper/p2.pdf}
+{Manuscript PDF in version 1.4.2}.
+\bibitem{friedman}
+E.~Friedman, \emph{Problem of the Month: Cylinders in Cubes}, October
+2012.
+\href{https://erich-friedman.github.io/mathmagic/1012.html}{Math Magic problem page}.
+\bibitem{morr}
+S.~Morr, \emph{Split Packing: An Algorithm for Packing Circles with up
+to Critical Density}. Master's thesis, TU Braunschweig, 2016.
+\href{https://blinry.org/split-packing/split-packing.pdf#page=62}
+{Section~5.3, Corollary~2}.
+\bibitem{becker}
+A.~T. Becker, S.~P. Fekete, P.~Keldenich, S.~Morr, and C.~Scheffer,
+\emph{Packing Geometric Objects with Optimal Worst-Case Density
+(Multimedia Exposition)}. SoCG 2019, LIPIcs 129, 63:1--63:6.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2019.63}{doi:10.4230/LIPIcs.SoCG.2019.63}.
+\bibitem{jerrard}
+R.~Jerrard, J.~Schneider, R.~Smallberg, and J.~Wetzel,
+\emph{Straw in a Box}. The College Mathematics Journal 37(2) (2006),
+93--102.
+\href{https://doi.org/10.1080/07468342.2006.11922171}{doi:10.1080/07468342.2006.11922171}.
+\bibitem{stoyan}
+Y.~Stoyan, G.~Yaskov, and A.~Chuhai,
+\emph{Optimized packing of arbitrarily oriented cylinders into a cuboid}.
+International Transactions in Operational Research (2026).
+\href{https://doi.org/10.1111/itor.70275}{doi:10.1111/itor.70275}.
+\end{thebibliography}
+\end{document}
+
+

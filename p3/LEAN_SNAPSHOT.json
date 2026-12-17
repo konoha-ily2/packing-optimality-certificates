@@ -1,0 +1,924 @@
+{
+  "axioms_audit": [
+    "PackLean.TS1.cyl8_critical_regular_capacity",
+    "PackLean.TS1.cyl8_critical_prism_two_three",
+    "PackLean.TS1.cyl8_critical_prism_two_ge_four",
+    "PackLean.TS1.cyl8_critical_non8_count",
+    "PackLean.TS1.cyl8_critical_prism_count",
+    "PackLean.TS1.cyl8_medium_count",
+    "PackLean.TS1.cyl8_medium_cylinder_count",
+    "PackLean.TS1.cyl8_medium_prism4_count",
+    "PackLean.TS1.cyl8_short_capacity_upper",
+    "PackLean.TS1.cyl8_short_cylinder_capacity",
+    "PackLean.TS1.cyl8_short_prism4_capacity",
+    "PackLean.TS1.cyl8_fourth_capacity_upper",
+    "PackLean.TS1.cyl8_fourth_cylinder_capacity",
+    "PackLean.TS1.cyl8_fourth_prism_capacity",
+    "PackLean.TS1.cyl8_cylinder_single_all_heights",
+    "PackLean.TS1.cyl8_additional_prism_capacity",
+    "Cyl8Planar.planar_support_formula_proper_and_all",
+    "Cyl8Planar.regular_wall_W_all_orders",
+    "P3Cyl8NExact15u.two_copy_exact_minima",
+    "P3Cyl8NPlacementFull.origin_affine_of_least_fitsFamily",
+    "P3Cyl8NCapacity15s.middle_capacity_upper",
+    "P3Cyl8NCapacity15s.final_capacity_upper",
+    "P3Cyl8NShortCapacity15x.short_capacity_upper",
+    "P3Cyl8NNonagonModel15v.wallBase_K_upper",
+    "P3Cyl8NCritical15w.critical_capacity_upper",
+    "P3Cyl8NProfile15y.transfer_minimum_and_capacity",
+    "P3Cyl8NNonagonSpec15v.normalized_nonagon_minima",
+    "P3Cyl8NEvenClosed15t.even_planar_closed",
+    "P3Cyl8NEvenClosed15t.physical_even_closed_minimum_and_capacity",
+    "P3Cyl8NFacetFold15t.nonagon_planar_minimum_closed",
+    "P3Cyl8NFacetFold15t.physical_nonagon_closed_minimum_and_capacity",
+    "P3Cyl8NAllClosed15t.regular_closed_K_least",
+    "P3Cyl8NAllClosed15t.regular_closed_planar_formulae",
+    "P3Cyl8NAllClosed15t.physical_regular_closed_minimum_and_capacity"
+  ],
+  "head_at_capture": "da27036cdd2a40d1ce4e27ea92152681404813a0",
+  "historical_base_modules": 106,
+  "internal_graph": {
+    "PackLean.AxiomAudit": [
+      "Lean"
+    ],
+    "PackLean.D16.Core": [
+      "PackLean.D28.Core"
+    ],
+    "PackLean.D16.CoverCore": [
+      "PackLean.D16.Core"
+    ],
+    "PackLean.D28.Core": [],
+    "PackLean.Formal.BoxTree": [
+      "Mathlib"
+    ],
+    "PackLean.Formal.Charts": [
+      "PackLean.Formal.PolyLP",
+      "PackLean.Formal.QuadSem"
+    ],
+    "PackLean.Formal.CoverTreeG": [
+      "Mathlib",
+      "PackLean.D16.Core",
+      "PackLean.Formal.QuadSem"
+    ],
+    "PackLean.Formal.CubinoctLP": [
+      "PackLean.Formal.Proper"
+    ],
+    "PackLean.Formal.FarAccept": [
+      "PackLean.Formal.PolyLP",
+      "PackLean.Formal.QuadSem"
+    ],
+    "PackLean.Formal.FarG": [
+      "PackLean.Formal.FarAccept",
+      "PackLean.Formal.CoverTreeG",
+      "PackLean.Formal.Orbit",
+      "PackLean.Formal.Charts"
+    ],
+    "PackLean.Formal.FieldSem": [
+      "Mathlib",
+      "PackLean.D28.Core",
+      "PackLean.AxiomAudit"
+    ],
+    "PackLean.Formal.LocalG": [
+      "PackLean.Formal.FarG"
+    ],
+    "PackLean.Formal.Orbit": [
+      "PackLean.Formal.PolyLP"
+    ],
+    "PackLean.Formal.PolyLP": [
+      "PackLean.Formal.CubinoctLP",
+      "PackLean.Formal.Polytope"
+    ],
+    "PackLean.Formal.PolySem": [
+      "Mathlib",
+      "PackLean.D16.CoverCore"
+    ],
+    "PackLean.Formal.PolySemG": [
+      "PackLean.Formal.PolySem",
+      "PackLean.Formal.FieldSem"
+    ],
+    "PackLean.Formal.Polytope": [
+      "Mathlib",
+      "PackLean.Formal.FieldSem",
+      "PackLean.Formal.Spec",
+      "PackLean.AxiomAudit"
+    ],
+    "PackLean.Formal.Proper": [
+      "PackLean.Formal.Spec"
+    ],
+    "PackLean.Formal.QuadSem": [
+      "PackLean.Formal.PolySemG"
+    ],
+    "PackLean.Formal.Refl": [
+      "PackLean.Formal.Spec"
+    ],
+    "PackLean.Formal.Spec": [
+      "Mathlib"
+    ],
+    "PackLean.Formal.UpperG": [
+      "PackLean.Formal.LocalG",
+      "PackLean.AxiomAudit"
+    ],
+    "PackLean.NS5L.Anti": [
+      "PackLean.NS5L.TreeGen",
+      "PackLean.NS5L.TypeM"
+    ],
+    "PackLean.NS5L.AntiVert": [
+      "PackLean.NS5L.Anti"
+    ],
+    "PackLean.NS5L.Ap12PlateauUpper": [
+      "PackLean.NS5L.HullEq",
+      "PackLean.NS5L.StackUpper"
+    ],
+    "PackLean.NS5L.CapIneq": [
+      "Mathlib"
+    ],
+    "PackLean.NS5L.Centre": [
+      "PackLean.NS5L.Spec",
+      "PackLean.NS5L.CapIneq",
+      "PackLean.Formal.CubinoctLP"
+    ],
+    "PackLean.NS5L.Core": [],
+    "PackLean.NS5L.FaceSound": [
+      "PackLean.NS5L.Orbit",
+      "PackLean.NS5L.Core"
+    ],
+    "PackLean.NS5L.HullEq": [
+      "PackLean.NS5L.AntiVert"
+    ],
+    "PackLean.NS5L.IvPoly": [
+      "PackLean.NS5L.Core"
+    ],
+    "PackLean.NS5L.IvPolySound": [
+      "PackLean.NS5L.IvPoly",
+      "PackLean.NS5L.FaceSound"
+    ],
+    "PackLean.NS5L.LocCore": [
+      "PackLean.NS5L.IvPoly"
+    ],
+    "PackLean.NS5L.LocSound": [
+      "PackLean.NS5L.LocCore",
+      "PackLean.NS5L.IvPolySound",
+      "PackLean.Formal.BoxTree"
+    ],
+    "PackLean.NS5L.Mirror": [
+      "PackLean.NS5L.Orbit",
+      "PackLean.Formal.Refl"
+    ],
+    "PackLean.NS5L.Orbit": [
+      "PackLean.NS5L.Centre",
+      "PackLean.Formal.UpperG"
+    ],
+    "PackLean.NS5L.Pent": [
+      "PackLean.NS5L.Centre"
+    ],
+    "PackLean.NS5L.PolyBound": [
+      "Mathlib"
+    ],
+    "PackLean.NS5L.Pr3Loc": [
+      "PackLean.NS5L.LocSound",
+      "PackLean.NS5L.Pr3Root",
+      "PackLean.NS5L.Pr3LocD.Run"
+    ],
+    "PackLean.NS5L.Pr3LocD.Cfg": [
+      "PackLean.NS5L.LocCore"
+    ],
+    "PackLean.NS5L.Pr3LocD.Poly": [
+      "PackLean.NS5L.LocCore"
+    ],
+    "PackLean.NS5L.Pr3LocD.Run": [
+      "PackLean.NS5L.Pr3LocD.Poly",
+      "PackLean.NS5L.Pr3LocD.Cfg",
+      "PackLean.NS5L.Pr3LocD.Toks"
+    ],
+    "PackLean.NS5L.Pr3LocD.Toks": [
+      "PackLean.NS5L.LocCore"
+    ],
+    "PackLean.NS5L.Pr3NearD.Zero": [
+      "PackLean.NS5L.Pr3Root"
+    ],
+    "PackLean.NS5L.Pr3Root": [
+      "PackLean.NS5L.SpecPr3",
+      "PackLean.NS5L.PolyBound"
+    ],
+    "PackLean.NS5L.Pr3Upper": [
+      "PackLean.NS5L.Pr3Loc",
+      "PackLean.NS5L.Pr3NearD.Zero",
+      "PackLean.NS5L.Pr3UpperD",
+      "PackLean.NS5L.StackUpper",
+      "PackLean.NS5L.Pt3"
+    ],
+    "PackLean.NS5L.Pr3UpperD": [
+      "PackLean.NS5L.IvPoly",
+      "PackLean.NS5L.Pr3LocD.Poly"
+    ],
+    "PackLean.NS5L.Pr5Upper": [
+      "PackLean.NS5L.Pent",
+      "PackLean.NS5L.Mirror",
+      "PackLean.Formal.UpperG"
+    ],
+    "PackLean.NS5L.Pr5l3PlateauUpper": [
+      "PackLean.NS5L.Ap12PlateauUpper",
+      "PackLean.NS5L.Pr5Upper"
+    ],
+    "PackLean.NS5L.Pt3": [
+      "PackLean.NS5L.Spec"
+    ],
+    "PackLean.NS5L.PtOk": [
+      "PackLean.NS5L.Pent"
+    ],
+    "PackLean.NS5L.Spec": [
+      "Mathlib",
+      "PackLean.Formal.Spec"
+    ],
+    "PackLean.NS5L.SpecPr3": [
+      "PackLean.NS5L.Spec"
+    ],
+    "PackLean.NS5L.StackUpper": [
+      "PackLean.NS5L.Pr5Upper"
+    ],
+    "PackLean.NS5L.Sym": [
+      "PackLean.NS5L.TreeSound",
+      "PackLean.Formal.Orbit",
+      "PackLean.Formal.UpperG"
+    ],
+    "PackLean.NS5L.Tree": [
+      "PackLean.NS5L.Core"
+    ],
+    "PackLean.NS5L.TreeGen": [
+      "PackLean.NS5L.Sym"
+    ],
+    "PackLean.NS5L.TreeSound": [
+      "PackLean.NS5L.FaceSound",
+      "PackLean.NS5L.Tree",
+      "PackLean.Formal.BoxTree",
+      "PackLean.Formal.Charts"
+    ],
+    "PackLean.NS5L.TypeM": [
+      "PackLean.NS5L.Sym",
+      "PackLean.NS5L.Mirror",
+      "PackLean.NS5L.PtOk"
+    ],
+    "PackLean.TS1.CapDisc": [
+      "PackLean.TS1.CapKappa",
+      "PackLean.NS5L.Anti"
+    ],
+    "PackLean.TS1.CapKappa": [
+      "Mathlib"
+    ],
+    "PackLean.TS1.Cyl8AdditionalOrders": [
+      "PackLean.TS1.Cyl8FourthCapacity",
+      "PackLean.NS5L.HullEq"
+    ],
+    "PackLean.TS1.Cyl8AngleIndex": [
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex",
+      "PackLean.TS1.Cyl8Corner"
+    ],
+    "PackLean.TS1.Cyl8Audit": [
+      "PackLean.TS1.Cyl8Plateau",
+      "PackLean.TS1.Cyl8ShortPlateau"
+    ],
+    "PackLean.TS1.Cyl8AxisSupport": [
+      "PackLean.TS1.Cyl8FreeRay",
+      "PackLean.TS1.Cyl8TwoInward"
+    ],
+    "PackLean.TS1.Cyl8CapContact": [
+      "PackLean.TS1.Cyl8CapEquality",
+      "PackLean.TS1.Cyl8FreePair"
+    ],
+    "PackLean.TS1.Cyl8CapEquality": [
+      "PackLean.TS1.CapKappa"
+    ],
+    "PackLean.TS1.Cyl8Capacity": [
+      "Mathlib"
+    ],
+    "PackLean.TS1.Cyl8Corner": [
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Tactic"
+    ],
+    "PackLean.TS1.Cyl8CriticalCapacity": [
+      "PackLean.TS1.Cyl8Capacity",
+      "PackLean.TS1.Cyl8QuarterVolume",
+      "PackLean.TS1.Cyl8InwardQuarter",
+      "PackLean.TS1.Cyl8Plateau"
+    ],
+    "PackLean.TS1.Cyl8CriticalClosed": [
+      "PackLean.TS1.Cyl8FreePair"
+    ],
+    "PackLean.TS1.Cyl8CriticalNon8": [
+      "PackLean.TS1.Cyl8CriticalRim",
+      "PackLean.TS1.Cyl8InwardQuarter"
+    ],
+    "PackLean.TS1.Cyl8CriticalRegular": [
+      "PackLean.TS1.Cyl8CriticalCapacity",
+      "PackLean.TS1.Cyl8CriticalNon8",
+      "PackLean.TS1.Cyl8CriticalStack",
+      "PackLean.TS1.Cyl8CriticalTriangle"
+    ],
+    "PackLean.TS1.Cyl8CriticalRim": [
+      "PackLean.TS1.Cyl8CapContact",
+      "PackLean.TS1.Cyl8CriticalClosed",
+      "PackLean.TS1.Cyl8FreePolygon"
+    ],
+    "PackLean.TS1.Cyl8CriticalStack": [
+      "PackLean.NS5L.HullEq",
+      "PackLean.TS1.Cyl8Upper"
+    ],
+    "PackLean.TS1.Cyl8CriticalTriangle": [
+      "PackLean.NS5L.Pr3Upper",
+      "PackLean.NS5L.Pr5l3PlateauUpper",
+      "PackLean.TS1.Cyl8Upper"
+    ],
+    "PackLean.TS1.Cyl8EqualityClass": [
+      "PackLean.TS1.Cyl8FreeSameAxis",
+      "PackLean.TS1.Cyl8AxisSupport"
+    ],
+    "PackLean.TS1.Cyl8Fourth": [
+      "PackLean.TS1.Cyl8Main",
+      "PackLean.TS1.Cyl8FreeBox"
+    ],
+    "PackLean.TS1.Cyl8FourthCapacity": [
+      "PackLean.TS1.Cyl8FourthGeometry",
+      "PackLean.TS1.Cyl8FourthPlanar"
+    ],
+    "PackLean.TS1.Cyl8FourthGeometry": [
+      "PackLean.TS1.Cyl8FourthOrientation",
+      "PackLean.TS1.Cyl8FreePair",
+      "PackLean.TS1.Cyl8FreeRay",
+      "PackLean.TS1.Cyl8FourthSpan"
+    ],
+    "PackLean.TS1.Cyl8FourthOrientation": [
+      "PackLean.TS1.Cyl8Fourth"
+    ],
+    "PackLean.TS1.Cyl8FourthPlanar": [
+      "Mathlib",
+      "PackLean.AxiomAudit"
+    ],
+    "PackLean.TS1.Cyl8FourthSpan": [
+      "PackLean.TS1.Cyl8Fourth"
+    ],
+    "PackLean.TS1.Cyl8FreeBox": [
+      "PackLean.TS1.CylSide"
+    ],
+    "PackLean.TS1.Cyl8FreeEndpoint": [
+      "PackLean.TS1.CylSide"
+    ],
+    "PackLean.TS1.Cyl8FreePair": [
+      "PackLean.TS1.Cyl8FreeRigidity"
+    ],
+    "PackLean.TS1.Cyl8FreePolygon": [
+      "PackLean.NS5L.AntiVert",
+      "PackLean.TS1.Cyl8Main",
+      "PackLean.TS1.Cyl8EqualityClass",
+      "PackLean.TS1.Cyl8Support",
+      "PackLean.TS1.Cyl8AngleIndex"
+    ],
+    "PackLean.TS1.Cyl8FreeRay": [
+      "PackLean.TS1.Cyl8FreeRigidity"
+    ],
+    "PackLean.TS1.Cyl8FreeRigidity": [
+      "PackLean.TS1.Cyl8FreeEndpoint",
+      "PackLean.TS1.Cyl8FreeBox"
+    ],
+    "PackLean.TS1.Cyl8FreeSameAxis": [
+      "PackLean.TS1.Cyl8FreePair",
+      "PackLean.TS1.Cyl8FreeRay",
+      "PackLean.TS1.Cyl8TwoInward"
+    ],
+    "PackLean.TS1.Cyl8InwardQuarter": [
+      "PackLean.TS1.Cyl8CriticalClosed"
+    ],
+    "PackLean.TS1.Cyl8Lower": [
+      "PackLean.TS1.CylSide"
+    ],
+    "PackLean.TS1.Cyl8Main": [
+      "PackLean.TS1.Cyl8Upper"
+    ],
+    "PackLean.TS1.Cyl8MediumCapacity": [
+      "PackLean.TS1.Cyl8CriticalClosed",
+      "PackLean.TS1.Cyl8InwardQuarter",
+      "PackLean.TS1.Cyl8ShortPlateau"
+    ],
+    "PackLean.TS1.Cyl8Plateau": [
+      "PackLean.TS1.Cyl8Main"
+    ],
+    "PackLean.TS1.Cyl8QuarterVolume": [
+      "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+      "PackLean.Formal.Spec",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Reflection"
+    ],
+    "PackLean.TS1.Cyl8ShortCapacity": [
+      "PackLean.TS1.Cyl8ShortPlateau",
+      "PackLean.TS1.Cyl8ShortTilt",
+      "PackLean.TS1.Cyl8ShortLineGeometry",
+      "PackLean.TS1.Cyl8ShortIntervals"
+    ],
+    "PackLean.TS1.Cyl8ShortIntervals": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "PackLean.TS1.Cyl8ShortLineGeometry": [
+      "PackLean.TS1.Cyl8FourthGeometry"
+    ],
+    "PackLean.TS1.Cyl8ShortPlateau": [
+      "PackLean.TS1.Cyl8Main"
+    ],
+    "PackLean.TS1.Cyl8ShortTilt": [
+      "PackLean.TS1.Cyl8FourthGeometry"
+    ],
+    "PackLean.TS1.Cyl8SingleUpper": [
+      "PackLean.TS1.Cyl8Main"
+    ],
+    "PackLean.TS1.Cyl8Support": [
+      "PackLean.TS1.CylSide"
+    ],
+    "PackLean.TS1.Cyl8TwoInward": [
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Tactic"
+    ],
+    "PackLean.TS1.Cyl8Upper": [
+      "PackLean.TS1.Cyl8Lower"
+    ],
+    "PackLean.TS1.Cyl8Upright": [
+      "PackLean.TS1.CylSide",
+      "PackLean.TS1.Cyl8Corner"
+    ],
+    "PackLean.TS1.Cyl8UprightContact": [
+      "PackLean.TS1.Cyl8Upright"
+    ],
+    "PackLean.TS1.Cyl8UprightMain": [
+      "PackLean.TS1.Cyl8UprightContact",
+      "PackLean.TS1.Cyl8AngleIndex"
+    ],
+    "PackLean.TS1.CylEnd": [
+      "PackLean.TS1.CylTreeSound",
+      "PackLean.TS1.CylTree2K"
+    ],
+    "PackLean.TS1.CylKappa": [
+      "PackLean.TS1.CylEnd",
+      "PackLean.TS1.CylTree3K"
+    ],
+    "PackLean.TS1.CylSide": [
+      "PackLean.TS1.CylKappa",
+      "PackLean.TS1.CapDisc",
+      "PackLean.NS5L.StackUpper"
+    ],
+    "PackLean.TS1.CylTree": [],
+    "PackLean.TS1.CylTree2K": [
+      "PackLean.TS1.CylTree"
+    ],
+    "PackLean.TS1.CylTree3K": [
+      "PackLean.TS1.CylTree"
+    ],
+    "PackLean.TS1.CylTreeK": [
+      "PackLean.TS1.CylTree"
+    ],
+    "PackLean.TS1.CylTreeSound": [
+      "PackLean.TS1.CylTreeK",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Tactic"
+    ],
+    "cyl8n_planar_onecopy_stage15j_1217_astra": [
+      "cyl8n_planar_support_frames_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_regular_W_stage15j_1217_astra": [
+      "cyl8n_planar_onecopy_stage15j_1217_astra",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+    ],
+    "cyl8n_planar_support_compact_stage15d_1217_astra": [
+      "cyl8n_planar_support_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_support_facets_stage15d_1217_astra": [
+      "cyl8n_planar_support_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_support_frames_stage15d_1217_astra": [
+      "cyl8n_planar_support_compact_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_support_stage15d_1217_astra": [
+      "Mathlib.Analysis.LocallyConvex.Separation",
+      "Mathlib.Analysis.Normed.Group.Constructions",
+      "Mathlib.Tactic"
+    ],
+    "cyl8n_regular_K_four_stage15t_1217_astra": [
+      "cyl8n_regular_W_all_orders_stage15o_1217_astra"
+    ],
+    "cyl8n_regular_W_all_orders_stage15o_1217_astra": [
+      "cyl8n_regular_angular_width_stage15o_1217_astra",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+    ],
+    "cyl8n_regular_angular_width_stage15o_1217_astra": [
+      "cyl8n_regular_directional_support_stage15o_1217_astra"
+    ],
+    "cyl8n_regular_directional_support_stage15o_1217_astra": [
+      "cyl8n_planar_regular_W_stage15j_1217_astra"
+    ],
+    "p3_cyl8n_all_closed_stage15t_1217_astra": [
+      "p3_cyl8n_odd_physical_stage15t_1217_astra",
+      "p3_cyl8n_even_K_closed_stage15t_1217_astra",
+      "p3_cyl8n_physical_K_four_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_all_order_stage15z_1217_astra": [
+      "p3_cyl8n_octuple_stage15z_1217_astra",
+      "p3_cyl8n_small_physical_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_axis_range_15c5_astra": [
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_cap_15c_astra": [
+      "Mathlib"
+    ],
+    "p3_cyl8n_chart_15c4_astra": [
+      "p3_cyl8n_planar_15c3_astra"
+    ],
+    "p3_cyl8n_even_K_closed_stage15t_1217_astra": [
+      "p3_cyl8n_even_score_transport_1217_astra",
+      "p3_cyl8n_facet_fold_stage15t_1217_astra",
+      "p3_cyl8n_small_geometric_stage15z_1217_astra",
+      "p3_cyl8n_regular_transfer_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_even_folded_score_1217_astra": [
+      "p3_cyl8n_even_minimax_1217_astra",
+      "p3_cyl8n_even_wall_arcs_1217_astra",
+      "Mathlib.Analysis.Real.Pi.Bounds"
+    ],
+    "p3_cyl8n_even_minimax_1217_astra": [
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Tactic"
+    ],
+    "p3_cyl8n_even_score_transport_1217_astra": [
+      "p3_cyl8n_even_folded_score_1217_astra"
+    ],
+    "p3_cyl8n_even_wall_arcs_1217_astra": [
+      "cyl8n_regular_directional_support_stage15o_1217_astra"
+    ],
+    "p3_cyl8n_facet_fold_stage15t_1217_astra": [
+      "p3_cyl8n_facet_reduction_stage15t_1217_astra",
+      "p3_cyl8n_nonagon_angles_stage15t_1217_astra",
+      "p3_cyl8n_nonagon_capacity_stage15v_1217_astra"
+    ],
+    "p3_cyl8n_facet_reduction_stage15t_1217_astra": [
+      "p3_cyl8n_regular_large_stage15z_1217_astra",
+      "cyl8n_planar_support_facets_stage15d_1217_astra"
+    ],
+    "p3_cyl8n_folded_attainment_stage15t_1217_astra": [
+      "p3_cyl8n_facet_fold_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_folded_chambers_stage15t_1217_astra": [
+      "p3_cyl8n_facet_fold_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_motion_15c7_astra": [
+      "p3_cyl8n_axis_range_15c5_astra",
+      "p3_cyl8n_signedperm_15c6_astra"
+    ],
+    "p3_cyl8n_nonagon_K_stage15q_1217_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_cyl8n_nonagon_angles_stage15t_1217_astra": [
+      "p3_cyl8n_odd_scalar_stage15t_1217_astra",
+      "p3_cyl8n_nonagon_spec_stage15v_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_cap_stage15n_1217_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_cyl8n_nonagon_capacity_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_physical_stage15v_1217_astra",
+      "p3_cyl8n_stage15y_capacity_profile_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_chart_stage15n_1217_astra": [
+      "p3_cyl8n_chart_15c4_astra",
+      "p3_cyl8n_nonagon_cap_stage15n_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_physical_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_spec_stage15v_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_placement_stage15q_1217_astra": [
+      "p3_cyl8n_nonagon_K_stage15q_1217_astra",
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_nonagon_spec_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra",
+      "p3_cyl8n_stage15u_minima_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_placement_stage15q_1217_astra",
+      "cyl8n_regular_W_all_orders_stage15o_1217_astra",
+      "p3_cyl8n_stage15l_planar_bridge_1217_astra"
+    ],
+    "p3_cyl8n_octuple_stage15z_1217_astra": [
+      "p3_cyl8n_regular_transfer_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_odd_exact_stage15t_1217_astra": [
+      "p3_cyl8n_folded_chambers_stage15t_1217_astra",
+      "p3_cyl8n_folded_attainment_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_odd_physical_stage15t_1217_astra": [
+      "p3_cyl8n_odd_exact_stage15t_1217_astra",
+      "p3_cyl8n_all_order_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_odd_scalar_stage15t_1217_astra": [
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Tactic"
+    ],
+    "p3_cyl8n_physical_K_four_stage15t_1217_astra": [
+      "cyl8n_regular_K_four_stage15t_1217_astra",
+      "p3_cyl8n_all_order_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_planar_15c3_astra": [
+      "p3_cyl8n_support_15c2_astra"
+    ],
+    "p3_cyl8n_regular_large_stage15z_1217_astra": [
+      "p3_cyl8n_nonagon_capacity_stage15v_1217_astra",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+    ],
+    "p3_cyl8n_regular_physical_stage15z_1217_astra": [
+      "p3_cyl8n_regular_large_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_regular_transfer_stage15z_1217_astra": [
+      "p3_cyl8n_regular_physical_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_signedperm_15c6_astra": [
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_small_geometric_stage15z_1217_astra": [
+      "p3_cyl8n_small_scalar_stage15z_1217_astra",
+      "p3_cyl8n_regular_large_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_small_physical_stage15z_1217_astra": [
+      "p3_cyl8n_small_geometric_stage15z_1217_astra",
+      "p3_cyl8n_regular_transfer_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_small_scalar_stage15z_1217_astra": [
+      "cyl8n_regular_directional_support_stage15o_1217_astra",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Tactic"
+    ],
+    "p3_cyl8n_stage15e_side_1217_astra": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic"
+    ],
+    "p3_cyl8n_stage15f_side_wall_1217_astra": [
+      "p3_cyl8n_stage15e_side_1217_astra"
+    ],
+    "p3_cyl8n_stage15i_side_geom_1217_astra": [
+      "p3_cyl8n_support_15c2_astra",
+      "p3_cyl8n_stage15f_side_wall_1217_astra"
+    ],
+    "p3_cyl8n_stage15k_chart_origin_1217_astra": [
+      "p3_cyl8n_stage15i_side_geom_1217_astra",
+      "p3_cyl8n_axis_range_15c5_astra",
+      "Mathlib.Analysis.LocallyConvex.Separation",
+      "Mathlib.Analysis.InnerProductSpace.Dual"
+    ],
+    "p3_cyl8n_stage15l_planar_bridge_1217_astra": [
+      "p3_cyl8n_planar_15c3_astra",
+      "p3_cyl8n_stage15i_side_geom_1217_astra",
+      "cyl8n_planar_support_frames_stage15d_1217_astra"
+    ],
+    "p3_cyl8n_stage15m_upper_transfer_1217_astra": [
+      "PackLean.TS1.Cyl8Upper",
+      "cyl8n_planar_onecopy_stage15j_1217_astra"
+    ],
+    "p3_cyl8n_stage15p_affine_origin_1217_astra": [
+      "p3_cyl8n_stage15k_chart_origin_1217_astra",
+      "p3_cyl8n_motion_15c7_astra"
+    ],
+    "p3_cyl8n_stage15p_full_origin_1217_astra": [
+      "p3_cyl8n_stage15p_affine_origin_1217_astra",
+      "p3_cyl8n_nonagon_chart_stage15n_1217_astra",
+      "p3_cyl8n_stage15l_planar_bridge_1217_astra"
+    ],
+    "p3_cyl8n_stage15r_lower_transfer_1217_astra": [
+      "p3_cyl8n_stage15p_full_origin_1217_astra",
+      "PackLean.TS1.Cyl8Fourth"
+    ],
+    "p3_cyl8n_stage15s_capacity_upper_1217_astra": [
+      "PackLean.TS1.Cyl8FourthCapacity",
+      "p3_cyl8n_stage15p_full_origin_1217_astra"
+    ],
+    "p3_cyl8n_stage15u_minima_1217_astra": [
+      "p3_cyl8n_stage15r_lower_transfer_1217_astra",
+      "p3_cyl8n_stage15m_upper_transfer_1217_astra"
+    ],
+    "p3_cyl8n_stage15w_critical_dirs_1217_astra": [
+      "PackLean.TS1.Cyl8FourthGeometry",
+      "Mathlib.Tactic"
+    ],
+    "p3_cyl8n_stage15w_critical_upper_1217_astra": [
+      "p3_cyl8n_stage15w_critical_dirs_1217_astra",
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra"
+    ],
+    "p3_cyl8n_stage15x_short_capacity_1217_astra": [
+      "p3_cyl8n_stage15r_lower_transfer_1217_astra",
+      "PackLean.TS1.Cyl8InwardQuarter"
+    ],
+    "p3_cyl8n_stage15y_capacity_profile_1217_astra": [
+      "p3_cyl8n_stage15u_minima_1217_astra",
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra",
+      "p3_cyl8n_stage15x_short_capacity_1217_astra",
+      "p3_cyl8n_stage15w_critical_upper_1217_astra"
+    ],
+    "p3_cyl8n_support_15c2_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_single_cylinder_combined_1217_dot": [
+      "PackLean.TS1.Cyl8SingleUpper",
+      "p3_single_cylinder_lower_1217_dot"
+    ],
+    "p3_single_cylinder_lower_1217_dot": [
+      "PackLean.TS1.Cyl8Fourth"
+    ]
+  },
+  "manuscript": "P3 revised private candidate, 17 December 2026; integrated verification including Section 8.",
+  "project_modules": 114,
+  "raw_bytes": true,
+  "roots": [
+    "PackLean.AxiomAudit",
+    "PackLean.D16.Core",
+    "PackLean.D16.CoverCore",
+    "PackLean.D28.Core",
+    "PackLean.Formal.BoxTree",
+    "PackLean.Formal.Charts",
+    "PackLean.Formal.CoverTreeG",
+    "PackLean.Formal.CubinoctLP",
+    "PackLean.Formal.FarAccept",
+    "PackLean.Formal.FarG",
+    "PackLean.Formal.FieldSem",
+    "PackLean.Formal.LocalG",
+    "PackLean.Formal.Orbit",
+    "PackLean.Formal.PolyLP",
+    "PackLean.Formal.PolySem",
+    "PackLean.Formal.PolySemG",
+    "PackLean.Formal.Polytope",
+    "PackLean.Formal.Proper",
+    "PackLean.Formal.QuadSem",
+    "PackLean.Formal.Refl",
+    "PackLean.Formal.Spec",
+    "PackLean.Formal.UpperG",
+    "PackLean.NS5L.Anti",
+    "PackLean.NS5L.AntiVert",
+    "PackLean.NS5L.Ap12PlateauUpper",
+    "PackLean.NS5L.CapIneq",
+    "PackLean.NS5L.Centre",
+    "PackLean.NS5L.Core",
+    "PackLean.NS5L.FaceSound",
+    "PackLean.NS5L.HullEq",
+    "PackLean.NS5L.IvPoly",
+    "PackLean.NS5L.IvPolySound",
+    "PackLean.NS5L.LocCore",
+    "PackLean.NS5L.LocSound",
+    "PackLean.NS5L.Mirror",
+    "PackLean.NS5L.Orbit",
+    "PackLean.NS5L.Pent",
+    "PackLean.NS5L.PolyBound",
+    "PackLean.NS5L.Pr3Loc",
+    "PackLean.NS5L.Pr3LocD.Cfg",
+    "PackLean.NS5L.Pr3LocD.Poly",
+    "PackLean.NS5L.Pr3LocD.Run",
+    "PackLean.NS5L.Pr3LocD.Toks",
+    "PackLean.NS5L.Pr3NearD.Zero",
+    "PackLean.NS5L.Pr3Root",
+    "PackLean.NS5L.Pr3Upper",
+    "PackLean.NS5L.Pr3UpperD",
+    "PackLean.NS5L.Pr5Upper",
+    "PackLean.NS5L.Pr5l3PlateauUpper",
+    "PackLean.NS5L.Pt3",
+    "PackLean.NS5L.PtOk",
+    "PackLean.NS5L.Spec",
+    "PackLean.NS5L.SpecPr3",
+    "PackLean.NS5L.StackUpper",
+    "PackLean.NS5L.Sym",
+    "PackLean.NS5L.Tree",
+    "PackLean.NS5L.TreeGen",
+    "PackLean.NS5L.TreeSound",
+    "PackLean.NS5L.TypeM",
+    "PackLean.TS1.CapDisc",
+    "PackLean.TS1.CapKappa",
+    "PackLean.TS1.Cyl8AdditionalOrders",
+    "PackLean.TS1.Cyl8AngleIndex",
+    "PackLean.TS1.Cyl8Audit",
+    "PackLean.TS1.Cyl8AxisSupport",
+    "PackLean.TS1.Cyl8CapContact",
+    "PackLean.TS1.Cyl8CapEquality",
+    "PackLean.TS1.Cyl8Capacity",
+    "PackLean.TS1.Cyl8Corner",
+    "PackLean.TS1.Cyl8CriticalCapacity",
+    "PackLean.TS1.Cyl8CriticalClosed",
+    "PackLean.TS1.Cyl8CriticalNon8",
+    "PackLean.TS1.Cyl8CriticalRegular",
+    "PackLean.TS1.Cyl8CriticalRim",
+    "PackLean.TS1.Cyl8CriticalStack",
+    "PackLean.TS1.Cyl8CriticalTriangle",
+    "PackLean.TS1.Cyl8EqualityClass",
+    "PackLean.TS1.Cyl8Fourth",
+    "PackLean.TS1.Cyl8FourthCapacity",
+    "PackLean.TS1.Cyl8FourthGeometry",
+    "PackLean.TS1.Cyl8FourthOrientation",
+    "PackLean.TS1.Cyl8FourthPlanar",
+    "PackLean.TS1.Cyl8FourthSpan",
+    "PackLean.TS1.Cyl8FreeBox",
+    "PackLean.TS1.Cyl8FreeEndpoint",
+    "PackLean.TS1.Cyl8FreePair",
+    "PackLean.TS1.Cyl8FreePolygon",
+    "PackLean.TS1.Cyl8FreeRay",
+    "PackLean.TS1.Cyl8FreeRigidity",
+    "PackLean.TS1.Cyl8FreeSameAxis",
+    "PackLean.TS1.Cyl8InwardQuarter",
+    "PackLean.TS1.Cyl8Lower",
+    "PackLean.TS1.Cyl8Main",
+    "PackLean.TS1.Cyl8MediumCapacity",
+    "PackLean.TS1.Cyl8Plateau",
+    "PackLean.TS1.Cyl8QuarterVolume",
+    "PackLean.TS1.Cyl8ShortCapacity",
+    "PackLean.TS1.Cyl8ShortIntervals",
+    "PackLean.TS1.Cyl8ShortLineGeometry",
+    "PackLean.TS1.Cyl8ShortPlateau",
+    "PackLean.TS1.Cyl8ShortTilt",
+    "PackLean.TS1.Cyl8SingleUpper",
+    "PackLean.TS1.Cyl8Support",
+    "PackLean.TS1.Cyl8TwoInward",
+    "PackLean.TS1.Cyl8Upper",
+    "PackLean.TS1.Cyl8Upright",
+    "PackLean.TS1.Cyl8UprightContact",
+    "PackLean.TS1.Cyl8UprightMain",
+    "PackLean.TS1.CylEnd",
+    "PackLean.TS1.CylKappa",
+    "PackLean.TS1.CylSide",
+    "PackLean.TS1.CylTree",
+    "PackLean.TS1.CylTree2K",
+    "PackLean.TS1.CylTree3K",
+    "PackLean.TS1.CylTreeK",
+    "PackLean.TS1.CylTreeSound",
+    "cyl8n_planar_onecopy_stage15j_1217_astra",
+    "cyl8n_planar_regular_W_stage15j_1217_astra",
+    "cyl8n_planar_support_compact_stage15d_1217_astra",
+    "cyl8n_planar_support_facets_stage15d_1217_astra",
+    "cyl8n_planar_support_frames_stage15d_1217_astra",
+    "cyl8n_planar_support_stage15d_1217_astra",
+    "cyl8n_regular_K_four_stage15t_1217_astra",
+    "cyl8n_regular_W_all_orders_stage15o_1217_astra",
+    "cyl8n_regular_angular_width_stage15o_1217_astra",
+    "cyl8n_regular_directional_support_stage15o_1217_astra",
+    "p3_cyl8n_all_closed_stage15t_1217_astra",
+    "p3_cyl8n_all_order_stage15z_1217_astra",
+    "p3_cyl8n_axis_range_15c5_astra",
+    "p3_cyl8n_cap_15c_astra",
+    "p3_cyl8n_chart_15c4_astra",
+    "p3_cyl8n_even_K_closed_stage15t_1217_astra",
+    "p3_cyl8n_even_folded_score_1217_astra",
+    "p3_cyl8n_even_minimax_1217_astra",
+    "p3_cyl8n_even_score_transport_1217_astra",
+    "p3_cyl8n_even_wall_arcs_1217_astra",
+    "p3_cyl8n_facet_fold_stage15t_1217_astra",
+    "p3_cyl8n_facet_reduction_stage15t_1217_astra",
+    "p3_cyl8n_folded_attainment_stage15t_1217_astra",
+    "p3_cyl8n_folded_chambers_stage15t_1217_astra",
+    "p3_cyl8n_motion_15c7_astra",
+    "p3_cyl8n_nonagon_K_stage15q_1217_astra",
+    "p3_cyl8n_nonagon_angles_stage15t_1217_astra",
+    "p3_cyl8n_nonagon_cap_stage15n_1217_astra",
+    "p3_cyl8n_nonagon_capacity_stage15v_1217_astra",
+    "p3_cyl8n_nonagon_chart_stage15n_1217_astra",
+    "p3_cyl8n_nonagon_physical_stage15v_1217_astra",
+    "p3_cyl8n_nonagon_placement_stage15q_1217_astra",
+    "p3_cyl8n_nonagon_spec_stage15v_1217_astra",
+    "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra",
+    "p3_cyl8n_octuple_stage15z_1217_astra",
+    "p3_cyl8n_odd_exact_stage15t_1217_astra",
+    "p3_cyl8n_odd_physical_stage15t_1217_astra",
+    "p3_cyl8n_odd_scalar_stage15t_1217_astra",
+    "p3_cyl8n_physical_K_four_stage15t_1217_astra",
+    "p3_cyl8n_planar_15c3_astra",
+    "p3_cyl8n_regular_large_stage15z_1217_astra",
+    "p3_cyl8n_regular_physical_stage15z_1217_astra",
+    "p3_cyl8n_regular_transfer_stage15z_1217_astra",
+    "p3_cyl8n_signedperm_15c6_astra",
+    "p3_cyl8n_small_geometric_stage15z_1217_astra",
+    "p3_cyl8n_small_physical_stage15z_1217_astra",
+    "p3_cyl8n_small_scalar_stage15z_1217_astra",
+    "p3_cyl8n_stage15e_side_1217_astra",
+    "p3_cyl8n_stage15f_side_wall_1217_astra",
+    "p3_cyl8n_stage15i_side_geom_1217_astra",
+    "p3_cyl8n_stage15k_chart_origin_1217_astra",
+    "p3_cyl8n_stage15l_planar_bridge_1217_astra",
+    "p3_cyl8n_stage15m_upper_transfer_1217_astra",
+    "p3_cyl8n_stage15p_affine_origin_1217_astra",
+    "p3_cyl8n_stage15p_full_origin_1217_astra",
+    "p3_cyl8n_stage15r_lower_transfer_1217_astra",
+    "p3_cyl8n_stage15s_capacity_upper_1217_astra",
+    "p3_cyl8n_stage15u_minima_1217_astra",
+    "p3_cyl8n_stage15w_critical_dirs_1217_astra",
+    "p3_cyl8n_stage15w_critical_upper_1217_astra",
+    "p3_cyl8n_stage15x_short_capacity_1217_astra",
+    "p3_cyl8n_stage15y_capacity_profile_1217_astra",
+    "p3_cyl8n_support_15c2_astra",
+    "p3_single_cylinder_combined_1217_dot",
+    "p3_single_cylinder_lower_1217_dot"
+  ]
+}

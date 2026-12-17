@@ -1,0 +1,140 @@
+{
+  "baseline_count": 171,
+  "baseline_bundle_sha256": "b76923db3c57bfc8ef4a93de3149250c1a138ec19907aefdbec8309bd583dd49",
+  "baseline_cache": "14V + 40-file stage15 + audited even/nonagon 17-file replay reused; not from scratch",
+  "external_pins": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "packages": {
+      "mathlib": {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+        "cached_oleans": true
+      },
+      "plausible": {
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+        "cached_oleans": true
+      },
+      "LeanSearchClient": {
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+        "cached_oleans": true
+      },
+      "importGraph": {
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+        "cached_oleans": true
+      },
+      "proofwidgets": {
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+        "cached_oleans": true
+      },
+      "aesop": {
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+        "cached_oleans": true
+      },
+      "Qq": {
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+        "cached_oleans": true
+      },
+      "batteries": {
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+        "cached_oleans": true
+      },
+      "Cli": {
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+        "cached_oleans": false
+      }
+    },
+    "project_cache": false,
+    "external_cache": true
+  },
+  "roots": [
+    [
+      "p3_cyl8n_all_closed_stage15t_1217_astra",
+      "P3Cyl8NAllClosed15t.regular_closed_K_least"
+    ],
+    [
+      "p3_cyl8n_all_closed_stage15t_1217_astra",
+      "P3Cyl8NAllClosed15t.regular_closed_planar_formulae"
+    ],
+    [
+      "p3_cyl8n_all_closed_stage15t_1217_astra",
+      "P3Cyl8NAllClosed15t.physical_regular_closed_minimum_and_capacity"
+    ]
+  ],
+  "graph": {
+    "p3_cyl8n_folded_chambers_stage15t_1217_astra": [],
+    "p3_cyl8n_folded_attainment_stage15t_1217_astra": [],
+    "p3_cyl8n_odd_exact_stage15t_1217_astra": [
+      "p3_cyl8n_folded_chambers_stage15t_1217_astra",
+      "p3_cyl8n_folded_attainment_stage15t_1217_astra"
+    ],
+    "p3_cyl8n_octuple_stage15z_1217_astra": [],
+    "p3_cyl8n_small_physical_stage15z_1217_astra": [],
+    "p3_cyl8n_all_order_stage15z_1217_astra": [
+      "p3_cyl8n_octuple_stage15z_1217_astra",
+      "p3_cyl8n_small_physical_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_odd_physical_stage15t_1217_astra": [
+      "p3_cyl8n_odd_exact_stage15t_1217_astra",
+      "p3_cyl8n_all_order_stage15z_1217_astra"
+    ],
+    "cyl8n_regular_K_four_stage15t_1217_astra": [],
+    "p3_cyl8n_physical_K_four_stage15t_1217_astra": [
+      "cyl8n_regular_K_four_stage15t_1217_astra",
+      "p3_cyl8n_all_order_stage15z_1217_astra"
+    ],
+    "p3_cyl8n_all_closed_stage15t_1217_astra": [
+      "p3_cyl8n_odd_physical_stage15t_1217_astra",
+      "p3_cyl8n_physical_K_four_stage15t_1217_astra"
+    ]
+  },
+  "sources": {
+    "p3_cyl8n_folded_chambers_stage15t_1217_astra": {
+      "sha256": "39c2ad6892353548d99514f0f52a813d9f4bb659446f4a6622aa0ad74f10406d",
+      "path": "plan/codex_batch/p3_cyl8n_folded_chambers_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_folded_attainment_stage15t_1217_astra": {
+      "sha256": "b90f6017a931c1f28394500f0179f95df9f60c2aac861980ec7660c6fb924db9",
+      "path": "plan/codex_batch/p3_cyl8n_folded_attainment_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_odd_exact_stage15t_1217_astra": {
+      "sha256": "54b99c66f8cbd69dbff2e6953e4f5286b77e626de785db52f88c1987a284f612",
+      "path": "plan/codex_batch/p3_cyl8n_odd_exact_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_octuple_stage15z_1217_astra": {
+      "sha256": "d3aa2e98b6a60ba40689c5fed37922fd4c055d886acda82a6320f711930b7562",
+      "path": "plan/codex_batch/p3_cyl8n_octuple_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_small_physical_stage15z_1217_astra": {
+      "sha256": "06f9f1481be3b70f3ec2fd31df684b0c591b125d269ba3045d85ffc427d6bacc",
+      "path": "plan/codex_batch/p3_cyl8n_small_physical_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_all_order_stage15z_1217_astra": {
+      "sha256": "e58deb9d3c59c77e5f2d7b0cae57b39c82f2c216b05830f27a0bbf7444d91c34",
+      "path": "plan/codex_batch/p3_cyl8n_all_order_stage15z_1217_astra.lean"
+    },
+    "p3_cyl8n_odd_physical_stage15t_1217_astra": {
+      "sha256": "09db9b1c2d1bdcaef30f4c0cb78b8aa5106ed025edb6e9d11e566e3fc798e98c",
+      "path": "plan/codex_batch/p3_cyl8n_odd_physical_stage15t_1217_astra.lean"
+    },
+    "cyl8n_regular_K_four_stage15t_1217_astra": {
+      "sha256": "633a701fc48ed4784a1c17b9917f5b14fa0ab9d87e2b827a9d3a0236061f7167",
+      "path": "plan/codex_batch/cyl8n_regular_K_four_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_physical_K_four_stage15t_1217_astra": {
+      "sha256": "5830c3119872fae3b895d81a3478de7484769262a264ea83b8410cf28fdcdd2e",
+      "path": "plan/codex_batch/p3_cyl8n_physical_K_four_stage15t_1217_astra.lean"
+    },
+    "p3_cyl8n_all_closed_stage15t_1217_astra": {
+      "sha256": "ef1b9b6985243872fce358be374f1a5463057424894765eb6aa900a20a5c8119",
+      "path": "plan/codex_batch/p3_cyl8n_all_closed_stage15t_1217_astra.lean"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+\section{Proof of the sharper additional-piece bound}
+\label{app:p4-sharp-gap}
+
+\begin{theorem}[Sharper additional-piece bound]
+\label{thm:p4-sharp-gap}
+Let \(d\ge2\). Suppose at least \(d+3\) bodies with pairwise disjoint
+interiors, each containing a ball of the same radius \(r>0\), fit in a
+regular \(d\)-simplex of inradius \(a\). Put \(\lambda=a/r\) and
+\[
+ k=\frac{d+1}{2d},\qquad B(k)=\frac{k^2}{\sqrt{4-3k^2}+2-k^2},
+ \qquad E_d=\min\bigl(B(k),\sqrt{8/(1+k)}-2\bigr).
+\]
+Then \(\lambda>1+2/d+E_d/d\).
+\end{theorem}
+\begin{proof}
+Retain the normalization \(r=1\), the centre region \(SP\) with
+\(S=d(\lambda-1)\), and the vertex cells \(C_i\) of
+Section~\ref{p4:centres}. Let \(v=v_i\), and let \(C_i^0\) be the
+convex hull of the generators of \(C_i\) other than \(v\).
+Set \(k=(d+1)/(2d)\). The formula
+\eqref{p4:eq:generator-distance} gives
+\(\operatorname{diam}(C_i^0)^2\le k\): for subset sizes
+\(m,n\ge2\) and intersection size \(t\ge1\),
+\(1/m+1/n-2t/(mn)\le1/2\), by \((m-2)(n-2)\ge0\).
+For each generator \(g\) of \(C_i\), \(\langle v,g\rangle=\|g\|^2\).
+Convexity gives \(\langle v,y\rangle\ge\|y\|^2\) on \(C_i\), hence
+\(\|v-y\|^2\le1-\|y\|^2\).
+Also \(\langle v,z\rangle\le1-k\) and \(\|z\|^2\le1-k\)
+on \(C_i^0\).
+
+Suppose \(e=S-2\le E_d\); \(e\ge0\) by the diameter of \(C_i\).
+Write \(\rho=2/S\), so \(\rho^2\ge(1+k)/2\).
+Two centres \(Sx,Sy\) share a vertex cell. Write
+\(x=\alpha v+(1-\alpha)z\) and
+\(y=\beta v+(1-\beta)w\) with \(z,w\in C_i^0\).
+Convexity of squared distance gives
+\[
+ \rho^2\le\|x-y\|^2\le Q+(1-Q)k,\qquad
+ Q=\alpha(1-\beta)+\beta(1-\alpha).
+\]
+Thus \(Q\ge1-\eta\) with
+\(\eta=(1-\rho^2)/(1-k)\le1/2\).
+The two coefficients cannot both exceed \(1/2\).
+Choose \(\beta\le1/2\); then \(Q\le1-\beta\) implies
+\(\beta\le\eta\). If \(\alpha=0\), then \(Q=\beta=1/2\)
+and \(\eta=1/2\); swapping the points gives
+\(\alpha>0\) and still \(\beta\le\eta\).
+For \(z'\in C_i^0\),
+\[
+ \|z'-y\|^2\le\beta+(1-\beta)k
+ \le1+k-\rho^2\le\rho^2.
+\]
+Applying this with \(z'=z\) gives
+\(\rho^2\le\alpha\|v-y\|^2+(1-\alpha)\rho^2\).
+It follows that the centre \(c=Sy\) satisfies
+\(\|c\|\le\sqrt{S^2-4}\).
+
+Every other centre \(X\) has
+\(\|X\|\ge2-\sqrt{S^2-4}>0\), since \(S^2\le8/(1+k)\le16/3\).
+Write \(X/S=(1-b)v+bz\) in its vertex cell. Then
+\(\|X/S\|^2\le1-kb(2-b)\).
+The inequality \(e\le B(k)\) is equivalent to
+\(\sqrt{S^2-4}\le k(S-1)\): squaring both nonnegative sides
+gives \((1-k^2)e^2+(4-2k^2)e-k^2\le0\), whose positive root is
+\(B(k)\). Consequently
+\[
+ (2-\sqrt{S^2-4})^2\ \ge\ S^2-4k(S-1).
+\]
+The last right-hand side equals
+\(S^2[1-k(2/S)(2-2/S)]\).
+Because \(b(2-b)\) is strictly increasing for \(0\le b\le1\),
+these two bounds imply \(b\le2/S\). Thus \(X=(S-2)v+2Z\)
+with \(Z=(1-Sb/2)v+(Sb/2)z\in C_i\).
+
+The remaining at least \(d+2\) centres include two in one cell.
+Their corresponding \(Z\)'s must be distance at least \(1\) apart,
+so they are the unique diameter pair \(\{0,v\}\) by
+Lemma~\ref{p4:cell-diameter}. One of the remaining centres would
+therefore have norm \(S-2\). But \(S\le\sqrt{16/3}<5/2\) gives
+\(2-\sqrt{S^2-4}>S-2\), since both \(4-S\) and
+\(\sqrt{S^2-4}\) are nonnegative and
+\((4-S)^2-(S^2-4)=20-8S>0\). This is a contradiction.
+This excludes the endpoint \(e=E_d\) as well.
+
+For \(d\ge3\), \(k\le2/3\) gives \(B(k)<1/7\):
+at \(e=1/7\), \(k^2(1+e)^2\le256/441<261/441=e(4+e)\).
+Then \((2+B(k))^2<(15/7)^2<8/(1+k)\) shows
+\(E_d=B(k)\). Substitution of \(k=2/3\) gives
+\(E_3=2/(7+3\sqrt6)\).
+\end{proof}

@@ -1,0 +1,534 @@
+{
+  "stage": "LB1 5ah A4",
+  "runner_pid": 11716,
+  "runner_sha256": "c2e50a8cf8020806bfd2f01c669fdd5d0b174ba7f0bee494b09c18c7e25649f2",
+  "toolchain_version": "4.36.0-rc2",
+  "toolchain_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "threads": 1,
+  "windows_priority_class": "BelowNormal",
+  "prerequisite_project_modules": 5,
+  "p4_modules": 52,
+  "pinned_module_count": 57,
+  "ordered_modules": [
+    {
+      "module": "PackLean.Formal.Spec",
+      "path": "lean/PackLean/Formal/Spec.lean",
+      "sha256": "cada5e090272f2fd9a09b25d91714b9c2f502c2d34b37c545f0776887ddb1703"
+    },
+    {
+      "module": "PackLean.AxiomAudit",
+      "path": "lean/PackLean/AxiomAudit.lean",
+      "sha256": "226f483b1acea1c9c146b4ccecde4ea2cc5e15b4bf61aa2cb7132b8394b560b6"
+    },
+    {
+      "module": "PackLean.D28.Core",
+      "path": "lean/PackLean/D28/Core.lean",
+      "sha256": "ac1ab424e05cb2ebfc1e46350e88d63ba3e630cd072a9b5a4f24e8de4e2a95d0"
+    },
+    {
+      "module": "PackLean.Formal.FieldSem",
+      "path": "lean/PackLean/Formal/FieldSem.lean",
+      "sha256": "c21d34ed818499a419c53be86822e3628b58ea5b8cfafb00b251d6a9a0a0b1d4"
+    },
+    {
+      "module": "PackLean.Formal.Polytope",
+      "path": "lean/PackLean/Formal/Polytope.lean",
+      "sha256": "383bb0bc75284a6eeb8304a205f8f52dfa704691f43aa1de9d648bbbe83999bf"
+    },
+    {
+      "module": "p4_simplex_pigeonhole_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_pigeonhole_1217_astra.lean",
+      "sha256": "c389060937a1a9da7af17863a928e13d52ec3a63d1204a20f41aed701886f735"
+    },
+    {
+      "module": "p4_simplex_flag_cover_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_flag_cover_1217_astra.lean",
+      "sha256": "68a7bd7601fb3f2dda37de3b5075e3fe382531c6cf93da183b1edb85543dc177"
+    },
+    {
+      "module": "p4_simplex_cell_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_cell_1217_astra.lean",
+      "sha256": "726319806c4d588d429df06b61b81070973bdd81c592fb6ba6bd7ff00cc97ca7"
+    },
+    {
+      "module": "p4_simplex_gram_distance_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_gram_distance_1217_astra.lean",
+      "sha256": "970ffa9888024796bf3a94786189de41b1e5efa2b45a5308231347066b24105b"
+    },
+    {
+      "module": "p4_simplex_cell_geometry_1217_dot",
+      "path": "plan/codex_batch/p4_simplex_cell_geometry_1217_dot.lean",
+      "sha256": "7c9f00c0ca473c7a194948c79832e39025b0a68c925121461de93b00ed2cf420"
+    },
+    {
+      "module": "p4_simplex_walls_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_walls_1217_astra.lean",
+      "sha256": "adcdd55dfeb5046e7d7a556fb8fdcdb586940cc18bdf45c97071edda116e5587"
+    },
+    {
+      "module": "p4_packing_inballs_1217_astra",
+      "path": "plan/codex_batch/p4_packing_inballs_1217_astra.lean",
+      "sha256": "1cb6723295aab4a45c7949336f39a2cdf68fb9411d42497704698a878223da28"
+    },
+    {
+      "module": "p4_simplex_center_theorem_1217_astra",
+      "path": "plan/codex_batch/p4_simplex_center_theorem_1217_astra.lean",
+      "sha256": "918be5763934c1baa69bba8874354f20ec84304c9e193a31f4514e20a51abbda"
+    },
+    {
+      "module": "p4_near_central_1217_astra",
+      "path": "plan/codex_batch/p4_near_central_1217_astra.lean",
+      "sha256": "ffb72f9ee622fe3c72f1a260183e3ae6bf9d8f060cdbe46e6d9716dfae92650b"
+    },
+    {
+      "module": "p4_near_vertex_1217_astra",
+      "path": "plan/codex_batch/p4_near_vertex_1217_astra.lean",
+      "sha256": "0c7e2be3f344d363d2d1a0142400747e57ebc1c13ebc9f6da7371d4a700eb3f2"
+    },
+    {
+      "module": "p4_quantitative_budget_1217_dot",
+      "path": "plan/codex_batch/p4_quantitative_budget_1217_dot.lean",
+      "sha256": "88094626c9fc9cfb81033bc0c897f67edceb9b674312632572c8b2a10546c7f2"
+    },
+    {
+      "module": "p4_weak_separation_1217_astra",
+      "path": "plan/codex_batch/p4_weak_separation_1217_astra.lean",
+      "sha256": "ff9aafbdb7458d80c76905b230cc73e1050d8f01b894f01e4eb1d71cd5fd3072"
+    },
+    {
+      "module": "p4_contact_stability_1217_astra",
+      "path": "plan/codex_batch/p4_contact_stability_1217_astra.lean",
+      "sha256": "1347d1249ca0eea17a7a6499a4e08e4623b9cf74b3102a654aeee425e513367d"
+    },
+    {
+      "module": "p4_near_sign_rounding_1217_astra",
+      "path": "plan/codex_batch/p4_near_sign_rounding_1217_astra.lean",
+      "sha256": "19e6996f9c6b372e5d21b88fe21052965863d6ff3614ed3baff3bf0380477ad7"
+    },
+    {
+      "module": "p4_hadamard_core_1217_astra",
+      "path": "plan/codex_batch/p4_hadamard_core_1217_astra.lean",
+      "sha256": "1e18cf4b5fe4e7e3e5c387071eb462de56f55163e003d4fb7f022ae8fd673cf3"
+    },
+    {
+      "module": "p4_hadamard_geometry_bridge_1217_astra",
+      "path": "plan/codex_batch/p4_hadamard_geometry_bridge_1217_astra.lean",
+      "sha256": "4effba8a4ccfb71af75809401291a60a8678bc7531111bc6727c31d62d86ff15"
+    },
+    {
+      "module": "p4_quantitative_hadamard_rounding_1217_astra",
+      "path": "plan/codex_batch/p4_quantitative_hadamard_rounding_1217_astra.lean",
+      "sha256": "097276959f0b100f3f1fde419f44382c569d4dfa0a3f9840851c7a7e2735888c"
+    },
+    {
+      "module": "p4_quantitative_contact_bridge_1217_astra",
+      "path": "plan/codex_batch/p4_quantitative_contact_bridge_1217_astra.lean",
+      "sha256": "cc174c20f19cbd5cc0e0d126ca9fb490d91405d0e1e2b35ec259dca19823c7d5"
+    },
+    {
+      "module": "p4_critical_axis_tests_1217_dot",
+      "path": "plan/codex_batch/p4_critical_axis_tests_1217_dot.lean",
+      "sha256": "3469a1a66685a8a8504ea913d834228711e1df0b5fed1ce554e0daa4c832ad7d"
+    },
+    {
+      "module": "p4_hadamard_from_axis_1217_dot",
+      "path": "plan/codex_batch/p4_hadamard_from_axis_1217_dot.lean",
+      "sha256": "6f771f0b0a77338d1b060f07cc5d8509d5f73ba192c29c6cbce80e1ecf3f6615"
+    },
+    {
+      "module": "p4_crosspoly_body_1217_astra",
+      "path": "plan/codex_batch/p4_crosspoly_body_1217_astra.lean",
+      "sha256": "6c68bd50aaa41f65aa5a315f4698d28b636eee0a5893a6697885e00d0038f080"
+    },
+    {
+      "module": "p4_critical_contact_support_1217_astra",
+      "path": "plan/codex_batch/p4_critical_contact_support_1217_astra.lean",
+      "sha256": "9cbf2d05facbed3a2b2884f228df226171852ee25a8de95e8d4c4f68d6d3782c"
+    },
+    {
+      "module": "p4_hadamard_critical_centers_1217_dot",
+      "path": "plan/codex_batch/p4_hadamard_critical_centers_1217_dot.lean",
+      "sha256": "fad699adf8b73caf25519a1d2674f599467a1c718889fa53881db071d8f25cf9"
+    },
+    {
+      "module": "p4_hadamard_placed_1217_dot",
+      "path": "plan/codex_batch/p4_hadamard_placed_1217_dot.lean",
+      "sha256": "91f573994f1a0a448711cbdc30d2a48a7bc7988ea9fcac7d1c274a46c78d3767"
+    },
+    {
+      "module": "p4_simplex_hadamard_forward_1217_dot",
+      "path": "plan/codex_batch/p4_simplex_hadamard_forward_1217_dot.lean",
+      "sha256": "63c5f5b5c450a2335069dbf2cd51427118cd9d6e62d00ff874df4cf427fdca55"
+    },
+    {
+      "module": "p4_simplex_boundary_1217_dot",
+      "path": "plan/codex_batch/p4_simplex_boundary_1217_dot.lean",
+      "sha256": "f3d338b21a6e6e7c8fbf35f0bacbacc4e23012712dc430d2bb64c09b6c4bf958"
+    },
+    {
+      "module": "p4_crosspoly_feasible_1217_astra",
+      "path": "plan/codex_batch/p4_crosspoly_feasible_1217_astra.lean",
+      "sha256": "e01cc4f17cffc69056825ef37d07e79f05c953b98bf29f2992e9afaba45fa809"
+    },
+    {
+      "module": "p4_quantitative_packing_1217_dot",
+      "path": "plan/codex_batch/p4_quantitative_packing_1217_dot.lean",
+      "sha256": "1d7ddc84eeb047bd7ed946928fe3d374f2d449242d9362a533a8b3d54c2f5828"
+    },
+    {
+      "module": "p4_hadamard_witness_1217_astra",
+      "path": "plan/codex_batch/p4_hadamard_witness_1217_astra.lean",
+      "sha256": "afa60853d711307c249e1763d424a91c7cb3760a5692174480b5d52300bc7165"
+    },
+    {
+      "module": "p4_equal_gram_isometry_1217_astra",
+      "path": "plan/codex_batch/p4_equal_gram_isometry_1217_astra.lean",
+      "sha256": "bd2fb62a66ceb9d78a025225aab4bd49ba2390a6e5ee4bb440fb6870319c1a0b"
+    },
+    {
+      "module": "p4_transport_packing_1217_astra",
+      "path": "plan/codex_batch/p4_transport_packing_1217_astra.lean",
+      "sha256": "43463293a39e1ad5772a87f30cb14b33870990ee6cb14524d2a370b8cc940f7c"
+    },
+    {
+      "module": "p4_hadamard_reverse_1217_astra",
+      "path": "plan/codex_batch/p4_hadamard_reverse_1217_astra.lean",
+      "sha256": "0f7159a115a16f2143bcd866c03b686609733fde0952fc2ba5688456646bd935"
+    },
+    {
+      "module": "p4_crosspoly_proper_rotations_1217_astra",
+      "path": "plan/codex_batch/p4_crosspoly_proper_rotations_1217_astra.lean",
+      "sha256": "7ab13e4d3f21d64d1a841f12d2100c91775a6728c88cd5d362b6fabff52ab49e"
+    },
+    {
+      "module": "p4_regular_simplex_exists_1217_astra",
+      "path": "plan/codex_batch/p4_regular_simplex_exists_1217_astra.lean",
+      "sha256": "bebf06ab7fe946d2d43fa369169bf94225f78df77787b78539b3154f51eaffe7"
+    },
+    {
+      "module": "p4_extra_piece_gap_verified_1217_astra",
+      "path": "plan/codex_batch/p4_extra_piece_gap_verified_1217_astra.lean",
+      "sha256": "2d6ba2bd61a538f690ab81f764a0b71a185e055434e822907a5f951ccef5ae53"
+    },
+    {
+      "module": "p4_extra_piece_gap_inball_packing_1217_astra",
+      "path": "plan/codex_batch/p4_extra_piece_gap_inball_packing_1217_astra.lean",
+      "sha256": "777d0373785f07ad90049d8ba53597434a5f5a98c3f0cd550a34e0b76088d3ae"
+    },
+    {
+      "module": "p4_tetra_bound_1217",
+      "path": "plan/codex_batch/p4_tetra_bound_1217.lean",
+      "sha256": "3077712a2bba0b329630eb9b574f4175a5585ecd14f9c4199bdb9846610af9e1"
+    },
+    {
+      "module": "p4_tetra_ball_packing_1217_dot",
+      "path": "plan/codex_batch/p4_tetra_ball_packing_1217_dot.lean",
+      "sha256": "9e6bc0ed0cd7741a554d49a1509c9941e8194785211892e01a07c19c13cd6e48"
+    },
+    {
+      "module": "p4_mixed_centres_1217_dot",
+      "path": "plan/codex_batch/p4_mixed_centres_1217_dot.lean",
+      "sha256": "81f3957b298735b42e234d00dd0a1666b01a1d1b96f54023c8a754aee059728e"
+    },
+    {
+      "module": "p4_low_dimensions_1217_dot",
+      "path": "plan/codex_batch/p4_low_dimensions_1217_dot.lean",
+      "sha256": "87ea9e648296a626871f33421f74807df628cac748215c354bd0289fb33ab533"
+    },
+    {
+      "module": "p4_edge_units_1217_dot",
+      "path": "plan/codex_batch/p4_edge_units_1217_dot.lean",
+      "sha256": "636101777bf742d4215a0f1702ba60eab7e823851cd26f4948e153cc774600ea"
+    },
+    {
+      "module": "p4_compact_witness_1217_dot",
+      "path": "plan/codex_batch/p4_compact_witness_1217_dot.lean",
+      "sha256": "6d14122d290f9fd362510a6aaea7ca72c55ab587053aea423365f9ed5aa32cbb"
+    },
+    {
+      "module": "p4_tetra6_octa_geometry_1217_astra",
+      "path": "plan/codex_batch/p4_tetra6_octa_geometry_1217_astra.lean",
+      "sha256": "d1dac87aec176bb92d365d5179dd3a81f4f75cef42f46a9010c83210ad00e629"
+    },
+    {
+      "module": "p4_tetra6_cell_equality_1217_astra",
+      "path": "plan/codex_batch/p4_tetra6_cell_equality_1217_astra.lean",
+      "sha256": "2cd222f2a0dcbb0716b54f7d4947c14ba817419f2d59eaebedecff8ec38c446f"
+    },
+    {
+      "module": "p4_tetra6_octa_strict_1217_astra",
+      "path": "plan/codex_batch/p4_tetra6_octa_strict_1217_astra.lean",
+      "sha256": "31b552fab39a838484dd07078e61274e0c22ae5ff952dd80201d61982dd548af"
+    },
+    {
+      "module": "p4_tetra6_all_centres_1217_astra",
+      "path": "plan/codex_batch/p4_tetra6_all_centres_1217_astra.lean",
+      "sha256": "a775ab9931241fe662d0c0e6c37036b77cfa1ff15efd14503b7350a705c038b3"
+    },
+    {
+      "module": "p4_tetra6_strict_minimum_1217_dot",
+      "path": "plan/codex_batch/p4_tetra6_strict_minimum_1217_dot.lean",
+      "sha256": "4673fe33a42a8b1c1dadcedff71bdf889d2aa3679f30d670c4c852f67b5ce919"
+    },
+    {
+      "module": "p4_fixed_tetra_comparator_1217_astra",
+      "path": "plan/codex_batch/p4_fixed_tetra_comparator_1217_astra.lean",
+      "sha256": "5be64b32b121b323e971a2c28e77a16721e4dfcf52ca184024f7258d4eca6c1c"
+    },
+    {
+      "module": "p4_sharp_extra_gap_stage5z_1217_astra",
+      "path": "plan/codex_batch/p4_sharp_extra_gap_stage5z_1217_astra.lean",
+      "sha256": "46b69d093ee0f24396ddf2c1f3c0090ac7f075ca774d6c6e482d30ba3dc7916d"
+    },
+    {
+      "module": "p4_sharp_extra_gap_constants_stage5z_1217_astra",
+      "path": "plan/codex_batch/p4_sharp_extra_gap_constants_stage5z_1217_astra.lean",
+      "sha256": "11034e79f35fccb45df0b6b40a36d342c9cdc16eeb690505cd546450c47793e6"
+    },
+    {
+      "module": "p4_sharp_extra_gap_paper_comparison_stage5z_1217_astra",
+      "path": "plan/codex_batch/p4_sharp_extra_gap_paper_comparison_stage5z_1217_astra.lean",
+      "sha256": "05b813e9b0bfc7359f4fe6f19a5d194e2955b6186e78b500b837ba2e93e256b7"
+    },
+    {
+      "module": "p4_simplex_balls_threshold_1217_dot",
+      "path": "plan/codex_batch/p4_simplex_balls_threshold_1217_dot.lean",
+      "sha256": "e75922e057c518ffa238cf566ee4a01b38bacf102bc6a34b0ee17306843ca83a"
+    }
+  ],
+  "configs": {
+    "lean/lake-manifest.json": "f7723dd992d922341a6c15c94cb978a2e8b8936c6c62068a26b4e8e023a52572",
+    "lean/lakefile.toml": "16b77600431e0fe464ee3b23d09241ba936bd3345cbe680d9081d36dfcd61dd6",
+    "lean/lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "external_packages": [
+    {
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "name": "mathlib",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.36.0-rc2",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/leanprover-community/plausible",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/import-graph",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/leanprover-community/aesop",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/quote4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "b0256621cb88178e9ad932a53633077b3029e621",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/batteries",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover/lean4-cli",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover",
+      "rev": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+      "name": "Cli",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.36.0-rc2",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "external_packages_rebuilt": false,
+  "generated_audit_separate_invocation": true,
+  "generated_audit_sha256": "52223c4408e99fc6289e9d0d93beb17209ad94ce74eefdc325b086e1185d257d",
+  "audit": [
+    {
+      "module": "p4_crosspoly_proper_rotations_1217_astra",
+      "declaration": "P4CrosspolyProper.simplex_crosspoly_proper_threshold_iff_hadamard"
+    },
+    {
+      "module": "p4_quantitative_packing_1217_dot",
+      "declaration": "P4QuantitativePacking.no_hadamard_gap_without_feasibility_premise"
+    },
+    {
+      "module": "p4_regular_simplex_exists_1217_astra",
+      "declaration": "P4RegularSimplexExists.exists_unit_regular_gram"
+    },
+    {
+      "module": "p4_extra_piece_gap_verified_1217_astra",
+      "declaration": "P4ExtraPieceGap.regular_simplex_extra_piece_centres"
+    },
+    {
+      "module": "p4_extra_piece_gap_inball_packing_1217_astra",
+      "declaration": "P4ExtraPieceGap.regular_simplex_extra_piece_inball_packing"
+    },
+    {
+      "module": "p4_tetra_bound_1217",
+      "declaration": "TetraSix.packing"
+    },
+    {
+      "module": "p4_tetra_bound_1217",
+      "declaration": "TetraSix.six_centres"
+    },
+    {
+      "module": "p4_tetra_ball_packing_1217_dot",
+      "declaration": "TetraSix.ballPacking_iff_centres"
+    },
+    {
+      "module": "p4_tetra_ball_packing_1217_dot",
+      "declaration": "TetraSix.six_ballPacking_iff"
+    },
+    {
+      "module": "p4_tetra_ball_packing_1217_dot",
+      "declaration": "TetraSix.mixed_inballs_bound"
+    },
+    {
+      "module": "p4_mixed_centres_1217_dot",
+      "declaration": "P4MixedCentres.mixed_simplex_inball_packing"
+    },
+    {
+      "module": "p4_low_dimensions_1217_dot",
+      "declaration": "P4LowDimensions.five_octahedra"
+    },
+    {
+      "module": "p4_low_dimensions_1217_dot",
+      "declaration": "P4LowDimensions.six_crosspolytopes_dim_four"
+    },
+    {
+      "module": "p4_low_dimensions_1217_dot",
+      "declaration": "P4LowDimensions.nine_crosspolytopes_dim_seven"
+    },
+    {
+      "module": "p4_edge_units_1217_dot",
+      "declaration": "P4EdgeUnits.edge_ratio"
+    },
+    {
+      "module": "p4_compact_witness_1217_dot",
+      "declaration": "P4CompactWitness.simplex_crosspoly_attains"
+    },
+    {
+      "module": "p4_tetra6_octa_strict_1217_astra",
+      "declaration": "TetraSixStrict.strictly_larger_at_every_placement"
+    },
+    {
+      "module": "p4_tetra6_all_centres_1217_astra",
+      "declaration": "TetraSixEquality.all_critical_centres"
+    },
+    {
+      "module": "p4_tetra6_strict_minimum_1217_dot",
+      "declaration": "TetraSixStrict.strict_infimum"
+    },
+    {
+      "module": "p4_tetra6_strict_minimum_1217_dot",
+      "declaration": "TetraSixStrict.strict_minimum_edge_ratio"
+    },
+    {
+      "module": "p4_fixed_tetra_comparator_1217_astra",
+      "declaration": "P4FixedTetra.fixed_four_tetrahedron_comparator"
+    },
+    {
+      "module": "p4_sharp_extra_gap_stage5z_1217_astra",
+      "declaration": "P4SharpExtra.regular_simplex_sharp_gap_inball_packing"
+    },
+    {
+      "module": "p4_sharp_extra_gap_constants_stage5z_1217_astra",
+      "declaration": "P4SharpExtra.sharpGap_eq_gapB"
+    },
+    {
+      "module": "p4_sharp_extra_gap_constants_stage5z_1217_astra",
+      "declaration": "P4SharpExtra.sharpGap_dim_three"
+    },
+    {
+      "module": "p4_sharp_extra_gap_paper_comparison_stage5z_1217_astra",
+      "declaration": "P4SharpExtra.regular_simplex_paper_radical_inball_packing"
+    },
+    {
+      "module": "p4_simplex_balls_threshold_1217_dot",
+      "declaration": "P4SimplexBalls.packing_at_threshold"
+    }
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "windows_memory_guard": {
+    "physical_and_commit_reserve_GiB": 8,
+    "start_GiB": 10,
+    "terminate_own_compiler_below_GiB": 9,
+    "sample_period_seconds": 0.5
+  }
+}

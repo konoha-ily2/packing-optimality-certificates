@@ -1,0 +1,283 @@
+% P4 core: edited as a stand-alone input fragment, not a top-level document.
+
+\section{Simplex cells and the inball bound}\label{p4:centres}
+
+Let \(d\ge 2\), and let \(P=\operatorname{conv}\{v_0,\ldots,v_d\}\)
+be a regular simplex centred at \(0\) and scaled to circumradius \(1\).
+Thus
+\[
+  \|v_i\|=1,\qquad v_i\cdot v_j=-1/d\quad(i\ne j),\qquad
+  \sum_{i=0}^{d}v_i=0 .
+\]
+The last two identities also follow by taking the \(v_i\) to be the
+normalized projections of the coordinate vectors onto the
+sum-zero hyperplane in \(\mathbb R^{d+1}\).
+They give the wall description
+\begin{equation}\label{p4:eq:unit-walls}
+  P=\{x\in\mathbb R^d:-v_i\cdot x\le 1/d\text{ for all }i\}.
+\end{equation}
+Indeed the displayed inequality for \(i\) is tight at every vertex
+except \(v_i\), where it is strict; these are the \(d+1\) facet
+half-spaces of the simplex.
+
+We work with compact bodies whose interiors are pairwise disjoint;
+boundary contact is allowed. For a body containing a closed ball of
+radius \(r>0\), use the centre of that specified ball as its reference
+point. Let \(a\) be the inradius of the containing regular simplex
+and set \(\lambda=a/r\). Divide all lengths by \(r\) and place the
+centre of the container at the origin, so the ball has radius \(1\)
+and the containing simplex is \(d\lambda P\).
+A unit ball centred at \(c\) lies in this container precisely when
+\[
+  -v_i\cdot c\le\lambda-1\qquad(0\le i\le d).
+\]
+Summing the inequalities gives \(\lambda\ge1\). When \(\lambda=1\),
+each inequality is an equality, hence \(c=0\) because the \(v_i\)
+span. Thus in a packing with at least two such balls,
+\begin{equation}\label{p4:eq:erosion}
+  S=d(\lambda-1)>0,\qquad c\in SP.
+\end{equation}
+The distance between any two centres is at least \(2\):
+the open balls are contained in the interiors of the respective bodies.
+
+The lower-bound strategy of reducing to balls and partitioning their
+centre region by nearest vertices was used in the tetrahedral
+case~\cite{zar131}. We describe the cells in every dimension and
+determine their diameter pairs; it is the equality information that
+will force the Hadamard condition.
+
+\begin{lemma}[Diameter of a vertex cell]\label{p4:cell-diameter}
+Write
+\[
+ C_i=\{x\in P:\alpha_i(x)\ge\alpha_j(x)\text{ for every }j\},
+\]
+where \(\alpha_j(x)\) are the barycentric coordinates of \(x\).
+For each nonempty \(A\subseteq\{0,\ldots,d\}\) set
+\(c_A=|A|^{-1}\sum_{j\in A}v_j\).
+Then \(C_i=\operatorname{conv}\{c_A:i\in A\}\).
+Its diameter is \(1\), and its only unordered diameter pair is
+\(\{0,v_i\}\). More precisely, for \(i\in A\cap B\), if
+\(\{c_A,c_B\}\ne\{0,v_i\}\), then
+\begin{equation}\label{p4:eq:generator-gap}
+  \|c_A-c_B\|^2\le 1-\frac1{d^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every \(c_A\) with \(i\in A\) lies in \(C_i\) by its barycentric
+coordinates, and \(C_i\) is convex. For the converse, order the
+coordinates as
+\(\alpha_{(1)}\ge\cdots\ge\alpha_{(d+1)}\ge\alpha_{(d+2)}=0\),
+putting \(i\) first even when tied. Let \(A_k\) be the set of the
+first \(k\) indices. Then
+\[
+  x=\sum_{k=1}^{d+1} k(\alpha_{(k)}-\alpha_{(k+1)})\,c_{A_k}.
+\]
+The weights are nonnegative and sum to \(1\) by telescoping. The
+coefficient of the vertex at position \(j\) in this expression is
+\(\sum_{k\ge j}(\alpha_{(k)}-\alpha_{(k+1)})=\alpha_{(j)}\),
+which proves the identity.
+
+For real coefficients \(w_j\) the vertex inner products give
+\[
+ \left\|\sum_j w_jv_j\right\|^2
+ =\frac{d+1}{d}\sum_j w_j^2-\frac1d\left(\sum_jw_j\right)^2 .
+\]
+Apply this with \(w_j=\mathbf1_{j\in A}/k-\mathbf1_{j\in B}/\ell\),
+where \(k=|A|\), \(\ell=|B|\). Both averages have coefficient sum \(1\),
+so
+\begin{equation}\label{p4:eq:generator-distance}
+  \|c_A-c_B\|^2
+   =\frac{d+1}{d}\left(\frac1k+\frac1\ell-
+                 \frac{2|A\cap B|}{k\ell}\right).
+\end{equation}
+If \(k,\ell\ge2\), then \(|A\cap B|\ge1\) and
+\((k-2)(\ell-2)\ge0\) bound the parenthesis by \(1/2\).
+Consequently the squared distance is at most
+\((d+1)/(2d)\le 1-1/d^2\), the last inequality being equivalent
+to \((d+1)(d-2)\ge0\).
+If \(k=1\), then \(A=\{i\}\), \(|A\cap B|=1\), and the squared
+distance is \((d+1)(1-1/\ell)/d\). It is at most \(1-1/d^2\)
+for \(\ell\le d\). For \(\ell=d+1\) it equals \(1\); the two
+averages are \(v_i\) and \(0\). The case \(\ell=1\) is symmetric.
+
+For general \(x,y\in C_i\), choose expressions
+\(x=\sum_A p_Ac_A\) and \(y=\sum_B q_Bc_B\) as convex combinations.
+The triangle inequality gives
+\begin{equation}\label{p4:eq:weighted-distance}
+  \|x-y\|\le\sum_{A,B}p_A q_B\|c_A-c_B\|\le1 .
+\end{equation}
+If equality holds, every pair with \(p_Aq_B>0\) must have distance
+\(1\). A fixed positive-weight generator on one side determines
+the unique complementary endpoint on the other side. Applying
+this observation in both directions shows that \(x,y\) are
+exactly \(0,v_i\) in one order.
+\end{proof}
+
+The cells cover \(P\). They are also the nearest-vertex cells:
+minimizing \(\|x-v_i\|^2\) is equivalent to maximizing \(x\cdot v_i\),
+and \(x\cdot v_i=((d+1)\alpha_i(x)-1)/d\).
+Ties in assigning points to cells will not matter.
+
+\begin{theorem}[Inball bound and critical centres]\label{p4:center-bound}
+Suppose that \(n\ge d+2\) bodies with pairwise disjoint interiors,
+each containing its specified radius-\(r\) ball, fit in a regular
+\(d\)-simplex of inradius \(a\).
+Then
+\[
+  \lambda=\frac{a}{r}\ge 1+\frac{2}{d}.
+\]
+At equality, \(n=d+2\), and the centres of the specified balls,
+in coordinates centred at the container with the indicated
+vertex directions, are precisely
+\[
+  0,\quad 2r v_0,\ldots,2r v_d .
+\]
+For balls themselves this bound is attained.
+\end{theorem}
+
+\begin{proof}
+Work in the units of \eqref{p4:eq:erosion}. Assign each centre to one
+scaled cell containing it, breaking ties arbitrarily. With at least
+\(d+2\) centres, two have the same scaled cell \(SC_i\). Their distance is at least \(2\)
+and at most \(S\) by Lemma~\ref{p4:cell-diameter}. Hence \(S\ge2\).
+If \(S=2\), the pair must be \(0,2v_i\).
+Every other centre belongs to \(2P\) and is at distance at
+least \(2\) from \(0\). Since \(P\) lies in the closed unit ball,
+each such centre has norm \(2\). The unit-norm points of \(P\)
+are only its vertices: if \(\alpha_j\) are convex weights, then
+\[
+ \left\|\sum_j\alpha_j v_j\right\|^2
+    =\frac{d+1}{d}\sum_j\alpha_j^2-\frac1d=1
+\]
+forces \(\sum_j\alpha_j^2=1\), which is possible only if a single
+weight is \(1\). All centres are distinct. Thus there are exactly
+\(d+2\), with the stated centre set after rescaling.
+Conversely, for unit balls the indicated centres all lie in \(2P\),
+and the two types of pair distances are \(2\) and
+\(2\sqrt{2+2/d}>2\). The erosion description therefore gives a
+packing at \(S=2\).
+\end{proof}
+
+\section{Attainment by crosspolytopes}\label{p4:hadamard}
+
+Continue in units with \(r=1\). The normalized regular crosspolytope
+is
+\[
+  K=\sqrt d\,B_1^d
+    =\Bigl\{x\in\mathbb R^d:\sum_{j=1}^d|x_j|\le\sqrt d\Bigr\}.
+\]
+It contains the unit ball by Cauchy--Schwarz. Its support function
+(the maximum of \(u\cdot x\) over \(x\in K\)) is
+\begin{equation}\label{p4:eq:cross-support}
+ h_K(u)=\sqrt d\,\|u\|_\infty .
+\end{equation}
+The upper bound follows from the coordinatewise estimate on the inner
+product, and equality is achieved at a signed coordinate vertex of
+\(K\) for a maximizing component of \(u\).
+For a unit \(u\) this support is at least \(1\), with equality
+precisely when all the \(|u_j|\) equal \(1/\sqrt d\).
+These directions also show that the inradius is \(1\):
+the two opposite support planes in any such direction are distance
+\(2\) apart, so no ball of radius greater than \(1\) can fit.
+
+\begin{theorem}[Hadamard criterion]\label{p4:hadamard-threshold}
+For \(d+2\) congruent regular \(d\)-dimensional crosspolytopes, let
+\(\lambda_*\) be the smallest inradius ratio of a containing regular
+\(d\)-simplex. Then
+\[
+ \lambda_*\ge 1+\frac2d,\qquad
+ \lambda_*=1+\frac2d\ \Longleftrightarrow\
+ \exists H\in\{-1,1\}^{(d+1)\times(d+1)}:
+              HH^{\mathsf T}=(d+1)I .
+\]
+The statement holds for proper rotations and translations alone,
+and is unchanged if reflections are allowed.
+\end{theorem}
+
+\begin{proof}
+First, the minimum exists for either class of allowed motions.
+A sufficiently large centred simplex contains a configuration
+obtained by placing the copies far apart. Along a sequence of
+feasible ratios converging to the infimum, the centres stay
+bounded and the orientation matrices lie in a compact group,
+\(SO(d)\) or \(O(d)\). Pass to a convergent subsequence of all
+motions. The facet inequalities pass to the limit.
+If two limiting interiors shared a point, its two inverse images
+would be interior to \(K\), and would remain so for all sufficiently
+late motions by openness and continuity, contradicting disjointness.
+The lower bound now follows from Theorem~\ref{p4:center-bound}.
+
+\emph{Necessity.}
+At \(\lambda=1+2/d\) the centres are \(0,2v_0,\ldots,2v_d\).
+Write the central copy as \(U_{\mathrm c}K\), and the copy at \(2v_i\) as
+\(2v_i+U_iK\), with orthogonal maps \(U_i\).
+Since their interiors are disjoint, the finite-dimensional
+separating-hyperplane theorem gives a unit direction \(u\) in which
+the central copy is on the lower side and the outer copy is on the
+upper side. One may separate the open interiors and then pass to
+their closures, since the crosspolytopes are full-dimensional and
+convex. Thus
+\[
+  2\le h_{U_{\mathrm c}K}(u)+h_{U_iK}(-u)\le 2u\cdot v_i\le 2 .
+\]
+The first inequality uses the two inscribed unit balls, and the
+last uses the unit norms. Equality forces \(u=v_i\) and
+\(h_{U_{\mathrm c}K}(v_i)=1\).
+By \eqref{p4:eq:cross-support}, each vector
+\(a_i=\sqrt d\,U_{\mathrm c}^{\mathsf T}v_i\) therefore has entries in
+\(\{-1,1\}\); any two different rows have dot product \(-1\).
+Adjoin a leading \(1\) to each row. The resulting square matrix
+has pairwise orthogonal rows of squared length \(d+1\).
+
+\emph{Sufficiency.}
+Given such a matrix \(H\), multiply rows by signs to make the first
+column all \(1\), delete that column, and divide each remaining
+row by \(\sqrt d\). The resulting vectors \(w_i\) have unit norm,
+all coordinates \(\pm1/\sqrt d\), and pairwise inner products
+\(-1/d\). Their Gram matrix is the same as that of the \(v_i\).
+Thus the prescription \(\sum_i s_iw_i\mapsto\sum_i s_iv_i\)
+is well-defined and isometric: equal Gram matrices give equal
+squared norms for these two sums for every coefficient family.
+Its image is the span of the \(v_i\), which is all of \(\mathbb R^d\).
+It follows that an orthogonal map \(U\) takes each \(w_i\) to \(v_i\).
+The passage between these sign vectors and Hadamard rows is the
+usual regular-simplex construction in a hypercube~\cite{maehara09}.
+
+Use the common shape \(UK\) at the centres \(0,2v_0,\ldots,2v_d\).
+Its support in every direction \(\pm v_j\) equals \(1\) by
+\eqref{p4:eq:cross-support}. The central copy satisfies every
+container wall. For the copy at \(2v_i\), the upper support in
+the wall direction \(-v_j\) is \(-2v_i\cdot v_j+1\).
+It equals \(-1\) if \(i=j\), and \(1+2/d\) otherwise. This is
+at most the required wall bound at \(\lambda=1+2/d\).
+The plane \(v_i\cdot x=1\) separates the interiors of the central
+and \(i\)-th outer copies.
+
+For two outer copies take \(w=v_i-v_j\) and \(u=w/\|w\|\).
+The coordinates of \(U^{\mathsf T}w\) are \(0,\pm2/\sqrt d\).
+The sum of their support values in the two opposite separating
+directions is consequently at most \(4/\|w\|\), whereas the
+projection of the vector between their centres is \(2\|w\|\).
+Since \(\|w\|^2=2+2/d>2\), there is a positive separation gap.
+This proves feasibility with boundary contacts allowed.
+
+Finally, if \(U\) has determinant \(-1\), let \(F\) flip a single
+coordinate. Then \(FK=K\) and \(\det F=-1\), so \(UF\) is a proper
+rotation and \(UFK=UK\). Use \(UF\) instead of \(U\) for every copy,
+leaving every placed set unchanged. Necessity did not restrict
+the determinant of the orientations. This proves both versions.
+\end{proof}
+
+For order \(n=d+1\ge3\), Hadamard existence requires \(4\mid n\).
+Indeed normalize the first row to all \(1\) by column sign changes.
+The second row then has \(n/2\) entries of each sign. By orthogonality
+to the first and second rows, the third row must have \(n/4\) plus
+entries on each of the two halves determined by the second row.
+In particular the inball threshold cannot be attained when
+\(d\not\equiv3\pmod4\); the converse is not asserted.
+The quantitative section below turns failure of the sign condition
+into an explicit exclusion interval above the inball threshold.
+In dimension \(3\), the threshold is \(5/3\); for unit-edge regular
+octahedra that is a tetrahedron of edge \(10/3\), the known
+three-dimensional case~\cite{zar131}.

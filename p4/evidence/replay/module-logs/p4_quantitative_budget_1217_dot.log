@@ -1,0 +1,4 @@
+'P4QuantitativeBudget.epsilon_margin_450' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativeBudget.physical_to_normalized_450' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativeBudget.gap_500_lt_gap_450' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativeBudget.inf_gt_gap_500' depends on axioms: [propext, Classical.choice, Quot.sound]

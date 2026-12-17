@@ -1,0 +1,8 @@
+'P4NearCentral.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.distinct_mass_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.norm_mixture_le_one_sub_zero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.distance_mixture_le_exceptional_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.near_central_of_same_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.regular_cell_distance_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.regular_simplex_near_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearCentral.near_simplex_placement_data' depends on axioms: [propext, Classical.choice, Quot.sound]

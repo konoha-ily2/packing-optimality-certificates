@@ -1,0 +1,5 @@
+'P4NearVertex.mixture_anchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearVertex.scaled_mixture_near_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearVertex.injective_tags_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearVertex.flag_norm_le_three_quarters_or_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4NearVertex.regular_simplex_outer_tags' depends on axioms: [propext, Classical.choice, Quot.sound]

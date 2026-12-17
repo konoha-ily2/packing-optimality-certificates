@@ -1,0 +1,3 @@
+'P4LowDimensions.five_octahedra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4LowDimensions.six_crosspolytopes_dim_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4LowDimensions.nine_crosspolytopes_dim_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

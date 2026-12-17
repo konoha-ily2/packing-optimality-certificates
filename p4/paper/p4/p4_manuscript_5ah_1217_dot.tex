@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Crosspolytopes in a regular simplex: \\
+a packing threshold governed by Hadamard matrices}
+\author{Hirotaka Nakano}
+\date{17 December 2026 }
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every \(d\ge2\), we study \(d+2\) congruent regular crosspolytopes in
+a regular \(d\)-simplex, with arbitrary rotations and translations and
+with boundary contact allowed. The ratio of the container inradius to
+the piece inradius is at least \(1+2/d\). This bound is attained if and
+only if there is a Hadamard matrix of order \(d+1\). Proper rotations
+suffice at equality; allowing reflections does not change this threshold. If no such matrix
+exists, the infimum of the ratio is strictly greater than
+\(1+2/d+1/(500d^5)\). The inball argument actually applies to arbitrary
+pieces containing balls of a common radius and determines all centres
+at its equality threshold. Requiring at least \(d+3\) pieces gives
+an explicit strict gap above \(1+2/d\) for any such pieces, without
+any Hadamard hypothesis. Both the radical lower bound and a sharper
+version are proved in the paper and formalized in Lean.
+The crosspolytope stability argument recovers exact integer inner products
+from a nearly critical packing. In dimension three we also determine the
+six-ball threshold and obtain a strict bound for six octahedra.
+\end{abstract}
+
+\section{Introduction}
+
+Packing a finite number of pieces into a fixed container is different
+from maximizing their density in all of Euclidean space. Even for
+highly symmetric pieces, a lower bound obtained by replacing the
+pieces with their inscribed balls may fail to be attainable by the
+pieces themselves. We determine when this happens for regular
+crosspolytopes in a regular simplex, and give an explicit separation
+from the inball bound in the nonattainment case.
+
+Let \(d\geq 2\). A regular crosspolytope is a scaled copy of
+\(\operatorname{conv}\{\pm e_1,\ldots,\pm e_d\}\) in Euclidean
+\(d\)-space. The inradius of the piece is \(r\), and that of the
+container is \(a\). Write \(\lambda=a/r\), and let \(\lambda_*\) be
+the infimum of feasible ratios for \(d+2\) pieces. A packing uses
+rigid motions and requires pairwise disjoint interiors; contacts on
+the boundaries are permitted. A Hadamard matrix of order \(d+1\) is
+a square matrix of signs whose distinct rows are orthogonal.
+
+The proof has three steps. First, we place the inball centres in
+nearest-vertex cells of the eroded simplex. Each cell has a unique
+unordered diameter pair. At equality, counting the centres gives
+one centre at the origin and one at each scaled vertex. Second, the
+original pieces, not just their balls, must be separated at these
+positions. The directions forced on the central piece are its
+facet normals, and they give sign rows of a Hadamard matrix. Third,
+a quantitative form of the cell argument gives approximate
+directions; the discreteness of the sign inner products recovers an
+exact matrix from those directions. The proofs do not assume that
+all pieces have the same orientation. The construction at equality
+can be realized by proper rotations alone. A separate consequence of
+the centre argument is a strict gap for \(d+3\) or more pieces, even
+without crosspolytope geometry.
+
+\paragraph{Relation to earlier work.}
+The three-dimensional inball and vertex-cell argument and the exact
+case of five regular octahedra in a regular tetrahedron appeared in
+Nakano's earlier certificate submission \cite{zar131}. In dimension
+two Hosono obtained the exact optimum for four squares in a triangle,
+a stronger statement for that instance \cite{hosono2026}. The
+correspondence between cube-vertex regular simplices and Hadamard
+matrices is classical \cite{maehara09,hudelson96}. Betke, Henk and
+Tsintsifa also use a Hadamard construction to attain bounds on
+sectional inradii of a regular simplex \cite[Theorem 3(2), Lemma 4]{betke97};
+their problem is not the packing of several crosspolytopes.
+Our use of that
+correspondence concerns a different geometric problem: the simplex is
+the container, and its vertex directions are forced by a finite
+packing threshold. The distinctions are made explicit in
+Section~\ref{sec:p4-comparisons}.
+
+
+For spheres, Bezdek's theorem gives the tetrahedral cases of five,
+eight, nine and ten balls \cite[p.~177]{bezdek87}. In particular
+the three-dimensional five-ball threshold is not a new result.
+According to \cite[Section~4]{ftsurvey}, Golser treated up to seven balls in a regular octahedron \cite{golser77};
+B\"or\"oczky and Wintsche extended the crosspolytope problem to
+\(k\leq2d+1\) in dimension \(d\) \cite{boroczkywintsche00}.
+Their Theorem~3, for \(d\geq3\), forces the origin and the vertices at \(k=2d+1\);
+in inradius units this gives the exact ball ratio \(1+2/\sqrt d\).
+These scopes are also described in \cite[Section~4]{ftsurvey}.
+They concern balls, not the additional restrictions imposed by
+polyhedral pieces. Section~\ref{sec:p4-six} treats the exact
+six-ball threshold and the strict lower bound for octahedra.
+We make no priority claim for the six-ball value.
+\input{p4_core_5af_1217_dot.tex}
+\input{p4_contact_fig_1217_astra.tex}
+\input{p4_stability_5af_1217_dot.tex}
+\input{p4_extra_piece_gap_5ah_1217_dot.tex}
+In dimension three, Section~\ref{sec:p4-six} gives the sharper
+six-ball threshold and uses the shape of octahedra to exclude equality.
+\input{p4_six_ball_5ah_1217_dot.tex}
+\input{p4_comparisons_5ah_1217_dot.tex}
+
+
+\section{Formal statements and reproducibility}\label{p4:replay}
+The formal results use Euclidean space, inradius-one crosspolytopes,
+and translated orthogonal images with disjoint interiors. Containment
+in the regular simplex can be expressed using its facet inequalities or
+as membership in its scaled convex hull. The inball statements allow
+arbitrary \(r>0\); the original bodies need not be copies of one another.
+The accompanying coverage table gives full declaration and module names.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+Statement & Checked declaration or formalization \\
+\midrule
+\endhead
+Inball bound and equality centres (Theorem~\ref{p4:center-bound}) &
+  \texttt{P4MixedCentres.}\newline
+  \texttt{mixed\_simplex\_inball\_packing}\\
+General-dimensional ball attainment (Theorem~\ref{p4:center-bound}) &
+  \texttt{P4SimplexBalls.}\newline
+  \texttt{packing\_at\_threshold}\\
+Hadamard equivalence (Theorem~\ref{p4:hadamard-threshold}) &
+  \texttt{P4CrosspolyProper.}\newline
+  \texttt{simplex\_crosspoly\_proper\_threshold\_iff\_hadamard}\\
+No-Hadamard gap (Theorem~\ref{thm:p4-stability-gap}) &
+  \texttt{P4QuantitativePacking.}\newline
+  \texttt{no\_hadamard\_gap\_without\_feasibility\_premise}\\
+Additional-piece bounds (Theorem~\ref{thm:p4-more-pieces} and Appendix~\ref{app:p4-sharp-gap}) &
+  \texttt{regular\_simplex\_paper\_radical\_inball\_packing};
+  stronger: \texttt{regular\_simplex\_sharp\_gap\_inball\_packing}
+  (both in \texttt{P4SharpExtra})\\
+Six-ball minimum and placements (Theorem~\ref{thm:p4-six-balls}) &
+  \texttt{TetraSix.six\_ballPacking\_iff}\\
+Six-piece inball bound for different bodies &
+  \texttt{TetraSix.mixed\_inballs\_bound}\\
+All equality centres (Theorem~\ref{thm:p4-six-balls}) &
+  \texttt{TetraSixEquality.all\_critical\_centres}
+  (in simplex coordinates)\\
+Strict octahedral bound (Corollary~\ref{cor:p4-six-octahedra}) &
+  \texttt{TetraSixStrict.strict\_infimum} and\newline
+  \texttt{TetraSixStrict.strict\_minimum\_edge\_ratio}\\
+Regular-simplex coordinates in every dimension &
+  \texttt{P4RegularSimplexExists.exists\_unit\_regular\_gram}\\
+Conversion from inradius ratio to edge ratio &
+  \texttt{P4EdgeUnits.edge\_ratio}\\
+Numerical examples in dimensions \(3,4,7\) &
+  \texttt{P4LowDimensions.five\_octahedra},\newline
+  \texttt{six\_crosspolytopes\_dim\_four},\newline
+  \texttt{nine\_crosspolytopes\_dim\_seven}\\
+Fixed-orientation tetrahedral comparator &
+  \texttt{P4FixedTetra.fixed\_four\_tetrahedron\_comparator}\\
+Four squares in a triangle (external comparison) &
+  Hosono's \texttt{minSideTri\_four} \cite{hosono2026};
+  external Lean result in its own definitions, not part of this bundle.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The quantitative proof allows reflections, so its lower bound also
+applies to proper motions. It rules out the cutoff
+\(1+2/d+1/(450d^5)\) without a Hadamard matrix, hence the stated strict bound
+with \(1/(500d^5)\). Feasibility at sufficiently large scale is proved
+separately. For the strict octahedral minimum, the compactness argument
+keeps the norm-preserving maps, translations and unit separating
+normals in a compact parameter space and imposes closed inequalities.
+It is implemented in \texttt{P4CompactWitness.simplex\_crosspoly\_attains}.
+The formal proof of the octahedral obstruction needs only one tetrahedral
+wall: the squared inner product of its normal with the ball-contact
+direction is \(6/13\), also impossible for two normals of the same octahedron.
+
+The companion sources target Lean 4.36.0-rc2; exact external dependency
+commits are listed in the lock file (Mathlib: \texttt{9d581dfff2e4}, full hash in the lock file). The private source bundle identifies
+its exact project bytes by SHA-256. A public archival reference is not
+assigned in this candidate.
+The replay checks source hashes and rebuilds project proof modules into an
+empty output directory; it uses prebuilt external dependencies. The
+named public declarations are audited for \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorryAx}.
+The cited publication history and attribution are not mathematical
+statements of these declarations. The author-side replay is not a
+third-party rebuild.
+
+\paragraph{Disclosure.}
+AI tools assisted in exploring proofs, developing Lean code, and
+drafting and checking the text. The mathematical statements and the
+scope of the formal checks are given explicitly above.
+
+\appendix
+\input{p4_sharp_gap_appendix_5ah_1217_dot.tex}
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{zar131}
+H. Nakano, \emph{Packing optimality certificates}, v0.2.0, and
+discussion with A. Zarzuelo Urdiales, Polyhedra in Polyhedra,
+issue \#131, 13 November 2026.
+\href{https://github.com/alejandrozu/platonic-packing/issues/131}{Issue and verification discussion};
+\href{https://doi.org/10.5281/zenodo.24195467}{archived software}.
+
+\bibitem{berthold26}
+T. Berthold, D. Kamp, G. Mexi, S. Pokutta and I. P\'olik,
+Out-of-the-box global optimization for packing problems: New models and improved solutions,
+\href{https://arxiv.org/abs/2605.04850}{arXiv:2605.04850}, 2026.
+See also the \href{https://github.com/DominikKamp/Packing/blob/27f71632d8655ae4b6a049410a401976748b94e3/platonic/l1/m2/n5/platonic_n5_m2_l1.html}{coordinate supplement}.
+
+\bibitem{hosono2026}
+H. Hosono, \emph{Unit squares in an equilateral triangle: optimal
+packings}, October 2026, pinned code and results.
+\href{https://raw.githubusercontent.com/wand125/square-packing/ea1c45419d1889b097c211ca6b076481f125cd8b/problems/triangle/README.md}{Source and scope of the formal checks}.
+
+\bibitem{maehara09}
+H. Maehara, I. Z. Ruzsa and N. Tokushige,
+Large regular simplices contained in a hypercube,
+\emph{Periodica Mathematica Hungarica} \textbf{58} (2009), 121--126.
+\href{https://doi.org/10.1007/s10998-009-9121-8}{doi:10.1007/s10998-009-9121-8}.
+
+\bibitem{hudelson96}
+M. Hudelson, V. Klee and D. Larman,
+Largest \(j\)-simplices in \(d\)-cubes: some relatives of the Hadamard
+maximum determinant problem,
+\emph{Linear Algebra and its Applications} \textbf{241--243} (1996), 519--598.
+\href{https://doi.org/10.1016/0024-3795(95)00541-2}{doi:10.1016/0024-3795(95)00541-2}.
+\bibitem{betke97}
+U. Betke, M. Henk and L. Tsintsifa, Inradii of Simplices,
+\emph{Discrete \& Computational Geometry} \textbf{17} (1997), 365--375.
+\href{https://doi.org/10.1007/PL00009298}{DOI}.
+
+\bibitem{melissen93}
+J. B. M. Melissen, \emph{Densest packings of congruent circles in an
+equilateral triangle}, American Mathematical Monthly 100 (1993), 916--925.
+\href{https://doi.org/10.1080/00029890.1993.11990512}{DOI}.
+
+\bibitem{bezdek87}
+K. Bezdek, Densest packing of small number of congruent spheres in
+polyhedra, \emph{Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.}
+\textbf{30} (1987), 177--194.
+\href{https://annalesm.elte.hu/annales30-1987/Annales_1987_T-XXX.pdf\#page=177}{Journal archive}.
+
+\bibitem{golser77}
+G. Golser, Dichteste Kugelpackungen im Oktaeder,
+\emph{Studia Sci. Math. Hungar.} \textbf{12} (1977), 337--343.
+
+\bibitem{boroczkywintsche00}
+K. B\"or\"oczky Jr. and G. Wintsche, Sphere packings in the regular
+crosspolytope, \emph{Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.}
+\textbf{43} (2000), 151--157.
+\href{https://annalesm.elte.hu/annales43-2000/Annales_2000_T-XLIII.pdf\#page=152}{Theorem 3 in the journal archive}.
+
+\bibitem{ftsurvey}
+G. Fejes T\'oth, L. Fejes T\'oth and W. Kuperberg,
+Miscellaneous problems about packing and covering,
+\href{https://arxiv.org/abs/2202.11366}{arXiv:2202.11366}, 2022.
+\end{thebibliography}
+\end{document}

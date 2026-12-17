@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=2.56cm,y=1.42cm,font=\small,>=stealth]
+  \pgfmathsetmacro{\rt}{2/(sqrt(3)+sqrt(2))}
+  \pgfmathsetmacro{\kap}{1+1/sqrt(2)}
+  \pgfmathsetmacro{\twok}{2*\kap}
+  \pgfmathsetmacro{\tauu}{2*sqrt(2+sqrt(3))}
+  \def\xzero{0.39}
+  \def\yzero{1.60}
+  \tikzset{regime/.style={black,line width=1.15pt},
+    guide/.style={black!48,thin,densely dotted},
+    tick/.style={black,thin}}
+  \draw[->] (\xzero,\yzero)--(4.15,\yzero) node[right] {$x$};
+  \draw[->] (\xzero,\yzero)--(\xzero,4.18) node[above] {$y$};
+  \draw[guide] (\xzero,2)--(1,2);
+  \draw[guide] (\xzero,\twok)--(\twok,\twok);
+  \draw[guide] (\rt,\yzero)--(\rt,2);
+  \draw[guide] (1,\yzero)--(1,2);
+  \draw[guide] (\kap,\yzero)--(\kap,\twok);
+  \draw[guide] (\twok,\yzero)--(\twok,\twok);
+  \draw[guide] (\tauu,\yzero)--(\tauu,\tauu);
+  \draw[regime] (\rt,2)--(1,2)--(\kap,\twok)--(\twok,\twok)--(\tauu,\tauu);
+  \fill (\rt,2) circle[radius=0.031];
+  \fill (\tauu,\tauu) circle[radius=0.031];
+  \foreach \p/\lab in {\rt/{r_0},1/{1},\kap/{\kappa},\twok/{2\kappa},\tauu/{T/\rho}} {
+    \draw[tick] (\p,1.57)--(\p,1.63);
+    \node[below,inner sep=2pt] at (\p,1.56) {$\lab$};
+  }
+  \foreach \p/\lab in {2/{2},\twok/{2\kappa}} {
+    \draw[tick] (0.37,\p)--(0.41,\p);
+    \node[left,inner sep=2pt] at (0.37,\p) {$\lab$};
+  }
+  \node[above] at ({(\rt+1)/2},2.025) {$2$};
+  \node[right,inner sep=1pt] at (1.39,2.60) {$2x$};
+  \node[above] at (2.53,\twok) {$2\kappa$};
+  \node[above left,inner sep=2pt] at (3.67,3.67) {$x$};
+  \draw[tick] (\rt,1.13)--(\kap,1.13);
+  \draw[tick] (\rt,1.13)--(\rt,1.23);
+  \draw[tick] (\kap,1.13)--(\kap,1.23);
+  \node[below,align=center,inner sep=2pt] at ({(\rt+\kap)/2},1.11)
+    {also for \(4\mid m\)};
+  \draw[fill=white,line width=0.8pt] (\kap,\twok) circle[radius=1.8pt];
+  \fill (\kap,\twok) circle[radius=0.75pt];
+\end{tikzpicture}
+

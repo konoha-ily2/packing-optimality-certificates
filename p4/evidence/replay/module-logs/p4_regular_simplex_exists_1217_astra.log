@@ -1,0 +1,8 @@
+'P4RegularSimplexExists.ones_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.centered_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.centered_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.hyperplaneVertex_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.vertices_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.vertices_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.vertices_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4RegularSimplexExists.exists_unit_regular_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

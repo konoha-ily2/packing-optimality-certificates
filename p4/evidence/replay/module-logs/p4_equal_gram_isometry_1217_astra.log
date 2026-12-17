@@ -1,0 +1,8 @@
+'P4EqualGram.synth_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.synth_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.rangeLinearEquiv_apply_synth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.rangeIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.exists_span_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.exists_ambient_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.exists_ambient_isometry_of_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4EqualGram.exists_ambient_isometry_of_constant_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]

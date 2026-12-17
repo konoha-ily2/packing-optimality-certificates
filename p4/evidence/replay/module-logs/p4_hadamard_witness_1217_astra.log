@@ -1,0 +1,7 @@
+'P4HadamardWitness.signed_body_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.signed_body_inner_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.central_outer_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.central_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.outer_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.outer_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4HadamardWitness.signed_simplex_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

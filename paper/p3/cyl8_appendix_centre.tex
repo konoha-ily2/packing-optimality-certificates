@@ -1,0 +1,169 @@
+\section{Centre estimates used in the proofs}\label{app:centre}
+The centre reduction uses two scalar inequalities, the cap bound
+and the side bound. Both are proved below; their counterparts in Lean
+are identified separately. The paper proof gives the weak side
+endpoint directly. We work with a cylinder
+of radius \(\rho>0\), height \(L>0\), unit axis \(a\) and centre \(c\)
+contained in \(Q_s\). The cylinder estimates also apply to a
+cylindrical core contained in a larger piece. The last paragraph
+uses a side of the actual regular prism, not a side of its core.
+
+\paragraph{The coordinate box and the two scalar inequalities.}
+The support values in coordinate directions give
+\[
+ |c_i|+w_i(L)\le s/2,\qquad
+ w_i(L)=\rho\sqrt{1-a_i^2}+(L/2)|a_i|,\qquad i=1,2,3.
+\]
+Write \(A=\sum_i|a_i|\ge1\) and, for a unit vector \(b\perp a\), set
+\[
+ F_{L,s}(a,b)=\sum_i |b_i|\bigl(s/2-w_i(L)\bigr).
+\]
+The scalar inequalities, in the form also checked in Lean, are
+\begin{align}
+ \sum_i |a_i|\sqrt{1-a_i^2}&\ge \rk(A-1),
+   &&\norm a=1 ,
+   \label{eq:cap-bound}\\
+ F_{L,s}(a,b)&<\rho,
+   &&\rho\le L\le\rhoh,\quad s<2L,\quad
+     \norm a=\norm b=1,\ b\cdot a=0 .
+   \label{eq:side-bound}
+\end{align}
+Equation~\eqref{eq:cap-bound} is
+\texttt{capK\_ineq} in \module{CapKappa.lean};
+\eqref{eq:side-bound} is \texttt{side\_real} in
+\module{CylSide.lean}. The cap inequality is strict for a unit axis
+that is not a coordinate axis, by
+\texttt{cyl8\_capK\_equality\_axis}
+in \module{Cyl8CapEquality.lean}.
+
+\paragraph{Proof of the cap bound.}
+Permute coordinates so that \(x=|a_1|\ge y=|a_2|\ge z=|a_3|\);
+put \(\eta=1/\sqrt2\), so \(\rk=1+\eta\).
+Write \(D\) for the left side of \eqref{eq:cap-bound}.
+If \(y+z<1\), use
+\(\sqrt{y^2+z^2}\ge\eta(y+z)\) and
+\(\sqrt{x^2+z^2},\sqrt{x^2+y^2}\ge x\).
+Then
+\[
+ D-\rk(A-1)\ge \rk x(y+z)-\rk(A-1)
+ =\rk(1-x)(1-y-z)\ge0.
+\]
+If \(y+z\ge1\), then \(A\ge3/2>\sqrt2\), since \(2x\ge y+z\).
+Applying the first square-root estimate cyclically gives
+\(D\ge 2\eta(xy+yz+zx)=\eta(A^2-1)\).
+The excess over \(\rk(A-1)\) is thus at least
+\((A-1)(\eta A-1)>0\).
+Equality holds precisely when \(x=1\).
+
+\paragraph{Proof of the side bound.}
+Keep this ordering and write \(u_i=|b_i|\).
+Since \(F_{L,2L}\) increases with \(L\) (its slope is
+\(\sum_i u_i(1-|a_i|/2)>0\)) and \(F_{L,s}\) increases strictly
+with \(s\), it suffices to show
+\[
+ F_{\rhoh,2\rhoh}/\rho=\sum_i u_i h(|a_i|)\le1,\qquad
+ h(t)=\rk(1-t/2)-\sqrt{1-t^2}.
+\]
+On \([0,1]\), \(h\) is convex and positive:
+\(\sqrt{1-t^2}+\rk t/2\le\sqrt{1+\rk^2/4}<\rk\).
+Put \(p=\sqrt{y^2+z^2}=\sqrt{1-x^2}\).
+
+If \(p\le4/7\), orthogonality gives \(xu_1\le yu_2+zu_3\).
+For \(t=y,z\), rationalizing the square root and using \(t\le p\)
+gives
+\[
+ h(t)+\frac{t}{x}h(x)
+ =\eta+t\left(\frac{t}{1+\sqrt{1-t^2}}+
+       \frac{\rk(1-x)-p}{x}\right)
+ \le\eta-\frac{tp(1-\rk p)}{x(1+x)}\le\eta,
+\]
+since \(x>0\), \(1-x=p^2/(1+x)\) and \(\rk<7/4\).
+Eliminating \(u_1\) therefore bounds the sum by
+\(\eta(u_2+u_3)\le1\), since \(u_2+u_3\le\sqrt2\)
+by Cauchy--Schwarz and \(\norm{b}=1\).
+Equality requires \(u_2=u_3=\eta\), \(u_1=0\), and \(p=0\):
+if \(p>0\), the bound for \(t=y>0\) is strict.
+These conditions also suffice.
+
+If \(p\ge4/7\), then \(x\ge y\ge 2\sqrt2/7>2/5\) and
+\(x\le\sqrt{33}/7<5/6\).
+Both \(h(2/5)\) and \(h(5/6)\) are less than \(1/2\):
+use \(\rk<7/4\), \(\sqrt{21}>9/2\) and \(\sqrt{11}>25/8\).
+By convexity, \(h(x),h(y)<1/2\) and
+\(h(z)\le h(0)=\eta\) since \(0\le z\le5/6\).
+Cauchy--Schwarz now bounds the sum strictly below
+\(\sqrt{1/4+1/4+\eta^2}=1\).
+This proves \eqref{eq:side-bound} and its weak endpoint directly.
+
+\paragraph{Strict centre membership when \(s<2L\).}
+Taking \(q=a\cdot c\), the weighted box and
+\eqref{eq:cap-bound} give
+\[
+ |q|\le (s/2)A-\rhoh(A-1)-L/2
+      =s/2-L/2+(s/2-\rhoh)(A-1).
+\]
+For \(\rho\le L\le\rhoh\) and \(s<2L\), the last term
+is nonpositive and \(s/2-L/2<L/2\).
+For \(d=c-qa\ne0\), take \(b=d/\norm d\). Then
+\(b\cdot c=\norm d\le F_{L,s}(a,b)<\rho\).
+If \(d=0\), the radial inequality is immediate.
+Thus \(0\) is in the cylinder's interior. This is the
+geometric implication used in the lower bound; the direct
+two-copy certificate is \texttt{cyl\_not\_fitsWith\_two} in
+\module{CylSide.lean}.
+
+\paragraph{Closed centre membership at \(s=2\rhoh\), \(L\ge\rhoh\).}
+The paper proof above gives the weak endpoint directly.
+In Lean it is obtained using the affine dependence of
+\(F_{\rhoh,s}(a,b)\) on \(s\), without assuming a feasible packing
+at smaller edge. Thus
+\[
+ F_{\rhoh,2\rhoh}(a,b)\le \rho.
+\]
+For \(L\ge\rhoh\) it follows that
+\[
+ F_{L,2\rhoh}(a,b)
+ = F_{\rhoh,2\rhoh}(a,b)
+   -\frac{L-\rhoh}{2}\sum_i|a_i b_i|.
+\]
+The cap bound gives \(|q|\le\rhoh-L/2\).
+Hence the axial inequality is strict if \(L>\rhoh\) and
+weak if \(L=\rhoh\); the radial bound \(\norm d\le\rho\)
+is weak in both cases. At \(L=\rhoh\), cap contact
+\(|q|=L/2\) makes \eqref{eq:cap-bound} an equality, since
+otherwise its use in the weighted box would have been strict.
+Thus the axis must be a coordinate axis. No such cap contact
+is claimed for \(L>\rhoh\).
+The Lean endpoint steps are
+\texttt{cyl8\_radial\_weak\_at\_endpoint},
+\texttt{cyl8\_radial\_loss\_long}
+(\module{Cyl8FreeEndpoint.lean}), and the placed-cylinder
+corollaries in \module{Cyl8CriticalClosed.lean}
+and \module{Cyl8CapContact.lean}.
+
+\paragraph{Why the rim condition needs the actual prism side.}
+At \(L=\rhoh\), suppose the origin contacts both a cap and a side
+of the regular prism. By the cap result the core is axis-aligned.
+For its transverse centre \(C\) the wall box is
+\([-\rho/\sqrt2,\rho/\sqrt2]^2\).
+The actual side equation at the origin means its outward unit normal
+\(v\) satisfies \(v\cdot(-C)=\rho\).
+The box bounds \(\norm C\le\rho\), so equality in Cauchy--Schwarz
+forces \(\norm C=\rho\) and \(v=-C/\rho\): the centre is a corner.
+Each of the two near-wall lines is tangent to the inscribed disc.
+Its point of tangency lies in the base polygon, and the wall
+constraint puts that point on the polygon boundary. Some edge
+of the polygon passes through the point. Its supporting line
+is also tangent to the disc there, so the uniqueness of the
+disc tangent makes it the near-wall line.
+With outward unit normals \(e,f\) to these walls, we have
+\(v=-(e+f)/\sqrt2\). In particular \(v\cdot e=-1/\sqrt2\);
+the signed angle is \(3\pi/4\) or \(-3\pi/4\) modulo \(2\pi\).
+The sign may change under a reflection, but either angle must
+be an integer multiple of \(2\pi/m\) modulo \(2\pi\).
+Thus \(3m/8\) is an integer and \(8\mid m\).
+A radial bound alone gives no divisibility restriction without
+the side-contact hypothesis. The formal result is
+\texttt{cyl8\_critical\_rim\_dvd} in
+\module{Cyl8CriticalRim.lean}.
+

@@ -1,0 +1,6 @@
+'P4QuantitativePacking.no_hadamard_gap_without_feasibility_premise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'P4QuantitativePacking.hadamard_of_near_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativePacking.no_hadamard_strict_gap_of_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4QuantitativePacking.no_hadamard_strict_inf_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

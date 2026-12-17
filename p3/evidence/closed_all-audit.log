@@ -1,0 +1,5 @@
+'P3Cyl8NAllClosed15t.regular_closed_K_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Cyl8NAllClosed15t.regular_closed_planar_formulae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P3Cyl8NAllClosed15t.physical_regular_closed_minimum_and_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

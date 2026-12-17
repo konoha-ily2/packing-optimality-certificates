@@ -1,0 +1,7 @@
+'P4CrosspolyBody.l1_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.isCompact_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.closedBall_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.positive_axis_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.negative_axis_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.convex_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4CrosspolyBody.interior_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

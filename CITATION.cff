@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/konoha-ily2/packing-optimality-certificates"
 doi: 10.5281/zenodo.24191316
 license: MIT
-version: 1.5.0
-date-released: 2026-12-16
+version: 1.6.0
+date-released: 2026-12-17
 references:
   - type: software
     title: "Review of submission #150 (platonic-packing, review/150): the chunked route for the far segments"

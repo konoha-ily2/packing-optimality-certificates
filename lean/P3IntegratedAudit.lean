@@ -1,0 +1,65 @@
+import PackLean.TS1.Cyl8Audit
+import PackLean.TS1.Cyl8Main
+import PackLean.TS1.Cyl8ShortPlateau
+import PackLean.TS1.Cyl8Fourth
+import PackLean.TS1.Cyl8UprightMain
+import PackLean.TS1.Cyl8EqualityClass
+import PackLean.TS1.Cyl8FreeRigidity
+import PackLean.TS1.Cyl8FreePolygon
+import PackLean.TS1.Cyl8CriticalCapacity
+import PackLean.TS1.Cyl8CriticalNon8
+import PackLean.TS1.Cyl8CriticalRegular
+import PackLean.TS1.Cyl8MediumCapacity
+import PackLean.TS1.Cyl8FourthOrientation
+import PackLean.TS1.Cyl8ShortCapacity
+import PackLean.TS1.Cyl8FourthCapacity
+import p3_single_cylinder_combined_1217_dot
+import PackLean.TS1.Cyl8AdditionalOrders
+import cyl8n_planar_support_frames_stage15d_1217_astra
+import cyl8n_regular_W_all_orders_stage15o_1217_astra
+import p3_cyl8n_stage15u_minima_1217_astra
+import p3_cyl8n_stage15p_full_origin_1217_astra
+import p3_cyl8n_stage15s_capacity_upper_1217_astra
+import p3_cyl8n_stage15x_short_capacity_1217_astra
+import p3_cyl8n_nonagon_wall_model_stage15v_1217_astra
+import p3_cyl8n_stage15w_critical_upper_1217_astra
+import p3_cyl8n_stage15y_capacity_profile_1217_astra
+import p3_cyl8n_nonagon_spec_stage15v_1217_astra
+import p3_cyl8n_even_K_closed_stage15t_1217_astra
+import p3_cyl8n_facet_fold_stage15t_1217_astra
+import p3_cyl8n_all_closed_stage15t_1217_astra
+
+#print axioms PackLean.TS1.cyl8_critical_regular_capacity
+#print axioms PackLean.TS1.cyl8_critical_prism_two_three
+#print axioms PackLean.TS1.cyl8_critical_prism_two_ge_four
+#print axioms PackLean.TS1.cyl8_critical_non8_count
+#print axioms PackLean.TS1.cyl8_critical_prism_count
+#print axioms PackLean.TS1.cyl8_medium_count
+#print axioms PackLean.TS1.cyl8_medium_cylinder_count
+#print axioms PackLean.TS1.cyl8_medium_prism4_count
+#print axioms PackLean.TS1.cyl8_short_capacity_upper
+#print axioms PackLean.TS1.cyl8_short_cylinder_capacity
+#print axioms PackLean.TS1.cyl8_short_prism4_capacity
+#print axioms PackLean.TS1.cyl8_fourth_capacity_upper
+#print axioms PackLean.TS1.cyl8_fourth_cylinder_capacity
+#print axioms PackLean.TS1.cyl8_fourth_prism_capacity
+#print axioms PackLean.TS1.cyl8_cylinder_single_all_heights
+#print axioms PackLean.TS1.cyl8_additional_prism_capacity
+#print axioms Cyl8Planar.planar_support_formula_proper_and_all
+#print axioms Cyl8Planar.regular_wall_W_all_orders
+#print axioms P3Cyl8NExact15u.two_copy_exact_minima
+#print axioms P3Cyl8NPlacementFull.origin_affine_of_least_fitsFamily
+#print axioms P3Cyl8NCapacity15s.middle_capacity_upper
+#print axioms P3Cyl8NCapacity15s.final_capacity_upper
+#print axioms P3Cyl8NShortCapacity15x.short_capacity_upper
+#print axioms P3Cyl8NNonagonModel15v.wallBase_K_upper
+#print axioms P3Cyl8NCritical15w.critical_capacity_upper
+#print axioms P3Cyl8NProfile15y.transfer_minimum_and_capacity
+#print axioms P3Cyl8NNonagonSpec15v.normalized_nonagon_minima
+#print axioms P3Cyl8NEvenClosed15t.even_planar_closed
+#print axioms P3Cyl8NEvenClosed15t.physical_even_closed_minimum_and_capacity
+#print axioms P3Cyl8NFacetFold15t.nonagon_planar_minimum_closed
+#print axioms P3Cyl8NFacetFold15t.physical_nonagon_closed_minimum_and_capacity
+#print axioms P3Cyl8NAllClosed15t.regular_closed_K_least
+#print axioms P3Cyl8NAllClosed15t.regular_closed_planar_formulae
+#print axioms P3Cyl8NAllClosed15t.physical_regular_closed_minimum_and_capacity

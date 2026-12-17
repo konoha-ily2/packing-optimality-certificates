@@ -1,0 +1,6 @@
+E:\packing-lab\pp\logs\p4_5ah_full_1217_astra\source\PackLean\D28\Core.lean:483:14: warning: Variable name `nb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

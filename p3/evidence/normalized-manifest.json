@@ -1,0 +1,400 @@
+{
+  "baseline_count": 114,
+  "baseline_bundle_sha256": "b76923db3c57bfc8ef4a93de3149250c1a138ec19907aefdbec8309bd583dd49",
+  "baseline_cache": "14V reused; not from scratch",
+  "external_pins": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "packages": {
+      "mathlib": {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+        "cached_oleans": true
+      },
+      "plausible": {
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+        "cached_oleans": true
+      },
+      "LeanSearchClient": {
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+        "cached_oleans": true
+      },
+      "importGraph": {
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+        "cached_oleans": true
+      },
+      "proofwidgets": {
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+        "cached_oleans": true
+      },
+      "aesop": {
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+        "cached_oleans": true
+      },
+      "Qq": {
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+        "cached_oleans": true
+      },
+      "batteries": {
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+        "cached_oleans": true
+      },
+      "Cli": {
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+        "cached_oleans": false
+      }
+    },
+    "project_cache": false,
+    "external_cache": true
+  },
+  "roots": [
+    [
+      "p3_single_cylinder_combined_1217_dot",
+      "PackLean.TS1.cyl8_cylinder_single_all_heights"
+    ],
+    [
+      "PackLean.TS1.Cyl8AdditionalOrders",
+      "PackLean.TS1.cyl8_additional_prism_capacity"
+    ],
+    [
+      "cyl8n_planar_support_frames_stage15d_1217_astra",
+      "Cyl8Planar.planar_support_formula_proper_and_all"
+    ],
+    [
+      "cyl8n_regular_W_all_orders_stage15o_1217_astra",
+      "Cyl8Planar.regular_wall_W_all_orders"
+    ],
+    [
+      "p3_cyl8n_stage15u_minima_1217_astra",
+      "P3Cyl8NExact15u.two_copy_exact_minima"
+    ],
+    [
+      "p3_cyl8n_stage15p_full_origin_1217_astra",
+      "P3Cyl8NPlacementFull.origin_affine_of_least_fitsFamily"
+    ],
+    [
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra",
+      "P3Cyl8NCapacity15s.middle_capacity_upper"
+    ],
+    [
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra",
+      "P3Cyl8NCapacity15s.final_capacity_upper"
+    ],
+    [
+      "p3_cyl8n_stage15x_short_capacity_1217_astra",
+      "P3Cyl8NShortCapacity15x.short_capacity_upper"
+    ],
+    [
+      "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra",
+      "P3Cyl8NNonagonModel15v.wallBase_K_upper"
+    ],
+    [
+      "p3_cyl8n_stage15w_critical_upper_1217_astra",
+      "P3Cyl8NCritical15w.critical_capacity_upper"
+    ],
+    [
+      "p3_cyl8n_stage15y_capacity_profile_1217_astra",
+      "P3Cyl8NProfile15y.transfer_minimum_and_capacity"
+    ],
+    [
+      "p3_cyl8n_nonagon_spec_stage15v_1217_astra",
+      "P3Cyl8NNonagonSpec15v.normalized_nonagon_minima"
+    ]
+  ],
+  "graph": {
+    "PackLean.TS1.Cyl8SingleUpper": [],
+    "p3_single_cylinder_lower_1217_dot": [],
+    "p3_single_cylinder_combined_1217_dot": [
+      "PackLean.TS1.Cyl8SingleUpper",
+      "p3_single_cylinder_lower_1217_dot"
+    ],
+    "PackLean.TS1.Cyl8AdditionalOrders": [],
+    "cyl8n_planar_support_stage15d_1217_astra": [],
+    "cyl8n_planar_support_compact_stage15d_1217_astra": [
+      "cyl8n_planar_support_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_support_frames_stage15d_1217_astra": [
+      "cyl8n_planar_support_compact_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_onecopy_stage15j_1217_astra": [
+      "cyl8n_planar_support_frames_stage15d_1217_astra"
+    ],
+    "cyl8n_planar_regular_W_stage15j_1217_astra": [
+      "cyl8n_planar_onecopy_stage15j_1217_astra"
+    ],
+    "cyl8n_regular_directional_support_stage15o_1217_astra": [
+      "cyl8n_planar_regular_W_stage15j_1217_astra"
+    ],
+    "cyl8n_regular_angular_width_stage15o_1217_astra": [
+      "cyl8n_regular_directional_support_stage15o_1217_astra"
+    ],
+    "cyl8n_regular_W_all_orders_stage15o_1217_astra": [
+      "cyl8n_regular_angular_width_stage15o_1217_astra"
+    ],
+    "p3_cyl8n_cap_15c_astra": [],
+    "p3_cyl8n_support_15c2_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_cyl8n_stage15e_side_1217_astra": [],
+    "p3_cyl8n_stage15f_side_wall_1217_astra": [
+      "p3_cyl8n_stage15e_side_1217_astra"
+    ],
+    "p3_cyl8n_stage15i_side_geom_1217_astra": [
+      "p3_cyl8n_support_15c2_astra",
+      "p3_cyl8n_stage15f_side_wall_1217_astra"
+    ],
+    "p3_cyl8n_planar_15c3_astra": [
+      "p3_cyl8n_support_15c2_astra"
+    ],
+    "p3_cyl8n_chart_15c4_astra": [
+      "p3_cyl8n_planar_15c3_astra"
+    ],
+    "p3_cyl8n_axis_range_15c5_astra": [
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_stage15k_chart_origin_1217_astra": [
+      "p3_cyl8n_stage15i_side_geom_1217_astra",
+      "p3_cyl8n_axis_range_15c5_astra"
+    ],
+    "p3_cyl8n_signedperm_15c6_astra": [
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_motion_15c7_astra": [
+      "p3_cyl8n_axis_range_15c5_astra",
+      "p3_cyl8n_signedperm_15c6_astra"
+    ],
+    "p3_cyl8n_stage15p_affine_origin_1217_astra": [
+      "p3_cyl8n_stage15k_chart_origin_1217_astra",
+      "p3_cyl8n_motion_15c7_astra"
+    ],
+    "p3_cyl8n_nonagon_cap_stage15n_1217_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_cyl8n_nonagon_chart_stage15n_1217_astra": [
+      "p3_cyl8n_chart_15c4_astra",
+      "p3_cyl8n_nonagon_cap_stage15n_1217_astra"
+    ],
+    "p3_cyl8n_stage15l_planar_bridge_1217_astra": [
+      "p3_cyl8n_planar_15c3_astra",
+      "p3_cyl8n_stage15i_side_geom_1217_astra",
+      "cyl8n_planar_support_frames_stage15d_1217_astra"
+    ],
+    "p3_cyl8n_stage15p_full_origin_1217_astra": [
+      "p3_cyl8n_stage15p_affine_origin_1217_astra",
+      "p3_cyl8n_nonagon_chart_stage15n_1217_astra",
+      "p3_cyl8n_stage15l_planar_bridge_1217_astra"
+    ],
+    "p3_cyl8n_stage15r_lower_transfer_1217_astra": [
+      "p3_cyl8n_stage15p_full_origin_1217_astra"
+    ],
+    "p3_cyl8n_stage15m_upper_transfer_1217_astra": [
+      "cyl8n_planar_onecopy_stage15j_1217_astra"
+    ],
+    "p3_cyl8n_stage15u_minima_1217_astra": [
+      "p3_cyl8n_stage15r_lower_transfer_1217_astra",
+      "p3_cyl8n_stage15m_upper_transfer_1217_astra"
+    ],
+    "p3_cyl8n_stage15s_capacity_upper_1217_astra": [
+      "p3_cyl8n_stage15p_full_origin_1217_astra"
+    ],
+    "p3_cyl8n_stage15x_short_capacity_1217_astra": [
+      "p3_cyl8n_stage15r_lower_transfer_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_K_stage15q_1217_astra": [
+      "p3_cyl8n_cap_15c_astra"
+    ],
+    "p3_cyl8n_nonagon_placement_stage15q_1217_astra": [
+      "p3_cyl8n_nonagon_K_stage15q_1217_astra",
+      "p3_cyl8n_chart_15c4_astra"
+    ],
+    "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_placement_stage15q_1217_astra",
+      "cyl8n_regular_W_all_orders_stage15o_1217_astra",
+      "p3_cyl8n_stage15l_planar_bridge_1217_astra"
+    ],
+    "p3_cyl8n_stage15w_critical_dirs_1217_astra": [],
+    "p3_cyl8n_stage15w_critical_upper_1217_astra": [
+      "p3_cyl8n_stage15w_critical_dirs_1217_astra",
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra"
+    ],
+    "p3_cyl8n_stage15y_capacity_profile_1217_astra": [
+      "p3_cyl8n_stage15u_minima_1217_astra",
+      "p3_cyl8n_stage15s_capacity_upper_1217_astra",
+      "p3_cyl8n_stage15x_short_capacity_1217_astra",
+      "p3_cyl8n_stage15w_critical_upper_1217_astra"
+    ],
+    "p3_cyl8n_nonagon_spec_stage15v_1217_astra": [
+      "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra",
+      "p3_cyl8n_stage15u_minima_1217_astra"
+    ]
+  },
+  "sources": {
+    "PackLean.TS1.Cyl8SingleUpper": {
+      "sha256": "df2014b5b09a984032a12ffc4bcbde0f0c85775f531fb407fd10c0d919fc5c65",
+      "path": "lean/PackLean/TS1/Cyl8SingleUpper.lean"
+    },
+    "p3_single_cylinder_lower_1217_dot": {
+      "sha256": "402d62bcfddf2953ffe7ac200feae47d9d10e60b0701dd700809308e9c37097c",
+      "path": "plan/codex_batch/p3_single_cylinder_lower_1217_dot.lean"
+    },
+    "p3_single_cylinder_combined_1217_dot": {
+      "sha256": "1900ce0416b8fa979069dc8d05ed6bea5ea8c5c7a88c0fd901117c499a569451",
+      "path": "plan/codex_batch/p3_single_cylinder_combined_1217_dot.lean"
+    },
+    "PackLean.TS1.Cyl8AdditionalOrders": {
+      "sha256": "8c542f2882a564cc61083981e9f6d7301785ee29fd3468ea9acd090aab3c29b6",
+      "path": "lean/PackLean/TS1/Cyl8AdditionalOrders.lean"
+    },
+    "cyl8n_planar_support_stage15d_1217_astra": {
+      "sha256": "82787cc70612824ac8dc48f6f15cce04613d1ac33e5171b9e43cbc0890e246b7",
+      "path": "plan/codex_batch/cyl8n_planar_support_stage15d_1217_astra.lean"
+    },
+    "cyl8n_planar_support_compact_stage15d_1217_astra": {
+      "sha256": "d8b9f549006294387ef1cdeb039ad3efebbb86929e0475e4b1780f1c71fb0a2c",
+      "path": "plan/codex_batch/cyl8n_planar_support_compact_stage15d_1217_astra.lean"
+    },
+    "cyl8n_planar_support_frames_stage15d_1217_astra": {
+      "sha256": "5a4b254be3782ddd6d646d227f548df4ad9b1720c87f02ffc7f72044a671e51c",
+      "path": "plan/codex_batch/cyl8n_planar_support_frames_stage15d_1217_astra.lean"
+    },
+    "cyl8n_planar_onecopy_stage15j_1217_astra": {
+      "sha256": "2b7d6e2e1936c8ea2278a8d6ae66a96927a8beefb93317cc44cfeb2240115c75",
+      "path": "plan/codex_batch/cyl8n_planar_onecopy_stage15j_1217_astra.lean"
+    },
+    "cyl8n_planar_regular_W_stage15j_1217_astra": {
+      "sha256": "eeca820c838d3b5ebc46be32d15d7b1ab7692b6a620a82e93432ec510814cb74",
+      "path": "plan/codex_batch/cyl8n_planar_regular_W_stage15j_1217_astra.lean"
+    },
+    "cyl8n_regular_directional_support_stage15o_1217_astra": {
+      "sha256": "2708787d5e04fc31cbfbd59eaa5634de6f4dd0f26b894211954c1441bdfeb0aa",
+      "path": "plan/codex_batch/cyl8n_regular_directional_support_stage15o_1217_astra.lean"
+    },
+    "cyl8n_regular_angular_width_stage15o_1217_astra": {
+      "sha256": "afcc9bd6de4c60c55f315c7504d190a0f732470b2ce3d94cfc0966b29148a785",
+      "path": "plan/codex_batch/cyl8n_regular_angular_width_stage15o_1217_astra.lean"
+    },
+    "cyl8n_regular_W_all_orders_stage15o_1217_astra": {
+      "sha256": "1de3f052f038a6159d2ebcf3e39da0f79c0a4c736d71064c4a93e6c9a1de895f",
+      "path": "plan/codex_batch/cyl8n_regular_W_all_orders_stage15o_1217_astra.lean"
+    },
+    "p3_cyl8n_cap_15c_astra": {
+      "sha256": "6bdef85df05d2642b2ead0e9168616713dbc7a61ee946a2cb9be458450d43e46",
+      "path": "plan/codex_batch/p3_cyl8n_cap_15c_astra.lean"
+    },
+    "p3_cyl8n_support_15c2_astra": {
+      "sha256": "97df9dfdb74be16c3e540fd812600b58e25c716399728d55005023e788b45557",
+      "path": "plan/codex_batch/p3_cyl8n_support_15c2_astra.lean"
+    },
+    "p3_cyl8n_stage15e_side_1217_astra": {
+      "sha256": "18b771a1b9d78e7f8b892e2298a544e6f10e069f6d684072decd7784ef970124",
+      "path": "plan/codex_batch/p3_cyl8n_stage15e_side_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15f_side_wall_1217_astra": {
+      "sha256": "9066b6f81c9af9ba5435345120fcb160846078437f3ba997c8c6f079d21526a6",
+      "path": "plan/codex_batch/p3_cyl8n_stage15f_side_wall_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15i_side_geom_1217_astra": {
+      "sha256": "5793e246c6c10ac35bb88b4d008b79469b93138f8265233abf7635d791cc7015",
+      "path": "plan/codex_batch/p3_cyl8n_stage15i_side_geom_1217_astra.lean"
+    },
+    "p3_cyl8n_planar_15c3_astra": {
+      "sha256": "483d58ab2328366a42eef4ac2d18414bed2f3a98de4dccdcdb90a5955cfb449b",
+      "path": "plan/codex_batch/p3_cyl8n_planar_15c3_astra.lean"
+    },
+    "p3_cyl8n_chart_15c4_astra": {
+      "sha256": "094e62e185209f6acc5e69113e5067e00524d680d8e690228defa521dc91be0b",
+      "path": "plan/codex_batch/p3_cyl8n_chart_15c4_astra.lean"
+    },
+    "p3_cyl8n_axis_range_15c5_astra": {
+      "sha256": "e108a519915af5f789c04d8b3f21670f14896da60e9252e0a5d0418aa65b935e",
+      "path": "plan/codex_batch/p3_cyl8n_axis_range_15c5_astra.lean"
+    },
+    "p3_cyl8n_stage15k_chart_origin_1217_astra": {
+      "sha256": "8ea0d71407f4a2c52ee7acfeb072083d2ea572bd52628c8b651e46b42fa7962a",
+      "path": "plan/codex_batch/p3_cyl8n_stage15k_chart_origin_1217_astra.lean"
+    },
+    "p3_cyl8n_signedperm_15c6_astra": {
+      "sha256": "94bbbb6ccc529236100f0dcf9d3c073606f653a637d57bf210e609b2fca56ea7",
+      "path": "plan/codex_batch/p3_cyl8n_signedperm_15c6_astra.lean"
+    },
+    "p3_cyl8n_motion_15c7_astra": {
+      "sha256": "8baab2ab2a0c753dd921a77c8874656e4472f4bc660c55ab16264fba493eb193",
+      "path": "plan/codex_batch/p3_cyl8n_motion_15c7_astra.lean"
+    },
+    "p3_cyl8n_stage15p_affine_origin_1217_astra": {
+      "sha256": "e3de82f9dfc83f40053cd57cd261ec5c92e31188bd47c3440d64e10c001f48c7",
+      "path": "plan/codex_batch/p3_cyl8n_stage15p_affine_origin_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_cap_stage15n_1217_astra": {
+      "sha256": "8a3ecc69a2176e4dd884b6fddfc174b2f444c5ca9aec123a7d18d274ca0a6ca6",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_cap_stage15n_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_chart_stage15n_1217_astra": {
+      "sha256": "cd97d036e5f0e20c8bbcc6fe5cae8e7ea26a174e013b63ba3c4e2f1ff159edd7",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_chart_stage15n_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15l_planar_bridge_1217_astra": {
+      "sha256": "eb1aac6215421ff1a15df7c9ef291e7b5deb9a0bf8f39dd098ddc5654d3b949d",
+      "path": "plan/codex_batch/p3_cyl8n_stage15l_planar_bridge_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15p_full_origin_1217_astra": {
+      "sha256": "dc4ba2d89c755962fdf75029ce309d09cacb640ed24f234725d5a7c250aa22a8",
+      "path": "plan/codex_batch/p3_cyl8n_stage15p_full_origin_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15r_lower_transfer_1217_astra": {
+      "sha256": "a568ce1972df781a356c4b5ffb44359154dae8623f36892a5ad83459451db44b",
+      "path": "plan/codex_batch/p3_cyl8n_stage15r_lower_transfer_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15m_upper_transfer_1217_astra": {
+      "sha256": "1cf199ca22f40daa9b53e7f207237e24a079a36a2c5a38e9e701332d320c4ee0",
+      "path": "plan/codex_batch/p3_cyl8n_stage15m_upper_transfer_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15u_minima_1217_astra": {
+      "sha256": "88cc864ee48a1bcf2069da4e8ba1c745c14b7f1dd8dd3131d359b79e6b94787b",
+      "path": "plan/codex_batch/p3_cyl8n_stage15u_minima_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15s_capacity_upper_1217_astra": {
+      "sha256": "446214f7057546aa6f818654dfc902cf75c07f6ed14c4fb35b9544d62defd2e9",
+      "path": "plan/codex_batch/p3_cyl8n_stage15s_capacity_upper_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15x_short_capacity_1217_astra": {
+      "sha256": "da07441a1da45ca80173ec864d7214f48f43cfc73b06ea844dd7c0d6a9ff8ca6",
+      "path": "plan/codex_batch/p3_cyl8n_stage15x_short_capacity_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_K_stage15q_1217_astra": {
+      "sha256": "cbd4cf0c13e8702bd02e591b0230bc99fd9fbdb1162cabf129783e7b491e1bd1",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_K_stage15q_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_placement_stage15q_1217_astra": {
+      "sha256": "872192ba2d633dcbca6844e29c8c5fc919b7ec9e28ef63c8045a7f7a6b7df7d9",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_placement_stage15q_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_wall_model_stage15v_1217_astra": {
+      "sha256": "a9208fa25ec4dee52e74adc1dba55382c58c024b94aaf1c3669af1f3b6b95615",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_wall_model_stage15v_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15w_critical_dirs_1217_astra": {
+      "sha256": "800cbaf6a941e0cc10183b034a1465f94cdf036e9a9b31c42c8e983e6e05309b",
+      "path": "plan/codex_batch/p3_cyl8n_stage15w_critical_dirs_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15w_critical_upper_1217_astra": {
+      "sha256": "32bc7fdbea72eba7b734fda40bc19a2beca98f29e5c19bbe8674c1ab725a047e",
+      "path": "plan/codex_batch/p3_cyl8n_stage15w_critical_upper_1217_astra.lean"
+    },
+    "p3_cyl8n_stage15y_capacity_profile_1217_astra": {
+      "sha256": "93d0d7144a3ebea1f256ac02ccd57171332d1346fdbdba24599589f897abbae3",
+      "path": "plan/codex_batch/p3_cyl8n_stage15y_capacity_profile_1217_astra.lean"
+    },
+    "p3_cyl8n_nonagon_spec_stage15v_1217_astra": {
+      "sha256": "3eb4873ba9249fe1a5f3a896468a707f779410d931210e3f5fc12bc5763b10fb",
+      "path": "plan/codex_batch/p3_cyl8n_nonagon_spec_stage15v_1217_astra.lean"
+    }
+  }
+}
