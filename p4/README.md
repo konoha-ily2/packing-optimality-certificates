@@ -1,7 +1,7 @@
-# P4 stage 5ai: private full candidate, 2026-12-17
+# Paper IV: public proof and replay package (v1.6.0)
 
-Not a publication or submission. This package contains the revised 14-page
-editorial candidate PDF and all of its TeX inputs, byte-pinned source for the
+Published as a preprint and replay package under the repository [MIT licence](../LICENSE).
+This package contains the 14-page PDF and all of its TeX inputs, byte-pinned source for the
 Lean replay, and the author's completed replay evidence. No project oleans,
 external package caches, runtime executables, or unrelated repository files
 are included. Preserve source bytes exactly (no line-ending conversion).
@@ -22,7 +22,7 @@ source snapshots. Its SHA-256 is
 
 ## Verify and replay
 
-From the extracted archive root:
+From this package directory:
 
     python verify_snapshot.py
     python paper/p4/replay_p4_1217_stage5ah_astra.py --check
