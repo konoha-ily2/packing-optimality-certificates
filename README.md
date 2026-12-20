@@ -1,6 +1,8 @@
-# Optimality proofs for packing unit Platonic solids into a Platonic container, and prisms and antiprisms into a cube, v1.7.0
+# Optimality proofs for packing unit Platonic solids into a Platonic container, and prisms and antiprisms into a cube, v1.7.1
 
-**New in v1.7.0.** Papers V–VII and their unchanged companion archives are now indexed in the [paper collection](paper/README.md). These are the 20 December 2026 preprints, not human peer-reviewed publications. See the [v1.7.0 notes](docs/release-v1.7.0.md) for evidence scope and checksums. Papers I–IV, the existing Lean sources, certificates, checkers, and the committed Paper III manifest are unchanged.
+**New in v1.7.1.** Editorial revisions to Papers III–VII, mainly added attribution of prior work. See the [paper index](paper/README.md) and [release notes](docs/release-v1.7.1.md). No mathematical claims, checkers, certificates or Lean files changed.
+
+**In v1.7.0.** Papers V–VII and their unchanged companion archives are now indexed in the [paper collection](paper/README.md). These are the 20 December 2026 preprints, not human peer-reviewed publications. See the [v1.7.0 notes](https://github.com/konoha-ily2/packing-optimality-certificates/blob/v1.7.0/docs/release-v1.7.0.md) for evidence scope and checksums. Papers I–IV, the existing Lean sources, certificates, checkers, and the committed Paper III manifest are unchanged.
 
 This repository contains proofs of the minimal container size for packings of congruent unit-edge Platonic solids into a Platonic container. The results have two parts of different strength; item 2 below takes into account the Lean additions of v1.1.0 to v1.3.0, which bring parts of the exact values into Lean:
 
